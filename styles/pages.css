@@ -150,11 +150,12 @@
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 5rem; align-items: start; }
-.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
 .contact-form label { min-width: 0; font-weight: 500; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.form-details { display: grid; gap: 1.25rem; align-content: start; }
+.form-details { display: grid; gap: 2rem; align-content: start; }
 .form-message { display: flex; flex-direction: column; }
 .contact-form .form-message textarea { flex: 1 0 auto; min-height: 170px; }
+.contact-form ::placeholder { font-weight: 300; color: #aaa49b; opacity: 1; }
 .form-captcha { min-height: 78px; }
 .contact-form-status { grid-column: 1 / -1; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
