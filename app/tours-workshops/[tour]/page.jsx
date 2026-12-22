@@ -32,7 +32,7 @@ const TourPage = async ({ params }) => {
     <div className="page">
       <JsonLd data={tourService(tour, tourSeo[key], path)} />
       <JsonLd data={breadcrumbs(["Tours & Workshops", "/tours-workshops/"], [tour.name, path])} />
-      <PageHero tall eyebrow={hero.eyebrow} title={hero.title} em={hero.em} sub={hero.sub} image={hero.image} alt={hero.alt}>
+      <PageHero tall eyebrow={hero.eyebrow} title={hero.title} em={hero.em} sub={hero.sub} image={hero.image} alt={hero.alt} focus={hero.focus}>
         <div className="page-hero-actions">
           <Link href="/contact" className="btn-light">Plan with us</Link>
           <a href="#photos" className="btn-outline-light">See the photos</a>
