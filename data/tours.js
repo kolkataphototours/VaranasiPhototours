@@ -47,9 +47,9 @@ export const tours = {
       },
     },
     hero: {
-      image: "/images/tours/workshops/photography-workshop-on-sandbank-ganges-wide.jpg",
-      alt: "A photography workshop on the sandbank of the Ganges",
-      focus: "38% 50%",
+      image: "/images/tours/workshops/sadhu-walking-past-fire-beside-ganges-varanasi-wide.jpg",
+      alt: "A sadhu in red robes walking past a fire beside the Ganges in Varanasi at dusk, with lit boats on the river",
+      focus: "76% 8%",
       eyebrow: "Learn on the streets",
       title: "Photography workshops in", em: "Varanasi",
       sub: "Private and group workshops with Shivam Pandey, for beginners and for experienced photographers.",
