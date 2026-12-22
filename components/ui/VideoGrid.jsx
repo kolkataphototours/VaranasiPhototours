@@ -36,7 +36,7 @@ const VideoGrid = ({ videos }) => {
         onClose={() => setPlaying(null)}
         onClick={(e) => e.target === dialog.current && dialog.current.close()}
       >
-        <button type="button" className="video-dialog-close" onClick={() => dialog.current.close()}>✕ Close</button>
+        <button type="button" className="video-dialog-close" onClick={() => dialog.current.close()}>× Close</button>
         {playing && (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${playing.id}?autoplay=1&rel=0`}
