@@ -185,7 +185,6 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 
 /* Reviews */
 .reviews-section, .videos-section { background: var(--paper); }
-.home-reviews { padding-top: 4rem; padding-bottom: 4rem; }
 .hr-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-bottom: 2.25rem; }
 .hr-head .sec-h { margin-bottom: 0; font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
 .hr-head .btn-ghost-ink { flex: none; }
@@ -355,7 +354,6 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
   .team-photo h3 { left: .6rem; bottom: .6rem; padding: .4rem .8rem; font-size: .85rem; }
 }
 @media (max-width: 960px) {
-  .home-reviews { padding-top: 3rem; padding-bottom: 3rem; }
   .hr-item { padding: .25rem 1.25rem; }
 }
 @media (max-width: 600px) {
@@ -372,8 +370,6 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 .home .team-head { margin-bottom: 2.25rem; }
 .home .team-head > p, .home .loc-desc, .home .team-short { text-wrap: pretty; }
 .home .sec-h, .cta-h, .cta-sub { text-wrap: balance; }
-.home .home-reviews { padding-bottom: 2rem; }
-.home .home-reviews + .section { padding-top: 2.5rem; }
 .home .sec-more { margin-top: 2.5rem; }
 .cta-with-form { padding: 4.5rem 3rem; }
 .cta-with-form .cta-sub { max-width: 60ch; margin-bottom: 2.25rem; }
@@ -383,14 +379,10 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 .cta-with-form .contact-form-status:empty { margin-top: -2rem; }
 @media (max-width: 960px) {
   .home .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
-  .home .home-reviews { padding-bottom: 1.5rem; }
-  .home .home-reviews + .section { padding-top: 1.5rem; }
   .cta-with-form { padding: 3.5rem 1.5rem; }
 }
 @media (max-width: 600px) {
   .home .section { padding-top: 3rem; padding-bottom: 3rem; }
-  .home .home-reviews { padding-bottom: 1.25rem; }
-  .home .home-reviews + .section { padding-top: 1.25rem; }
   .cta-with-form .form-actions > * { width: 100%; text-align: center; }
 }
 .cta-with-form .form-actions > * { padding-left: 1.6rem; padding-right: 1.6rem; }
@@ -410,4 +402,17 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 @media (max-width: 760px) {
   .faq-columns { grid-template-columns: 1fr; }
   .faq-columns > div + div { border-top: 0; }
+}
+
+/* What photographers say: the same black panel as the tours and the message form. */
+.home .home-reviews { margin: var(--edge); padding-top: 4.5rem; padding-bottom: 4.5rem; overflow: hidden; background: var(--ink); color: var(--cream); border-radius: var(--round); }
+.home-reviews .sec-h em, .home-reviews .hr-item:hover blockquote { color: var(--amber-light); }
+.home-reviews .btn-ghost-ink { color: rgba(247, 243, 236, .75); border-color: rgba(247, 243, 236, .3); }
+.home-reviews .btn-ghost-ink:hover { color: var(--cream); border-color: var(--cream); }
+.home-reviews .hr-item { border-color: rgba(247, 243, 236, .18); }
+.home-reviews .hr-item blockquote { color: rgba(247, 243, 236, .85); }
+.home-reviews .review-handle { color: rgba(247, 243, 236, .6); }
+.home .videos-section { background: none; }
+@media (max-width: 960px) {
+  .home .home-reviews { padding-top: 3rem; padding-bottom: 3rem; }
 }
