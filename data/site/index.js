@@ -1,0 +1,22 @@
+// Details shared by the header, footer and contact page.
+export const site = {
+  name: "Varanasi Photo Tours",
+  location: "Varanasi, Uttar Pradesh, India",
+  phone: "+91 8240668648",
+  phoneHref: "tel:+918240668648",
+  whatsapp: "https://wa.me/918240668648",
+  instagram: "https://www.instagram.com/shivam_photofarm",
+  facebook: "https://www.facebook.com/shivam.pandey.75286",
+  youtube: "https://www.youtube.com/@VaranasiPhotoTours",
+  sisterSite: "https://www.kolkataphototours.com",
+};
+
+export const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/tours-workshops", label: "Tours & Workshops" },
+  { href: "/tours-workshops/fixers", label: "Fixers" },
+  { href: "/reviews", label: "Reviews" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
