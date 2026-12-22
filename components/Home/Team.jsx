@@ -27,7 +27,7 @@ const Team = () => (
           </article>
         ))}
       </div>
-      <p className="more-link"><Link href="/about" className="btn-amber">Meet the team →</Link></p>
+      <p className="sec-more"><Link href="/about" className="btn-amber">Meet the team →</Link></p>
     </div>
   </section>
 );

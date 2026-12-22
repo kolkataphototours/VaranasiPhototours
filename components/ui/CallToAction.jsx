@@ -1,19 +1,25 @@
 import React from "react";
 import Link from "next/link";
+import ContactForm from "@/components/Contact/ContactForm";
 
 const CallToAction = ({
-  title = "Ready to shoot",
+  title = "Ready to shoot in",
   em = "Varanasi?",
-  text = "Whether you are a first-time visitor or a seasoned photographer, get in touch and let us build something meaningful together.",
+  text = "Tell us when you are coming and what you dream of photographing. First trip to India or tenth, beginner or professional, you are welcome here, and we will help you plan it.",
   second = { href: "/tours-workshops", label: "View all tours" },
+  form = false, // Shows a short message form instead of the buttons.
 }) => (
-  <section className="cta-section">
-    <h2 className="cta-h">{title}<br /><em>{em}</em></h2>
+  <section className={`cta-section ${form ? "cta-with-form" : ""}`}>
+    <h2 className="cta-h">{title}{form ? " " : <br />}<em>{em}</em></h2>
     <p className="cta-sub">{text}</p>
-    <div className="cta-row">
-      <Link href="/contact" className="btn-amber">Get in touch</Link>
-      <Link href={second.href} className="btn-outline-light">{second.label}</Link>
-    </div>
+    {form ? (
+      <ContactForm short />
+    ) : (
+      <div className="cta-row">
+        <Link href="/contact" className="btn-amber">Get in touch</Link>
+        <Link href={second.href} className="btn-outline-light">{second.label}</Link>
+      </div>
+    )}
   </section>
 );
 

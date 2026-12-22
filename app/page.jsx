@@ -19,15 +19,15 @@ export const metadata = {
 };
 
 const Home = () => (
-  <>
+  <div className="home">
     <HeroCarousel />
     <Locations />
     <Services />
     <Team />
     <Reviews />
     <Videos />
-    <CallToAction />
-  </>
+    <CallToAction form />
+  </div>
 );
 
 export default Home;

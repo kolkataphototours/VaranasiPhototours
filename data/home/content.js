@@ -9,6 +9,7 @@ export const locations = [
     slug: "ganges",
     seoTitle: "Ghats of Varanasi Photography Tour",
     image: "/images/Shootingsites/Ganges/varanasi-ghats-orange-temple-offering.jpg",
+    alt: "A man pouring water from a brass pot beside an orange temple on the ghats of Varanasi",
     text: "A slow walk along the river from first light. People bathing, praying, rowing and drinking chai, all on the same steps.",
     heading: ["Ghats", "of Varanasi"],
     about: [
@@ -21,6 +22,7 @@ export const locations = [
     slug: "ganga",
     seoTitle: "Ganga Aarti Photography in Varanasi",
     image: "/images/Shootingsites/Ganga/ganga-aarti-varanasi-three-priests-fire-lamps.jpg",
+    alt: "Three young priests lifting flaming lamps together during the Ganga Aarti in Varanasi",
     text: "Every evening, priests offer fire to the river Ganga. Big brass lamps, smoke, bells and a crowd that goes quiet.",
     heading: ["Ganga Aarti", "ceremony"],
     about: [
@@ -33,6 +35,7 @@ export const locations = [
     slug: "streets",
     seoTitle: "Varanasi Street Photography Tour",
     image: "/images/Shootingsites/Streets/varanasi-street-photography-cycle-rickshaw.jpg",
+    alt: "A cycle rickshaw and its driver in front of old blue doors in Varanasi",
     text: "Narrow lanes, painted walls, cows, chai shops and open doors. This is where the city really lives.",
     heading: ["Streets and lanes", "of Varanasi"],
     about: [
@@ -45,7 +48,8 @@ export const locations = [
     slug: "flower-market",
     seoTitle: "Varanasi Flower Market Photography",
     image: "/images/Shootingsites/Flowers/varanasi-flower-market-morning-sellers.jpg",
-    text: "Heaps of orange and yellow marigold, sold early in the morning before they reach the temples.",
+    alt: "Flower sellers with sacks of roses, marigolds and white flowers in the morning light",
+    text: "Heaps of orange and yellow marigolds, sold early in the morning before they reach the temples.",
     heading: ["Flower market", "of Varanasi"],
     about: [
       "No puja in Varanasi is complete without flowers, and this is where they come from. Early in the morning, sellers arrive with marigolds and roses, some in big sacks and some already made into long garlands.",
@@ -57,6 +61,7 @@ export const locations = [
     slug: "sadhu",
     seoTitle: "Varanasi Sadhu and Boat Photography",
     image: "/images/Shootingsites/Sadhu/varanasi-sadhu-boat-shoot-gulls.jpg",
+    alt: "A sadhu in a tall headdress on a boat, surrounded by gulls on the Ganges in Varanasi",
     text: "A sadhu, a wooden boat and the first light on the Ganges. Quiet, simple and all the time you need for a portrait.",
     heading: ["Sadhu and early morning", "boat shoot"],
     about: [
@@ -65,12 +70,13 @@ export const locations = [
     ],
   },
   {
-    name: "Nagas and Aghoris Shoot",
+    name: "Naga and Aghori Shoot",
     slug: "nagas",
     seoTitle: "Naga and Aghori Photography in Varanasi",
     image: "/images/Shootingsites/Nagas/varanasi-aghori-standing-on-boat-with-skull.jpg",
-    text: "Holy men who have left the normal life behind and given everything to Shiva. Strong faces, and stories to go with them.",
-    heading: ["Nagas and Aghoris", "shoot"],
+    alt: "An Aghori standing at the bow of a boat on the Ganges in Varanasi, holding up a skull",
+    text: "Holy men who have left normal life behind and given everything to Shiva. Strong faces, and stories to go with them.",
+    heading: ["Naga and Aghori", "shoot"],
     about: [
       "Nagas and Aghoris are both followers of Lord Shiva, but their paths are different. Nagas leave everything behind, even their clothes, and cover the body with ash. Aghoris do their practice around the cremation grounds, and are not afraid of the things most of us stay away from.",
       "People have many wrong ideas about them. Sit with them for some time and you will see a different side. We introduce you first, ask before we shoot and take it slowly. Respect comes first here, and the portraits are much better because of it.",
@@ -81,6 +87,7 @@ export const locations = [
     slug: "brick",
     seoTitle: "Varanasi Brick Factory Photography",
     image: "/images/Shootingsites/Brick/varanasi-brick-factory-workers-carrying-bricks.jpg",
+    alt: "Workers carrying bricks through a brick factory near Varanasi",
     text: "Outside the city, bricks are still made by hand. Dust, smoke, tall walls of brick and very hard-working people.",
     heading: ["Brick factory", "near Varanasi"],
     about: [
@@ -93,6 +100,7 @@ export const locations = [
     slug: "mud",
     seoTitle: "Varanasi Mud Wrestling Photography",
     image: "/images/Shootingsites/Mud/1.jpg",
+    alt: "A wrestler lifting weights against a red wall in a Varanasi akhara",
     text: "Kushti, the old Indian way of wrestling, in a mud pit called an akhara. Early mornings, sweat and discipline.",
     heading: ["Mud wrestling", "in Varanasi"],
     about: [
@@ -106,7 +114,7 @@ export const services = [
   {
     title: "Photo Tours",
     subtitle: "Guided photo tours through the ghats, lanes and villages of Varanasi.",
-    text: "Discover hidden gems and iconic locations with a team who knows the city from the inside out.",
+    text: "Discover hidden gems and iconic locations with a team that knows the city from the inside out.",
     image: "/images/home/services/photo-tour-hands-in-red-cloth.jpg",
     alt: "Close view of a woman's hand and sleeve in deep red cloth",
     focus: "50% 65%", // the part to keep in view when the card crops the photo

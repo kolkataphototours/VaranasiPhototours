@@ -240,7 +240,7 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 .contact-info { display: flex; flex-wrap: wrap; gap: 2.5rem; }
 .contact-item { font-weight: 500; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; }
 .contact-item a:hover { text-decoration: underline; }
-.site-footer { background: #fff; }
+.site-footer { background: var(--cream); }
 .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; max-width: calc(var(--width) + 6rem); margin: 0 auto; }
 .footer-col { padding: 3rem 2.5rem; border-right: 1px solid var(--border); }
 .footer-col:first-child { padding-left: 3rem; }
@@ -360,7 +360,37 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 }
 @media (max-width: 600px) {
   .hr-head { flex-wrap: wrap; margin-bottom: 1.5rem; }
-  .hr-head .sec-h { font-size: clamp(1.45rem, 7.4vw, 1.9rem); white-space: nowrap; }
+  .home .hr-head .sec-h { font-size: clamp(1.4rem, 6.9vw, 1.9rem); white-space: nowrap; }
   .hr-row { display: flex; margin: 0 -1.25rem; padding: 0 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; scrollbar-width: none; }
   .hr-item { flex: 0 0 84%; scroll-snap-align: start; }
+}
+
+/* Home page: every section shares the same spacing and heading size. */
+.home .section { padding-top: 5rem; padding-bottom: 5rem; }
+.home .sec-h, .home .cta-h { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+.home .hc-heading { font-size: clamp(1.9rem, 3.4vw, 2.3rem); }
+.home .team-head { margin-bottom: 2.25rem; }
+.home .team-head > p, .home .loc-desc, .home .team-short { text-wrap: pretty; }
+.cta-h, .cta-sub { text-wrap: balance; }
+.home .home-reviews { padding-bottom: 2rem; }
+.home .home-reviews + .section { padding-top: 2.5rem; }
+.home .sec-more { margin-top: 2.5rem; }
+.cta-with-form { padding: 4.5rem 3rem; }
+.cta-with-form .cta-sub { max-width: 60ch; margin-bottom: 2.25rem; }
+.cta-with-form .contact-form { max-width: 720px; margin: 0 auto; gap: 1.25rem; text-align: left; }
+.cta-with-form .contact-form > label { color: rgba(247, 243, 236, .75); }
+.cta-with-form .form-actions { justify-content: center; margin-top: .5rem; }
+.cta-with-form .contact-form-status { min-height: 0; text-align: center; }
+.cta-with-form .contact-form-status:empty { margin-top: -1.25rem; }
+@media (max-width: 960px) {
+  .home .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .home .home-reviews { padding-bottom: 1.5rem; }
+  .home .home-reviews + .section { padding-top: 1.5rem; }
+  .cta-with-form { padding: 3.5rem 1.5rem; }
+}
+@media (max-width: 600px) {
+  .home .section { padding-top: 3rem; padding-bottom: 3rem; }
+  .home .home-reviews { padding-bottom: 1.25rem; }
+  .home .home-reviews + .section { padding-top: 1.25rem; }
+  .cta-with-form .form-actions > * { width: 100%; text-align: center; }
 }
