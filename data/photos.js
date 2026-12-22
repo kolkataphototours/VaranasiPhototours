@@ -111,7 +111,7 @@ export const locationPhotos = {
     ["varanasi-aghori-shrine-drum", "A holy man playing a small drum below a painting of Shiva, beside a red shrine"],
     ["varanasi-naga-sadhu-ash-profile", "A Naga sadhu covered in ash, sitting in profile against orange cloth", "50% 10%"],
     ["varanasi-hands-raised-from-ganges", "Two hands raised in prayer from the water of the Ganges, with Varanasi in the distance"],
-    [3, "An Aghori standing at the bow of a boat, holding up a skull"],
+    ["varanasi-aghori-standing-on-boat-with-skull", "An Aghori standing at the bow of a boat on the Ganges in Varanasi, holding up a skull"],
     [1, "An ascetic drinking from a skull bowl on the riverbank"],
     [4, "An Aghori holding a skull on a boat on the Ganges"],
     [2, "An Aghori seated on a boat among gulls on the Ganges"],
