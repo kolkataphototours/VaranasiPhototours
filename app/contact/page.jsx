@@ -9,7 +9,7 @@ import { breadcrumbs } from "@/data/site/structured";
 export const metadata = pageMetadata({
   title: "Contact and Bookings",
   description:
-    "Plan a photo tour, workshop or shoot in Varanasi. Tell us your dates and what you want to photograph, or reach us by phone or WhatsApp.",
+    "Plan a photo tour, workshop or shoot in Varanasi. Tell us your dates and what you want to photograph, or reach us by phone, email or WhatsApp.",
   path: "/contact/",
 });
 
@@ -33,6 +33,7 @@ const Contact = () => (
           <p className="footer-col-title">Reach us directly</p>
           <dl className="contact-details">
             <div><dt>Phone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
+            <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
             <div><dt>Location</dt><dd>{site.location}</dd></div>
             <div><dt>Instagram</dt><dd><a href={site.instagram} target="_blank" rel="noopener noreferrer">@shivam_photofarm</a></dd></div>
             <div><dt>YouTube</dt><dd><a href={site.youtube} target="_blank" rel="noopener noreferrer">@VaranasiPhotoTours</a></dd></div>

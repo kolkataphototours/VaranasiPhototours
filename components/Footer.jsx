@@ -75,6 +75,10 @@ const Footer = () => (
             <a className="footer-contact-val" href={site.phoneHref}>{site.phone}</a>
           </div>
           <div className="footer-contact-item">
+            <span className="footer-contact-label">Email</span>
+            <a className="footer-contact-val" href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+          <div className="footer-contact-item">
             <span className="footer-contact-label">Location</span>
             <span className="footer-contact-val">{site.location}</span>
           </div>

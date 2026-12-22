@@ -6,6 +6,7 @@ export const site = {
   location: "Varanasi, Uttar Pradesh, India",
   phone: "+91 8240668648",
   phoneHref: "tel:+918240668648",
+  email: "varanasiphototours@gmail.com",
   whatsapp: "https://wa.me/918240668648",
   instagram: "https://www.instagram.com/shivam_photofarm",
   facebook: "https://www.facebook.com/shivam.pandey.75286",
