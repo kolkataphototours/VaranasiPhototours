@@ -43,7 +43,7 @@ const LinkList = ({ items }) => (
 
 const Person = async ({ params }) => {
   const person = find((await params).person);
-  const { name, role, header, intro, text, numbers, work, awards, press, photos, videos, quote, links } = person;
+  const { name, role, header, intro, text, numbers, work, awards, awardText, press, photos, videos, quote, links } = person;
   const [first, last] = name.split(" ");
   const path = `${personPath(person)}/`;
 
@@ -97,14 +97,26 @@ const Person = async ({ params }) => {
       {awards && (
         <section className="section">
           <div className="section-inner tour-row">
-            <div>
-              <h2 className="sec-h">Exhibitions <em>and awards</em></h2>
-              <LinkList items={awards} />
-            </div>
-            <div>
-              <h2 className="sec-h">Interviews <em>and features</em></h2>
-              <LinkList items={press} />
-            </div>
+            {press ? (
+              <>
+                <div>
+                  <h2 className="sec-h">Exhibitions <em>and awards</em></h2>
+                  <LinkList items={awards} />
+                </div>
+                <div>
+                  <h2 className="sec-h">Interviews <em>and features</em></h2>
+                  <LinkList items={press} />
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="tour-text">
+                  <h2 className="sec-h">{first}&apos;s <em>award</em></h2>
+                  <p>{awardText}</p>
+                </div>
+                <LinkList items={awards} />
+              </>
+            )}
           </div>
         </section>
       )}
