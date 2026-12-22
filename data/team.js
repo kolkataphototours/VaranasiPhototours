@@ -21,7 +21,10 @@ export const team = [
     photo: "/images/team/shivam-pandey-with-sadhus-varanasi.jpg",
     alt: "Shivam Pandey, founder of Varanasi Photo Tours, holding his camera beside sadhus in Varanasi",
     short: "Born in Varanasi and raised in Kolkata, Shivam has been photographing for over a decade and teaches photography workshops across India.",
-    header: { image: "/images/team/shivam-pandey-photographer-varanasi.jpg", alt: "Photographer Shivam Pandey with his camera, sitting among sadhus in front of a painted wall in Varanasi", focus: "55% 25%" },
+    header: {
+      image: "/images/team/photographer-shivam-pandey-with-sadhus-varanasi.jpg", alt: "Photographer Shivam Pandey with his camera, sitting among sadhus in front of a painting of Ganesh in Varanasi",
+      focus: "50% 15%", whole: true, share: "/images/team/shivam-pandey-photographer-varanasi.jpg",
+    },
     intro: {
       title: "Born in Varanasi,", em: "raised in Kolkata",
       image: "/images/team/shivam-pandey-showing-photo-to-sadhu-varanasi.jpg", alt: "Shivam Pandey showing a sadhu a photo on his camera beside the Ganges in Varanasi", focus: "50% 30%",

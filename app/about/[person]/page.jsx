@@ -21,8 +21,8 @@ export const generateStaticParams = () => team.map(({ id }) => ({ person: id }))
 
 export const generateMetadata = async ({ params }) => {
   const person = find((await params).person);
-  const { image, alt } = person.header;
-  const metadata = pageMetadata({ ...person.seo, path: `${personPath(person)}/`, image: { url: image, alt } });
+  const { image, alt, share = image } = person.header;
+  const metadata = pageMetadata({ ...person.seo, path: `${personPath(person)}/`, image: { url: share, alt } });
   const [first, last] = person.name.split(" ");
   return { ...metadata, openGraph: { ...metadata.openGraph, type: "profile", firstName: first, lastName: last } };
 };
