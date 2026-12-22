@@ -22,7 +22,7 @@ export const faqs = [
   },
   {
     question: "How long is a photo tour, and what time do we shoot?",
-    answer: "A tour day has two sessions of 3.5 hours each. The morning session is from 6:00 to 9:30 am, and the afternoon session is from 2:00 to 5:30 pm. We take a break in between. We shoot at these times because the light is really nice then.",
+    answer: "A tour day has two sessions of 3.5 hours each. The morning session is from 6:00 to 9:30 am, and the afternoon session is from 2:00 to 5:30 pm. We take a break in between. We shoot at these times because the light is really nice then. For the Ganga Aarti, which happens after sunset, we stay later with you.",
   },
   {
     question: "When is the best time to visit Varanasi for photography?",

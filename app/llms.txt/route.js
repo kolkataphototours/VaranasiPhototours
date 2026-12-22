@@ -19,7 +19,7 @@ export function GET() {
 - Location: ${site.location}
 - Phone and WhatsApp: ${site.phone}
 - Email: ${site.email}
-- Tour hours: 6:00 to 9:30 am and 2:00 to 5:30 pm, with a break in between
+- Tour hours: 6:00 to 9:30 am and 2:00 to 5:30 pm, with a break in between. For the Ganga Aarti, after sunset, we stay later.
 - Best months: September to April
 - Tours: private, or in a group by pre-booking
 - Price: on request
