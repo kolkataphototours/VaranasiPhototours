@@ -1,6 +1,6 @@
 // Details shared by the header, footer and contact page.
 export const site = {
-  name: "Varanasi Photo Tours",
+  name: "Varanasi Phototours",
   // The public address, used in search results, sharing previews and the sitemap.
   url: "https://www.varanasiphototours.com",
   location: "Varanasi, Uttar Pradesh, India",

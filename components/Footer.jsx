@@ -30,7 +30,7 @@ const Footer = () => (
     <footer className="site-footer">
       <div className="footer-top">
         <div className="footer-col">
-          <p className="footer-brand-name">{site.name}</p>
+          <img className="footer-logo" src="/images/logo/varanasi-phototours-logo.svg" alt={site.name} width={1080} height={556} loading="lazy" />
           <p className="footer-tagline">
             Sister company of{" "}
             <a href={site.sisterSite} target="_blank" rel="noopener noreferrer">Kolkata Photo Tours</a>
