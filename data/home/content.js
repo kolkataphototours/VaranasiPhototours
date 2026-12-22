@@ -1,53 +1,97 @@
 import { getReview } from "@/data/reviews";
 
+// The places we take photographers to, in the order the cards appear.
+// `name` and `text` are the card. `heading` and `about` are the title (second half in
+// amber) and the description on the page that opens from it.
 export const locations = [
   {
-    name: "Sadhu Boat Shoot",
-    slug: "sadhu",
-    image: "/images/Shootingsites/Sadhu/2.jpg",
-    text: "Out on the Ganges with a sadhu in a wooden boat. Open water, soft light and time to work on a portrait.",
+    name: "Ghats of Varanasi Photo Walk",
+    slug: "ganges",
+    image: "/images/Shootingsites/Ganges/6.jpg",
+    text: "A slow walk along the river, from the first light. People bathing, praying, rowing and drinking chai, all on the same steps.",
+    heading: ["Ghats of Varanasi", "photo walk"],
+    about: [
+      "Varanasi has more than 80 ghats, and no two of them feel the same. One is full of people taking their morning bath, the next one is quiet, with just a boatman fixing his boat.",
+      "We start before sunrise and walk slowly, because the light changes every few minutes and so does the life on the steps. You will find priests, pilgrims, kids flying kites and old men who have been coming here every day for years. Bring comfortable shoes, and don't be in a hurry.",
+    ],
   },
   {
-    name: "Ganga Aarti",
+    name: "Ganga Aarti Ceremony",
     slug: "ganga",
     image: "/images/Shootingsites/Ganga/4.jpg",
-    text: "Priests, fire and smoke on the ghats after dark. A ritual full of gesture, movement and strong light.",
+    text: "Every evening, priests offer fire to the river Ganga. Big brass lamps, smoke, bells and a crowd that goes quiet.",
+    heading: ["Ganga Aarti", "ceremony"],
+    about: [
+      "Every evening after sunset, young priests stand facing the river and thank Mother Ganga with fire, incense and the sound of the conch. You hear the bells first, and then the lamps come up.",
+      "It is a beautiful thing to photograph, but not an easy one. It is dark, there is a lot of movement and there is always a crowd. We go early to find a good place, and help you with your settings so that you get the flames, the smoke and the faces.",
+    ],
   },
   {
-    name: "Ganges Shore Line",
-    slug: "ganges",
-    image: "/images/Shootingsites/Ganges/2.jpg",
-    text: "Boats, birds and bathers along the river. Daily rituals unfold here against wide, quiet water.",
-  },
-  {
-    name: "Nagas and Aghoris",
-    slug: "nagas",
-    image: "/images/Shootingsites/Nagas/1.jpg",
-    text: "Portraits of the ascetics who live by the river, approached with patience and respect.",
-  },
-  {
-    name: "Streets and Lanes",
+    name: "Streets and Lanes of Varanasi",
     slug: "streets",
     image: "/images/Shootingsites/Streets/1.jpg",
-    text: "Painted walls, open doorways and everyday life in the narrow lanes of the old city.",
+    text: "Narrow lanes, painted walls, cows, chai shops and open doors. This is where the city really lives.",
+    heading: ["Streets and lanes", "of Varanasi"],
+    about: [
+      "Behind the ghats there is another Varanasi. The lanes are so narrow that sometimes you have to wait for a cow to pass. There are small temples in the corners, old blue and yellow walls, and chai being made on every other turn.",
+      "It is easy to get lost here, and honestly that is the best part. We walk without a rush, stop where the light is good and talk to the people. Say hello first, have a chai with them, and the photo comes on its own.",
+    ],
+  },
+  {
+    name: "Flower Market of Varanasi",
+    slug: "flower-market",
+    // These two photos stand in until there are pictures of the market itself.
+    image: "/images/gallery/47.jpg",
+    text: "Heaps of orange and yellow marigold, sold early in the morning before they reach the temples.",
+    heading: ["Flower market", "of Varanasi"],
+    about: [
+      "No puja in Varanasi is complete without flowers, and this is where they come from. Early in the morning, sellers arrive with marigolds and roses, some in big sacks and some already made into long garlands.",
+      "It is loud, crowded and full of colour. People carry garlands on their shoulders, argue over the price and run to the next buyer. Come early, keep your lens wide and be ready to move, because nobody stops for the camera here.",
+    ],
+  },
+  {
+    name: "Sadhu and Early Morning Boat Shoot",
+    slug: "sadhu",
+    image: "/images/Shootingsites/Sadhu/2.jpg",
+    text: "A sadhu, a wooden boat and the first light on the Ganges. Quiet, simple and all the time you need for a portrait.",
+    heading: ["Sadhu and early morning", "boat shoot"],
+    about: [
+      "We go out on the river with a sadhu while the city is still waking up. The water is calm, the light is soft and the ghats are behind you. In winter there is mist, and the birds come close to the boat.",
+      "This one is not rushed. You have time to try different angles, change your lens and work on a proper portrait. We help with the light and with talking to the sadhu, so you can just think about your picture.",
+    ],
+  },
+  {
+    name: "Nagas and Aghoris Shoot",
+    slug: "nagas",
+    image: "/images/Shootingsites/Nagas/1.jpg",
+    text: "Holy men who have left the normal life behind and given everything to Shiva. Strong faces, and stories to go with them.",
+    heading: ["Nagas and Aghoris", "shoot"],
+    about: [
+      "Nagas and Aghoris are both followers of Lord Shiva, but their paths are different. Nagas leave everything behind, even their clothes, and cover the body with ash. Aghoris do their practice around the cremation grounds, and are not afraid of the things most of us stay away from.",
+      "People have many wrong ideas about them. Sit with them for some time and you will see a different side. We introduce you first, ask before we shoot and take it slowly. Respect comes first here, and the portraits are much better because of it.",
+    ],
   },
   {
     name: "Brick Factory",
     slug: "brick",
     image: "/images/Shootingsites/Brick/2.jpg",
-    text: "Workers, dust and towering stacks of brick. Strong shapes and hard physical work.",
-  },
-  {
-    name: "Dhobi Ghat",
-    slug: "dhobi",
-    image: "/images/Shootingsites/Dhobi/4.jpg",
-    text: "Washermen at work on the river's edge, with long lines of cloth drying across the steps.",
+    text: "Outside the city, bricks are still made by hand. Dust, smoke, tall walls of brick and very hard-working people.",
+    heading: ["Brick factory", "near Varanasi"],
+    about: [
+      "A short drive from the city, there are brick kilns where most of the work is still done by hand. The clay is shaped, dried in the sun, carried to the kiln and baked. Many of the workers live right here with their families.",
+      "For photos you get everything: long lines of bricks, dust in the light, tall chimneys and strong faces. It is hard work, so we go with respect, spend time with the people and never get in their way. The kilns usually close in the monsoon, so ask us about the dates.",
+    ],
   },
   {
     name: "Mud Wrestling",
     slug: "mud",
     image: "/images/Shootingsites/Mud/1.jpg",
-    text: "Inside a traditional wrestling school, where training, colour and low light meet.",
+    text: "Kushti, the old Indian way of wrestling, in a mud pit called an akhara. Early mornings, sweat and discipline.",
+    heading: ["Mud wrestling", "in Varanasi"],
+    about: [
+      "Kushti is the traditional wrestling of India, and Varanasi still has its old akharas. The wrestlers come early in the morning, pray to Hanuman ji and then step into the mud. For them this soil is holy, it is not just a place to fight.",
+      "You can photograph the training, the exercises with heavy wooden clubs and the quiet moments in between. The light inside is low and the action is quick, so we help you with your settings.",
+    ],
   },
 ];
 

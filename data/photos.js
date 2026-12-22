@@ -109,12 +109,10 @@ export const locationPhotos = {
     [5, "The chimney of a brick kiln under a blue sky"],
     [3, "A woman walking past a stack of bricks"],
   ]),
-  dhobi: folder("Shootingsites/Dhobi", [
-    [4, "A washerman among cloth drying on the steps of a Varanasi ghat"],
-    [3, "A man seen past hanging blue cloth at the dhobi ghat"],
-    [1, "A washerman wading into the Ganges"],
-    [5, "A camel framed by pink cloth on the sand by the river"],
-    [2, "A bundle floating beside the washing steps on the Ganges"],
+  // Stand-ins until there are photos of the market in Varanasi.
+  "flower-market": folder("gallery", [
+    [47, "A garland seller among piles of marigolds"],
+    [8, "A flower seller wearing strings of marigold garlands"],
   ]),
   mud: folder("Shootingsites/Mud", [
     [6, "Wrestlers training in the mud of a traditional akhara in Varanasi"],

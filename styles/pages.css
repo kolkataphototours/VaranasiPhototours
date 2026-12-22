@@ -21,6 +21,7 @@
 .page-hero h1 { max-width: 18ch; font-weight: var(--heading); font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: 1.04; letter-spacing: -.03em; }
 .page-hero h1 em { color: var(--amber-light); }
 .page-hero-sub { max-width: 52ch; margin-top: 1.25rem; line-height: 1.8; color: rgba(247, 243, 236, .78); }
+.page-hero-sub + .page-hero-sub { margin-top: 1rem; }
 .page-hero.tall .page-hero-sub { font-weight: 400; font-size: 1.2rem; line-height: 1.6; }
 .page-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.25rem; }
 
