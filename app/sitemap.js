@@ -1,20 +1,31 @@
-import { tourKeys } from "@/data/tours";
-import { locations } from "@/data/home/content";
-import { reviewIds } from "@/data/reviews";
+import { locations, services } from "@/data/home/content";
+import { slides } from "@/data/home/slides";
+import { galleryPhotos, locationPhotos } from "@/data/photos";
+import { getReview, reviewIds } from "@/data/reviews";
 import { site } from "@/data/site";
+import { photoUrl } from "@/data/site/structured";
+import { team } from "@/data/team";
+import { photosFor, tourKeys, tours } from "@/data/tours";
 
 export const dynamic = "force-static";
 
+// `photos` lists the pictures on the page, so image search finds them all.
+const page = (path, photos = []) => ({
+  url: `${site.url}${path}/`,
+  images: [...new Set(photos)].map(photoUrl),
+});
+const sources = (photos) => photos.map(({ src }) => src);
+
 export default function sitemap() {
   return [
-    "",
-    "/tours-workshops",
-    ...tourKeys.map((key) => `/tours-workshops/${key}`),
-    "/gallery",
-    ...locations.map(({ slug }) => `/gallery/${slug}`),
-    "/reviews",
-    ...reviewIds.map((id) => `/reviews/${id}`),
-    "/about",
-    "/contact",
-  ].map((path) => ({ url: `${site.url}${path}/` }));
+    page("", [...sources(slides), ...[...locations, ...services].map(({ image }) => image)]),
+    page("/tours-workshops", tourKeys.map((key) => photosFor(key)[0].src)),
+    ...tourKeys.map((key) => page(`/tours-workshops/${key}`, [tours[key].hero.image, tours[key].intro.image, ...sources(photosFor(key))])),
+    page("/gallery", sources(galleryPhotos)),
+    ...locations.map(({ slug }) => page(`/gallery/${slug}`, sources(locationPhotos[slug]))),
+    page("/reviews"),
+    ...reviewIds.map((id) => page(`/reviews/${id}`, sources(getReview(id).pics))),
+    page("/about", team.map(({ photo }) => photo)),
+    page("/contact"),
+  ];
 }

@@ -2,6 +2,11 @@
 // `link` is optional. The first half shows in the left column, the second half in the right.
 export const faqs = [
   {
+    question: "What is Varanasi Photo Tours?",
+    answer: "We are a small team of local photographers and filmmakers in Varanasi, India. We lead photo tours and photography workshops here, plan private photo tours across India, and work as fixers for photographers and film crews. Shivam Pandey and Arvind Patwal lead the tours and workshops, and Shubham Pandey looks after the logistics.",
+    link: { href: "/about", label: "Meet the team" },
+  },
+  {
     question: "Do I need to be a professional photographer to join?",
     answer: "No. Beginners and professionals are both welcome, and you get personal help from start to finish. Just tell us how much experience you have, and we will plan the day around it.",
   },
@@ -23,6 +28,11 @@ export const faqs = [
     question: "Can I book a private photo tour?",
     answer: "Yes. We plan a private tour with you, around what you want to photograph and at your own pace. It can be only Varanasi, or we can travel to other parts of India as well.",
     link: { href: "/tours-workshops/customized", label: "About private tours" },
+  },
+  {
+    question: "Do you run photo tours outside Varanasi?",
+    answer: "Yes. We plan customized photo tours in other parts of India as well, as long or as short as you like. We also have a sister company in Kolkata, Kolkata Photo Tours.",
+    link: { href: "/tours-workshops/customized", label: "Photo tours across India" },
   },
   {
     question: "Is it okay to photograph sadhus and local people?",

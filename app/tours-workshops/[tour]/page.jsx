@@ -9,7 +9,7 @@ import PhotoGrid from "@/components/ui/PhotoGrid";
 import QuoteBand from "@/components/ui/QuoteBand";
 import VideoGrid from "@/components/ui/VideoGrid";
 import { pageMetadata, tourSeo } from "@/data/site/seo";
-import { breadcrumbs, tourService } from "@/data/site/structured";
+import { breadcrumbs, photoGallery, tourService } from "@/data/site/structured";
 import { photosFor, tourKeys, tours } from "@/data/tours";
 
 export const dynamicParams = false;
@@ -31,6 +31,7 @@ const TourPage = async ({ params }) => {
   return (
     <div className="page">
       <JsonLd data={tourService(tour, tourSeo[key], path)} />
+      <JsonLd data={photoGallery(photosTitle.join(" "), path, photos)} />
       <JsonLd data={breadcrumbs(["Tours & Workshops", "/tours-workshops/"], [tour.name, path])} />
       <PageHero tall eyebrow={hero.eyebrow} title={hero.title} em={hero.em} sub={hero.sub} image={hero.image} alt={hero.alt} focus={hero.focus}>
         <div className="page-hero-actions">

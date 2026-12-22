@@ -64,7 +64,12 @@ const TestimonialDetails3 = [
       feeling: 'Shivam has an amazing knowledge of the cities of India and what a photographer is uniquely looking for. I have worked with him for my Kolkata photo shoots, but I always recommend them to other photographers coming to India as well looking at the potential that he has for across India. They help you get the shot you want, help you navigate the language and culture, and what’s more, they are super enjoyable guys to be around. ',
       instagram: 'https://www.instagram.com/paulsomersphotography/',
       profilePic: 'paul-somers',
-      pics: ['somer/image-2.jpg', 'somer/image-3.jpg', 'somer/image-4.jpg', 'somer/image-5.jpg', 'somer/image-6.jpg',],
+      pics: [
+        ["paul-somers/rickshaw-puller-resting.jpg", "A rickshaw puller resting on his hand-pulled rickshaw"], 
+        ["paul-somers/sculptor-making-clay-bust.jpg", "A sculptor working on a clay bust of a bearded man"], 
+        ["paul-somers/bearded-man-in-red-turban-with-books.jpg", "A smiling man with a grey beard and a red turban in front of shelves of books"], 
+        ["paul-somers/friends-talking-in-coffee-house.jpg", "Friends talking at a table beside a bright window in a coffee house"], 
+        ["paul-somers/rickshaw-in-the-rain.jpg", "A man pulling a passenger in a hand-pulled rickshaw through the rain"],],
       gender: "he",
   
     },
@@ -76,7 +81,10 @@ const TestimonialDetails3 = [
       link: '/reviews/peoples',
       feeling: 'They were recommended to me through a mutual photographer friend. I had two days to spend in India on my own, and I needed the assistance of someone who knows what is happening in the city. They understand exactly what a photographer needs, are quick to learn what you are in the mood for, and will tailor the day’s schedule accordingly. They are highly communicative and make it their personal goal to make sure you get what you need from the photo walk. During these two days, we wasted no time visiting bustling local markets, Mosques, and walking the busy streets of the city. Definitely, time well spent, highly recommended.',
       profilePic: 'george-voulderis',
-      pics: ['george/i1.jpeg', 'george/i2.jpeg', 'george/i3.jpeg'],
+      pics: [
+        ["george-vourlidis/man-with-stick-in-dark-shop-kolkata.jpg", "A man in white leaning on a stick in a dark shop in Kolkata"], 
+        ["george-vourlidis/hand-pulled-rickshaw-kolkata.jpg", "A man running with a hand-pulled rickshaw on a street in Kolkata"], 
+        ["george-vourlidis/worker-breaking-wooden-crates-kolkata.jpg", "A worker taking apart wooden crates among tall stacks of wood in Kolkata"]],
       gender: "he",
   
     },
@@ -102,7 +110,11 @@ const TestimonialDetails3 = [
       feeling: 'I have been on a few tours with Shivam in the last couple of years. Every time I go out shooting in a group with him, I’m struck by a mixture of ...his knowledge, vision, and perspective-taking photos, personable relaxed friendly nature, and effortless patience towards amateurs like me. Each time I leave challenged by what I’ve learned and delighted by the culture, we and I have the privilege of connecting with through the lens.',
       instagram: 'https://instagram.com/light.365?igshid=MzRlODBiNWFlZA==',
       profilePic: 'alice',
-      pics: ['alice/i1.jpeg', 'alice/i2.jpeg', 'alice/i3.jpeg', 'alice/i4.jpeg'],
+      pics: [
+        ["alice-laing/man-carrying-sack-past-old-red-house.jpg", "A man carrying a large sack past an old red house with green shutters"], 
+        ["alice-laing/men-cooking-over-fire.jpg", "Two men cooking in a large iron pan over a fire"], 
+        ["alice-laing/man-in-red-turban-in-blue-lane.jpg", "A man in a red checked turban standing in a narrow blue lane"], 
+        ["alice-laing/tea-maker-beside-kettles.jpg", "A man sitting beside his kettles and pots of tea"]],
       gender: "she",
   
     },

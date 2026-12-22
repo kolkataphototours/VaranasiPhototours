@@ -17,7 +17,7 @@ const VideoGrid = ({ videos }) => {
           <button key={video.id} type="button" className="video-item" onClick={() => setPlaying(video)}>
             <span className="video-item-thumb">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
+              <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={`Video: ${video.title}`} loading="lazy" />
               <span className="video-item-play">
                 <span className="video-play-btn">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>

@@ -21,9 +21,9 @@ const Gallery = () => (
     <JsonLd data={photoGallery("Varanasi and India photo gallery", "/gallery/", galleryPhotos)} />
     <JsonLd data={breadcrumbs(["Gallery", "/gallery/"])} />
     <PageHero
-      eyebrow="Photography · Varanasi & India"
-      title="River, ritual,"
-      em="people."
+      eyebrow="River, ritual, people"
+      title="Varanasi photo"
+      em="gallery"
       sub="Photographs from the places we take photographers to, in Varanasi and across India."
     />
     <section className="gallery-wrap">

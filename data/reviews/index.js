@@ -20,7 +20,7 @@ export const getReview = (id) => {
     instagram,
     // Reviewers without a portrait get their initial instead.
     photo: profilePic === "no_profile" ? null : `/images/reviews/profile-image/${profilePic}.jpg`,
-    pics: pics.map((file) => `/images/reviews/photos/${file}`),
+    pics: pics.map(([file, alt]) => ({ src: `/images/reviews/photos/${file}`, alt: `${alt}, photographed by ${name}` })),
     href: `/reviews/${id}`,
   };
 };

@@ -1,0 +1,43 @@
+import { faqs } from "@/data/home/faqs";
+import { locations } from "@/data/home/content";
+import { site } from "@/data/site";
+import { tourSeo } from "@/data/site/seo";
+import { aboutBusiness } from "@/data/site/structured";
+import { team } from "@/data/team";
+import { tourKeys, tours } from "@/data/tours";
+
+export const dynamic = "force-static";
+
+const link = (name, path, text) => `- [${name}](${site.url}${path}): ${text}`;
+
+// A plain text summary of the website, for AI assistants that look for /llms.txt.
+export function GET() {
+  return new Response(`# ${site.name}
+
+> ${aboutBusiness}
+
+- Location: ${site.location}
+- Phone and WhatsApp: ${site.phone}
+- Contact and bookings: ${site.url}/contact/
+
+## Tours and services
+
+${tourKeys.map((key) => link(tours[key].name, `/tours-workshops/${key}/`, tourSeo[key].description)).join("\n")}
+
+## Places to photograph in Varanasi
+
+${locations.map(({ name, slug, text }) => link(name, `/gallery/${slug}/`, text)).join("\n")}
+
+## The team
+
+${team.map(({ id, name, role }) => link(name, `/about/#${id}`, role)).join("\n")}
+
+## Reviews
+
+${link("Reviews from photographers", "/reviews/", "What guests say about working with us, in their own words")}
+
+## Questions and answers
+
+${faqs.map(({ question, answer }) => `### ${question}\n\n${answer}`).join("\n\n")}
+`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

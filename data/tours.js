@@ -21,7 +21,7 @@ export const tours = {
     intro: {
       tag: "How it works",
       title: "The right place", em: "at the right time",
-      image: "/images/tours/photo-tours/sadhu-under-free-yoga-sign-at-varanasi-street-barber.jpg",
+      image: "/images/photos/varanasi-streets-barber-and-sadhu.jpg",
       alt: "A bearded sadhu with beads sitting behind a street barber and his customer in Varanasi",
       text: [
         "In Varanasi, a few minutes and a few steps can change the whole picture. We are photographers ourselves, so we know where the light falls in the morning, and where to stand when the evening prayers begin.",
@@ -53,7 +53,7 @@ export const tours = {
     intro: {
       tag: "With Shivam Pandey",
       title: "Learn in the field,", em: "not in a classroom",
-      image: "/images/tours/workshops/workshop-guest-photographing-street-vendor-up-close.jpg",
+      image: "/images/photos/workshop-guest-photographing-street-vendor-up-close.jpg",
       alt: "A workshop guest photographing a street vendor up close",
       text: [
         "On a workshop, you learn by taking photos. Shivam walks with you, shows you how he sees a scene, and helps you while you shoot. He has worked with photographers from all over the world, and he teaches each person at their own level.",
@@ -97,7 +97,7 @@ export const tours = {
     intro: {
       tag: "Made for you",
       title: "Tell us what you want", em: "to photograph",
-      image: "/images/tours/customized/herder-walking-through-line-camels-at-sunrise.jpg",
+      image: "/images/photos/herder-walking-through-line-camels-at-sunrise.jpg",
       alt: "A herder walking through a line of camels at sunrise",
       text: [
         "Every photographer is looking for something different. It can be the rituals on the Ganges, daily life on the streets, or a festival in another part of India. Tell us what you have in mind, and we plan the days with you.",
@@ -138,7 +138,7 @@ export const tours = {
     intro: {
       tag: "Varanasi and beyond",
       title: "You focus on the story,", em: "we handle the rest",
-      image: "/images/tours/fixers/clay-idol-goddess-durga-in-dim-workshop.jpg",
+      image: "/images/photos/clay-idol-goddess-durga-in-dim-workshop.jpg",
       alt: "A clay idol of the goddess Durga in a dim workshop",
       text: [
         "Varanasi is full of life, but it is not an easy place to work in. We know how to get around, whom to talk to, and how to approach people with respect for local customs.",

@@ -28,7 +28,7 @@ const Reviews = () => {
         title="What photographers say after shooting"
         em="with us."
         sub="“Our guests are the heroes of our story and their reviews are our reality.” Shivam Pandey"
-        image="/images/gallery/18.jpg"
+        image="/images/photos/sadhu-on-boat-surrounded-by-gulls-on-ganges-varanasi.jpg"
         alt="A sadhu on a boat surrounded by gulls on the Ganges"
       />
 
