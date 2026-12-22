@@ -10,7 +10,7 @@ export const teamClosing =
 
 // One entry per person, in the order they appear on the site. The page address is /about/<id>.
 // `text` is the main part of the page. `work` is what they do, with links to the right pages.
-// Optional: `numbers`, `awards`, `press`, `photos` (names in data/photos.js), `videos` and `quote`
+// Optional: `numbers`, `awards` (with `press`, or with `awardText` when there is no press), `photos` (names in data/photos.js), `videos` and `quote`
 // (copied word for word from that review). `links` also tell Google who the person is.
 export const team = [
   {
@@ -105,6 +105,7 @@ export const team = [
     text: [
       "Arvind Patwal is an accomplished photographer based in Varanasi. He has spent more than a decade photographing the city, its people and its everyday life.",
       "He leads our photography tours and workshops in Varanasi. With his local knowledge and his experience behind the camera, he helps visiting photographers discover the city beyond the usual routes and find pictures that mean something.",
+      "In 2025 he won a Regional Grant Award in Fujifilm's GFX Challenge Grant Program.",
     ],
     work: {
       title: "What Arvind", em: "does",
@@ -114,16 +115,25 @@ export const team = [
         { href: "/gallery", title: "Places in Varanasi", text: "See the city that he photographs" },
       ],
     },
+    awards: [
+      { title: "GFX Challenge Grant Program 2025", text: "Regional Grant Award, for The School of Second Chances", href: "https://www.fujifilm-x.com/global/gfx-challenge-grant-program/year-2025/regional-grant-award/arvind-patwal/" },
+    ],
+    awardText: "Fujifilm gave Arvind this grant for a documentary project about Aajibaichi Shala, a school in India for women over sixty. They could not study when they were young, and now they are learning to read, write and sign their names.",
+    award: "Fujifilm GFX Challenge Grant Program 2025, Regional Grant Award",
     seo: {
       title: "Arvind Patwal, Photographer in Varanasi",
-      description: "Arvind Patwal is a photographer based in Varanasi. He has photographed the city for more than a decade and leads our photo tours and workshops there.",
+      description: "Arvind Patwal is a photographer based in Varanasi. He won a Fujifilm GFX Challenge Regional Grant Award in 2025 and leads our photo tours and workshops.",
     },
     person: {
       jobTitle: ["Photographer", "Photography tour leader", "Photography workshop instructor"],
       homeLocation: "Varanasi, India",
-      knowsAbout: ["Photography", "Photo tours in Varanasi", "Photography workshops", "Varanasi"],
+      knowsAbout: ["Travel photography", "Documentary photography", "Photo tours in Varanasi", "Photography workshops", "Varanasi"],
     },
-    links: [],
+    links: [
+      { label: "Instagram", href: "https://www.instagram.com/arvindpatwalphotography/" },
+      { label: "YouTube", href: "https://www.youtube.com/@arvindpatwalphotography" },
+      { label: "Facebook", href: "https://www.facebook.com/patwal.77/" },
+    ],
   },
   {
     id: "shubham-pandey",
@@ -141,6 +151,7 @@ export const team = [
       "Shubham Pandey is a documentary film director, and the person behind the logistics that make our photography workshops and productions happen.",
       "He runs a dedicated logistics company that supports photography workshop hosts who come to India from around the world.",
       "He also works as a fixer. He arranges and manages photography and film productions in Varanasi and across India, from local access and permissions to transport, accommodation and coordination on the ground.",
+      "Shubham also runs India Travel Photography with his brother Shivam. He has worked with global brands in visual storytelling, and he supports fair trade organisations and NGOs in Kolkata.",
     ],
     work: {
       title: "What Shubham", em: "does",
@@ -162,7 +173,9 @@ export const team = [
       knowsAbout: ["Documentary filmmaking", "Fixer services in India", "Film production logistics", "Varanasi"],
     },
     links: [
+      { label: "India Travel Photography", href: "https://www.indiatravelphotography.com" },
       { label: "Instagram", href: "https://www.instagram.com/shubhxfilms/" },
+      { label: "Facebook", href: "https://www.facebook.com/shubham.pandey.346282" },
       { label: "YouTube", href: "https://www.youtube.com/channel/UCPw6vhyryjiINuskiMbe1_Q" },
       { label: "Behance", href: "https://www.behance.net/shubhampandey88" },
       { label: "WhatsApp", href: "https://wa.me/919875337430" },
