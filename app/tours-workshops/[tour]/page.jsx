@@ -58,7 +58,7 @@ const TourPage = async ({ params }) => {
       {approach && <Approach {...approach} />}
 
       <section className="section">
-        <div className="section-inner tour-row">
+        <div className={`section-inner tour-row ${intro.wide ? "wide-photo" : ""}`}>
           <div className="tour-text">
             <p className="sec-tag">{intro.tag}</p>
             <h2 className="sec-h">{intro.title} <em>{intro.em}</em></h2>
@@ -66,7 +66,7 @@ const TourPage = async ({ params }) => {
             <div className="tour-end"><Link href="/contact" className="btn-ink">Ask us a question →</Link></div>
           </div>
           <div className="tour-photo">
-            <Image src={intro.image} alt={intro.alt} fill sizes="(max-width:600px) 100vw, (max-width:1280px) 50vw, 610px" />
+            <Image src={intro.image} alt={intro.alt} fill style={{ objectPosition: intro.focus }} sizes={`(max-width:${intro.wide ? 1100 : 600}px) 100vw, (max-width:1280px) 50vw, 610px`} />
           </div>
         </div>
       </section>
