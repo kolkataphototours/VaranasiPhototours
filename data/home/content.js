@@ -68,7 +68,7 @@ export const locations = [
     name: "Nagas and Aghoris Shoot",
     slug: "nagas",
     seoTitle: "Naga and Aghori Photography in Varanasi",
-    image: "/images/Shootingsites/Nagas/varanasi-aghori-bathing-in-ganges.jpg",
+    image: "/images/Shootingsites/Nagas/varanasi-aghori-standing-on-boat-with-skull.jpg",
     text: "Holy men who have left the normal life behind and given everything to Shiva. Strong faces, and stories to go with them.",
     heading: ["Nagas and Aghoris", "shoot"],
     about: [
