@@ -99,7 +99,7 @@ export const faqPage = (faqs) => ({
   })),
 });
 
-export const photoGallery = (name, path, photos) => ({
+export const photoGallery = (name, path, photos, person) => ({
   "@type": "ImageGallery",
   name,
   url: abs(path),
@@ -107,10 +107,10 @@ export const photoGallery = (name, path, photos) => ({
     "@type": "ImageObject",
     contentUrl: photoUrl(src),
     caption: alt,
-    creditText: site.name,
-    copyrightNotice: site.name,
+    creditText: person ? person.name : site.name,
+    copyrightNotice: person ? person.name : site.name,
     acquireLicensePage: abs("/contact/"),
-    creator: { "@type": "Organization", "@id": businessId, name: site.name },
+    creator: person ? { "@type": "Person", "@id": personId(person), name: person.name } : { "@type": "Organization", "@id": businessId, name: site.name },
   })),
 });
 

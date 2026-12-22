@@ -201,6 +201,22 @@ const photos = {
   "two-workshop-guests-in-open-field-in-morning": "Two workshop guests in an open field in the morning",
   // Customized tours
   "traveller-two-motorbikes-in-mountain-desert": "A traveller with two motorbikes in a mountain desert",
+  // Photographs by Shivam, for his own page
+  "yellow-ambassador-taxis-in-kolkata": "Three yellow Ambassador taxis close together on a street in Kolkata",
+  "man-in-white-turban-and-shadow-of-smoker-on-yellow-wall": "A man in a white turban smoking, beside the shadow of another man smoking on a yellow wall",
+  "two-sadhus-with-trident-on-boat-and-gulls-varanasi": "Two sadhus in tall headdresses on a boat in Varanasi, one holding a trident, with gulls flying around them",
+  "man-carrying-brass-pots-down-red-stairs-india": "A man in a checked shawl carrying metal water pots down red stairs in India",
+  "boy-in-yellow-robe-leaving-blue-house-varanasi": "A boy in a yellow robe walking out of a bright blue house in a Varanasi lane",
+  "five-workers-in-truck-cabin-in-sunlight-india": "Five workers sitting inside a dark truck cabin, with sunlight on their faces",
+  "man-looking-up-with-light-on-his-chest-blue-cloth": "Close portrait of a man looking up, with sunlight on his chest and blue cloth behind him",
+  "shadow-of-man-behind-cloth-beside-river-india": "The shadow of a man with open arms on a cloth he is holding beside a river, as a boy runs past",
+  "sadhus-around-fire-in-tent-at-night": "Sadhus sitting around a fire in their tent at night",
+  "man-leaning-out-of-yellow-taxi-window-kolkata": "A man leaning out of the window of a yellow taxi in Kolkata",
+  "boatman-rowing-past-varanasi-ghats": "A boatman rowing a yellow boat past the ghats of Varanasi, with gulls on the Ganges",
+  "vegetable-sellers-at-market-in-backlight-india": "Three men packing vegetables at a market in India, with bright light behind them",
+  "man-lighting-lamp-in-orange-hanuman-temple-at-night": "A man with a small flame inside an orange Hanuman temple at night",
+  "ganga-aarti-varanasi-seen-from-under-orange-canopy": "Priests lifting fire lamps at Ganga Aarti in Varanasi, seen from under an orange canopy",
+  "man-smoking-beside-fire-on-riverbank-at-night": "A man smoking in the dark while a wood fire burns on the riverbank behind him",
 };
 
 export const pick = (...names) =>
