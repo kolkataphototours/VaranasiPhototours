@@ -1,7 +1,7 @@
 import { site } from "@/data/site";
 import { team } from "@/data/team";
 import { locations } from "@/data/home/content";
-import { tourKeys, tours } from "@/data/tours";
+import { serviceKeys, tourPath, tours } from "@/data/tours";
 import { tourSeo } from "@/data/site/seo";
 import imageLoader from "@/image-loader";
 
@@ -47,9 +47,9 @@ export const businessData = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Photo tours, workshops and services",
-        itemListElement: tourKeys.map((key) => ({
+        itemListElement: serviceKeys.map((key) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: `${tours[key].hero.title} ${tours[key].hero.em}`, description: tourSeo[key].description, url: abs(`/tours-workshops/${key}/`) },
+          itemOffered: { "@type": "Service", name: `${tours[key].hero.title} ${tours[key].hero.em}`, description: tourSeo[key].description, url: abs(`${tourPath(key)}/`) },
         })),
       },
       contactPoint: { "@type": "ContactPoint", telephone: site.phone, email: site.email, contactType: "bookings", url: abs("/contact/") },

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks, site } from "@/data/site";
 
-// The most specific link wins, so /tours-workshops/fixers highlights Fixers only.
+// The most specific link wins.
 const findActive = (pathname) =>
   navLinks
     .filter(({ href }) =>

@@ -19,7 +19,7 @@ export const site = {
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/tours-workshops", label: "Tours & Workshops" },
-  { href: "/tours-workshops/fixers", label: "Fixers" },
+  { href: "/fixers", label: "Fixers" },
   { href: "/reviews", label: "Reviews" },
   { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },

@@ -136,7 +136,7 @@ export const services = [
     image: "/images/home/services/photo-fixer-side-lit-portrait.jpg",
     alt: "Tight portrait of a man with grey stubble, lit from one side against black",
     focus: "50% 10%", // the part to keep in view when the card crops the photo
-    href: "/tours-workshops/fixers",
+    href: "/fixers",
   },
   {
     title: "Customized Photo Tours",

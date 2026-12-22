@@ -50,7 +50,7 @@ export const faqs = [
   {
     question: "Can you help with a film or a professional photo shoot?",
     answer: "Yes, we also work as fixers in Varanasi and across India. We help with research, permits, locations, translators, drivers, crew and equipment, so you can keep your mind on the shoot.",
-    link: { href: "/tours-workshops/fixers", label: "About our fixer services" },
+    link: { href: "/fixers", label: "About our fixer services" },
   },
   {
     question: "How do I book a photo tour in Varanasi?",
