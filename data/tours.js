@@ -21,8 +21,8 @@ export const tours = {
     intro: {
       tag: "How it works",
       title: "The right place", em: "at the right time",
-      image: "/images/tours/photo-tours/man-in-yellow-shawl-praying-beside-ganges.jpg",
-      alt: "A man in a yellow shawl praying beside the Ganges",
+      image: "/images/tours/photo-tours/sadhu-under-free-yoga-sign-at-varanasi-street-barber.jpg",
+      alt: "A bearded sadhu with beads sitting behind a street barber and his customer in Varanasi",
       text: [
         "In Varanasi, a few minutes and a few steps can change the whole picture. We are photographers ourselves, so we know where the light falls in the morning, and where to stand when the evening prayers begin.",
         "We also know many of the people who live and work here. We introduce you to them, so you can photograph their lives with respect. If you are a beginner, we help you with the camera. If you are a professional, we help you find the picture you came for.",
