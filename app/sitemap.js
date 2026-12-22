@@ -27,7 +27,7 @@ export default function sitemap() {
     ...locations.map(({ slug }) => page(`/gallery/${slug}`, sources(locationPhotos[slug]))),
     page("/reviews", [reviewsPage.hero.image]),
     ...reviewIds.map((id) => page(`/reviews/${id}`, sources(getReview(id).pics))),
-    page("/about", ["/images/team/shivam-pandey-at-taj-mahal.jpg", ...team.map(({ photo }) => photo)]),
+    page("/about", ["/images/team/varanasi-photo-tours-team-with-cameras-on-the-ghats.jpg", ...team.map(({ photo }) => photo)]),
     ...team.map((person) => page(personPath(person), [person.header.image, person.intro.image, person.photo])),
     page("/contact"),
   ];
