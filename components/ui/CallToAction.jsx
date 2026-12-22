@@ -10,7 +10,7 @@ const CallToAction = ({
   form = false, // Shows a short message form instead of the buttons.
 }) => (
   <section className={`cta-section ${form ? "cta-with-form" : ""}`}>
-    <h2 className="cta-h">{title}{form ? " " : <br />}<em>{em}</em></h2>
+    <h2 className="cta-h">{title}{" "}<em>{em}</em></h2>
     <p className="cta-sub">{text}</p>
     {form ? (
       <ContactForm dark />

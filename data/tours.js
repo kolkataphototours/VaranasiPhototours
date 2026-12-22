@@ -7,11 +7,11 @@ export const tours = {
   "photo-tours": {
     name: "Photo Tours",
     card: {
-      title: "Photo", em: "Tours",
-      tag: "Varanasi, for all skill levels",
-      text: "Discover the hidden corners and iconic places of Varanasi with a team of photographers. We take you to the right place at the right time, and help you make the most of the light.",
-      points: ["Sadhu boat shoots at dawn", "Ghats, markets and nearby villages", "Personal guidance from start to finish"],
-      cta: "Explore photo tours",
+      title: "Varanasi", em: "Photo Tours",
+      tag: "For all skill levels",
+      text: "We take you to the right place at the right time, from the famous ghats to lanes that most visitors never see. You take the photos, and we help you with the light and the people.",
+      points: ["Sadhu boat shoots at sunrise", "Ghats, lanes, markets and nearby villages", "Personal help from start to finish"],
+      cta: "See photo tours",
     },
     hero: {
       image: banner("Phototours", 2),
@@ -38,10 +38,10 @@ export const tours = {
     name: "Workshops",
     card: {
       title: "Photography", em: "Workshops",
-      tag: "Private or group, with Shivam",
-      text: "Learn on the streets with Shivam Pandey, who has worked with photographers from all over the world. The focus is on practice in the field, with support on editing afterwards.",
-      points: ["Private or group sessions", "Camera technique, light and storytelling", "Editing and colour grading"],
-      cta: "Explore workshops",
+      tag: "Private or group",
+      text: "Learn on the streets with Shivam Pandey, who has worked with photographers from all over the world. You practise in the field first, and then learn how to edit what you shot.",
+      points: ["Camera technique and settings", "Light, people and storytelling", "Editing and colour grading"],
+      cta: "See workshops",
     },
     hero: {
       image: banner("Workshop", 3),
@@ -80,10 +80,10 @@ export const tours = {
     name: "Customized Photo Tours",
     card: {
       title: "Customized", em: "Photo Tours",
-      tag: "Private, in Varanasi and across India",
-      text: "A private tour built around what you want to photograph. Set your own pace in Varanasi, or travel further into India with us.",
-      points: ["An itinerary designed with you", "Undivided attention from your tour leader", "Time to stay longer where it matters"],
-      cta: "Plan your own tour",
+      tag: "Varanasi and all of India",
+      text: "A private tour made around what you want to photograph. Stay only in Varanasi, or travel to other parts of India with us. You set the pace, so you never have to hurry.",
+      points: ["An itinerary planned with you", "Full attention from your tour leader", "More time in the places you like"],
+      cta: "See customized tours",
     },
     hero: {
       image: banner("Customized", 1),
@@ -118,11 +118,11 @@ export const tours = {
   fixers: {
     name: "Fixer Services",
     card: {
-      title: "Photography and film", em: "Fixers",
-      tag: "Varanasi and across India",
-      text: "If you are working on a photo series, documentary or commercial shoot, we handle the work on the ground so that you can focus on your creative vision.",
-      points: ["Research, permits and permissions", "Location scouting and local contacts", "Translators, drivers, crew and equipment"],
-      cta: "Explore fixer services",
+      title: "Photo and Film", em: "Fixers",
+      tag: "For photographers and filmmakers",
+      text: "Working on a documentary, a photo series or a commercial shoot? We do the work on the ground, in Varanasi and across India, so that you can keep your mind on the story.",
+      points: ["Research, permits and permissions", "Locations and local contacts", "Translators, drivers, crew and equipment"],
+      cta: "See fixer services",
     },
     hero: {
       image: banner("Fixers", 2),

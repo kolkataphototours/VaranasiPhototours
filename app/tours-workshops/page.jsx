@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import CallToAction from "@/components/ui/CallToAction";
 import JsonLd from "@/components/ui/JsonLd";
-import QuoteBand from "@/components/ui/QuoteBand";
+import { Avatar } from "@/components/ui/ReviewCard";
 import { locations } from "@/data/home/content";
+import { getReview } from "@/data/reviews";
 import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs } from "@/data/site/structured";
 import { photosFor, tourKeys, tours } from "@/data/tours";
@@ -16,65 +17,73 @@ export const metadata = pageMetadata({
   path: "/tours-workshops/",
 });
 
+// Copied word for word from the review.
+const review = getReview("10");
+const QUOTE = "Shivam’s knowledge of Varanasi’s old city is second to none and comes from someone who is intimately familiar with the place.";
+
 const facts = [
-  { number: "200+", title: "Photographers and filmmakers", text: "We have worked with, from all over the world" },
-  { number: "3", title: "People", text: "Photographers and a filmmaker, one team" },
+  { number: "200+", title: "Photographers and filmmakers", text: "People we have worked with, from all over the world" },
+  { number: "3", title: "Team members", text: "Two photographers and a filmmaker" },
   { number: String(locations.length), title: "Favourite locations", text: "From the river at sunrise to the old wrestling schools" },
 ];
 
+// Everything here starts on one of two lines: the left edge or the middle of the page.
 const Tours = () => (
-  <>
+  <div className="page">
     <JsonLd data={breadcrumbs(["Tours & Workshops", "/tours-workshops/"])} />
-    <section className="split-hero">
-      <div className="split-hero-inner">
-        <div>
-          <p className="sec-tag">Varanasi &amp; India</p>
-          <h1>Four ways to experience Varanasi through a <em>lens.</em></h1>
-          <p className="split-hero-text">
-            Whether you want to photograph with our team, learn on the streets, plan a private journey or get
-            support for a shoot, you work directly with people who know this city from the inside.
+    <section className="section">
+      <div className="section-inner tour-row">
+        <div className="tour-text">
+          <p className="sec-tag">Tours &amp; Workshops</p>
+          <h1>Four ways to photograph <em>Varanasi</em></h1>
+          <p>
+            Join a photo tour, learn in a photography workshop, plan a private trip or get help with your shoot.
+            Whatever you choose, you work directly with people who know this city from the inside.
           </p>
+          <div className="tour-end page-hero-actions">
+            <Link href="/contact" className="btn-ink">Plan your trip</Link>
+            <Link href="/gallery" className="btn-ghost-ink">See our photos</Link>
+          </div>
         </div>
-        <div className="split-hero-photo">
-          <Image src="/images/Shootingsites/Ganges/5.jpg" alt="A rowing boat among gulls on the Ganges at dusk" fill sizes="(max-width:960px) 100vw, 550px" preload fetchPriority="high" />
-          <span className="photo-label">Varanasi · The Ganges</span>
+        <div className="tour-photo">
+          <Image src="/images/Shootingsites/Ganges/5.jpg" alt="A rowing boat among gulls on the Ganges at dusk" fill sizes="(max-width:600px) 100vw, (max-width:1280px) 50vw, 610px" preload fetchPriority="high" />
         </div>
       </div>
     </section>
 
-    <section className="tour-cards" aria-label="Tours and services">
-      {tourKeys.map((key, i) => {
+    <section className="section tour-rows" aria-label="Tours and services">
+      {tourKeys.map((key) => {
         const { card } = tours[key];
         const photo = photosFor(key)[0];
         return (
-          <article key={key} className={`tour-card ${i === 1 ? "dark" : ""}`}>
-            <div className="tour-card-photo">
-              <Image src={photo.src} alt={photo.alt} fill sizes="(max-width:960px) 100vw, 580px" />
-              <span className="tour-card-num" aria-hidden="true">0{i + 1}</span>
+          <article key={key} className="section-inner tour-row">
+            <div className="tour-photo">
+              <Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 100vw, (max-width:1280px) 50vw, 610px" />
             </div>
-            <div className="tour-card-body">
+            <div className="tour-text">
               <p className="sec-tag">{card.tag}</p>
-              <h2>{card.title} <em>{card.em}</em></h2>
+              <h2 className="sec-h">{card.title} <em>{card.em}</em></h2>
               <p>{card.text}</p>
-              <ul className="ticks">{card.points.map((point) => <li key={point}>{point}</li>)}</ul>
-              <Link href={`/tours-workshops/${key}`} className={i === 1 ? "btn-amber" : "btn-ink"}>{card.cta} →</Link>
+              <div className="tour-end">
+                <ul className="tour-points">{card.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                <Link href={`/tours-workshops/${key}`} className="btn-ink">{card.cta} →</Link>
+              </div>
             </div>
           </article>
         );
       })}
     </section>
 
-    <section className="section reviews-section">
-      <div className="section-inner facts-grid">
-        <div>
-          <p className="sec-tag">What every experience shares</p>
-          <h2 className="sec-h">One team. <em>One city.</em></h2>
-          <p className="split-hero-text">
-            Shivam and Arvind are photographers who lead our tours and workshops. Shubham is a filmmaker and fixer
-            who looks after the logistics. You get an eye for the picture, and someone who knows how to reach the
-            people and places in it.
+    <section className="section team-panel">
+      <div className="section-inner tour-row">
+        <div className="tour-text">
+          <p className="sec-tag">Who you work with</p>
+          <h2 className="sec-h">One team, <em>one city</em></h2>
+          <p>
+            Shivam and Arvind are photographers who lead our tours and workshops. Shubham is a filmmaker and fixer who
+            looks after the logistics. So you get an eye for the picture, and someone who can take you to the right people.
           </p>
-          <p className="more-link"><Link href="/about" className="btn-ghost-ink">Meet the team →</Link></p>
+          <div className="tour-end"><Link href="/about" className="btn-outline-light">Meet the team →</Link></div>
         </div>
         <dl className="facts">
           {facts.map(({ number, title, text }) => (
@@ -87,14 +96,30 @@ const Tours = () => (
       </div>
     </section>
 
-    <QuoteBand id="10" text="Shivam’s knowledge of Varanasi’s old city is second to none and comes from someone who is intimately familiar with the place." />
+    <section className="section">
+      <div className="section-inner tour-row">
+        <h2 className="sec-h">From a photographer <em>who came with us</em></h2>
+        <div className="tour-text">
+          <blockquote>“{QUOTE}”</blockquote>
+          <div className="review-person">
+            <Avatar name={review.name} photo={review.photo} />
+            <div>
+              <span className="review-name">{review.name}</span>
+              <span className="review-handle">{review.place}</span>
+            </div>
+          </div>
+          <div className="tour-end"><Link href={review.href} className="btn-ghost-ink">Read the full review →</Link></div>
+        </div>
+      </div>
+    </section>
+
     <CallToAction
-      title="Not sure which is right"
-      em="for you?"
-      text="Tell us what you hope to photograph and when you are travelling, and we will suggest what fits."
+      title="Not sure which one is"
+      em="right for you?"
+      text="Tell us what you hope to photograph and when you are travelling, and we will suggest what fits you best."
       second={{ href: "/reviews", label: "Read reviews" }}
     />
-  </>
+  </div>
 );
 
 export default Tours;
