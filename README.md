@@ -47,3 +47,10 @@ Every new photo and page should help people find Varanasi photo tours, photograp
   `varanasi-ghats-morning-prayer.jpg`, and add one plain sentence in `data/photos.js` saying what the photo shows.
 - Pages: give each one its own title (up to 65 characters with the site name) and description (60 to 165 characters).
 - Use the search words where they read naturally. Do not repeat them in every sentence, because Google marks that down.
+
+## Contact form captcha
+
+Both forms use Google reCAPTCHA v2 ("I'm not a robot"). The public site key is `recaptchaKey` in `data/site/index.js`; it
+is Google's test key until the real one is added. At launch, also turn on "Enable reCAPTCHA V2 verification" in the
+EmailJS template settings with the secret key. Without that step a bot can call EmailJS directly and skip the box. Do not
+turn it on earlier if the old website still uses the same template, because its form has no captcha and would stop working.

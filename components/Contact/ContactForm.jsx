@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { site } from "@/data/site";
+import useCaptcha from "@/components/Contact/useCaptcha";
 
 const SERVICE = "service_cy3bos6";
 const TEMPLATE = "template_3wd7rr1";
@@ -8,10 +10,11 @@ const PUBLIC_KEY = "user_XHF86IxgqPH6n4BmCRK2m";
 const MIN_SECONDS = 3; // People need longer than this to fill in the form. Bots don't.
 const MAX_LINKS = 2; // Spam is usually full of links.
 
-// `short` is the version on the home page: name, email and message only.
-const ContactForm = ({ interests = [], short = false }) => {
+// `dark` is the version on the black panel of the home page.
+const ContactForm = ({ dark = false }) => {
   const [status, setStatus] = useState("idle");
   const openedAt = useRef(0);
+  const captcha = useCaptcha(site.recaptchaKey, dark ? "dark" : "light");
 
   useEffect(() => {
     openedAt.current = Date.now();
@@ -20,7 +23,7 @@ const ContactForm = ({ interests = [], short = false }) => {
   const sendEmail = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const { name, email, interest, dates, message, website } = Object.fromEntries(new FormData(form));
+    const { name, email, phone, message, website } = Object.fromEntries(new FormData(form));
 
     // The "website" field is hidden, so only a bot fills it in. It gets the same answer as everyone else.
     if (website) {
@@ -36,16 +39,23 @@ const ContactForm = ({ interests = [], short = false }) => {
       return;
     }
 
+    const token = captcha.token();
+    if (!token) {
+      setStatus(captcha.failed ? "blocked" : "captcha");
+      return;
+    }
+
     setStatus("sending");
-    // The email template only has a name, email and message, so the extra answers go in the message.
-    const extras = [interest && `Interested in: ${interest}`, dates && `Travel dates: ${dates}`].filter(Boolean);
+    // The email template only has a name, email and message, so the phone number goes in the message.
+    const text = phone ? `Phone: ${phone}
+${message}` : message;
     try {
       // Loads only when someone sends a message, so the page itself stays light.
       const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(
         SERVICE,
         TEMPLATE,
-        { name, email, message: [...extras, message].join("\n") },
+        { name, email, message: text, "g-recaptcha-response": token },
         { publicKey: PUBLIC_KEY, blockHeadless: true, limitRate: { id: "contact-form", throttle: 30000 } }
       );
       form.reset();
@@ -54,9 +64,13 @@ const ContactForm = ({ interests = [], short = false }) => {
       console.error(error);
       setStatus(error?.status === 429 ? "wait" : "failed");
     }
+    // Each captcha answer works only once.
+    captcha.reset();
   };
 
   const messages = {
+    captcha: "Please tick “I'm not a robot” first.",
+    blocked: "The robot check could not load. Please refresh the page, or message us on WhatsApp.",
     sent: "Thank you, your message has been sent.",
     failed: "Sorry, your message could not be sent. Please try again or message us on WhatsApp.",
     tooFast: "That was quick. Please check your message and press send again.",
@@ -66,33 +80,23 @@ const ContactForm = ({ interests = [], short = false }) => {
 
   return (
     <form className="contact-form" onSubmit={sendEmail}>
-      <label>
-        Full name
-        <input type="text" name="name" autoComplete="name" maxLength={100} required />
-      </label>
-      <label>
-        Email address
-        <input type="email" name="email" autoComplete="email" maxLength={200} required />
-      </label>
-      {!short && (
-        <>
-          <label>
-            I am interested in (optional)
-            <select name="interest" defaultValue="">
-              <option value="">Please choose</option>
-              {interests.map((name) => <option key={name}>{name}</option>)}
-              <option>Something else</option>
-            </select>
-          </label>
-          <label>
-            Travel dates (optional)
-            <input type="text" name="dates" maxLength={100} placeholder="For example, early March" />
-          </label>
-        </>
-      )}
-      <label className="wide">
-        Message
-        <textarea name="message" rows={short ? 4 : 6} maxLength={5000} placeholder={short ? "Your dates, and what you would love to photograph" : undefined} required />
+      <div className="form-details">
+        <label>
+          Full name *
+          <input type="text" name="name" autoComplete="name" maxLength={100} placeholder="e.g. Priya Sharma" required />
+        </label>
+        <label>
+          Email address *
+          <input type="email" name="email" autoComplete="email" maxLength={200} placeholder="you@example.com" required />
+        </label>
+        <label>
+          Phone (optional)
+          <input type="tel" name="phone" autoComplete="tel" maxLength={30} placeholder="+91 98765 43210" />
+        </label>
+      </div>
+      <label className="form-message">
+        Message *
+        <textarea name="message" maxLength={5000} placeholder="Tell us about your photography goals, preferred dates, experience level, or anything you would like to explore in Varanasi." required />
       </label>
       <div className="form-check" aria-hidden="true">
         <label>
@@ -100,11 +104,12 @@ const ContactForm = ({ interests = [], short = false }) => {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <div className="form-actions wide">
-        <button type="submit" className={short ? "btn-amber" : "btn-ink"} disabled={status === "sending"}>
+      <div className="form-captcha" ref={captcha.box} />
+      <div className="form-actions">
+        <button type="submit" className={dark ? "btn-amber" : "btn-ink"} disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send message →"}
         </button>
-        {short && <Link href="/contact" className="btn-outline-light">Go to the contact page</Link>}
+        {dark && <Link href="/contact" className="btn-outline-light">Contact page</Link>}
       </div>
       <p role="status" className="contact-form-status">{messages[status]}</p>
     </form>

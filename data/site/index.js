@@ -10,6 +10,9 @@ export const site = {
   instagram: "https://www.instagram.com/shivam_photofarm",
   facebook: "https://www.facebook.com/shivam.pandey.75286",
   youtube: "https://www.youtube.com/@VaranasiPhotoTours",
+  // The public "site key" from google.com/recaptcha/admin. This one is Google's TEST key: it shows the box but
+  // lets everyone through. Replace it with the real key before launch. The secret key goes in EmailJS, never here.
+  recaptchaKey: "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
   sisterSite: "https://www.kolkataphototours.com",
 };
 

@@ -13,7 +13,7 @@ const CallToAction = ({
     <h2 className="cta-h">{title}{form ? " " : <br />}<em>{em}</em></h2>
     <p className="cta-sub">{text}</p>
     {form ? (
-      <ContactForm short />
+      <ContactForm dark />
     ) : (
       <div className="cta-row">
         <Link href="/contact" className="btn-amber">Get in touch</Link>
