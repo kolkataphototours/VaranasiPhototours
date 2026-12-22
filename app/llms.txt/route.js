@@ -4,7 +4,7 @@ import { places } from "@/data/places";
 import { site } from "@/data/site";
 import { tourSeo } from "@/data/site/seo";
 import { aboutBusiness } from "@/data/site/structured";
-import { team } from "@/data/team";
+import { personPath, team } from "@/data/team";
 import { serviceKeys, tourPath, tours } from "@/data/tours";
 
 export const dynamic = "force-static";
@@ -40,7 +40,7 @@ ${places.map(({ name, text }) => `- ${name}: ${text}`).join("\n")}
 
 ## The team
 
-${team.map(({ id, name, role }) => link(name, `/about/#${id}`, role)).join("\n")}
+${team.map((person) => link(person.name, `${personPath(person)}/`, person.seo.description)).join("\n")}
 
 ## Reviews
 

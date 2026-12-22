@@ -1,9 +1,7 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
+import TeamCards from "@/components/Team/TeamCards";
 import { team, teamIntro } from "@/data/team";
-
-const sizes = "(max-width:600px) 80vw, (max-width:1280px) 31vw, 400px";
 
 const Team = () => (
   <section className="section team-section">
@@ -15,18 +13,7 @@ const Team = () => (
         </div>
         <p>{teamIntro}</p>
       </div>
-      <div className="team-photos">
-        {team.map(({ id, name, role, photo, alt, short }) => (
-          <article key={id}>
-            <div className="team-photo">
-              <Image src={photo} alt={alt} fill sizes={sizes} />
-              <h3>{name}</h3>
-            </div>
-            <p className="team-role">{role}</p>
-            <p className="team-short">{short}</p>
-          </article>
-        ))}
-      </div>
+      <TeamCards people={team} />
       <p className="sec-more"><Link href="/about" className="btn-amber">Meet the team →</Link></p>
     </div>
   </section>
