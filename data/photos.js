@@ -1,7 +1,8 @@
 // Every photo on the gallery, location and tour pages, with the description that search
 // engines and screen readers use. To add a photo, put it in the folder and add a line here.
+// An optional third value, such as "50% 10%", is the part to keep in view when the grid crops it.
 const folder = (path, descriptions) =>
-  descriptions.map(([name, alt]) => ({ src: `/images/${path}/${name}.jpg`, alt }));
+  descriptions.map(([name, alt, focus]) => ({ src: `/images/${path}/${name}.jpg`, alt, focus }));
 
 export const galleryPhotos = folder("gallery", [
   [12, "A sadhu in orange meditating on a boat on the Ganges in Varanasi"],
@@ -58,6 +59,11 @@ export const galleryPhotos = folder("gallery", [
 // Keyed by the last part of the page address, /gallery/<key>.
 export const locationPhotos = {
   sadhu: folder("Shootingsites/Sadhu", [
+    ["varanasi-sadhu-boat-shoot-gulls", "A sadhu in a tall headdress on a boat, surrounded by gulls on the Ganges in Varanasi"],
+    ["varanasi-two-sadhus-boat-ghats", "Two sadhus covered in ash on a boat, with the ghats of Varanasi behind them"],
+    ["varanasi-sadhu-meditating-on-boat", "A sadhu meditating at the front of a wooden boat on the Ganges"],
+    ["varanasi-sadhu-boat-flying-cloth", "An orange cloth flying in the wind above a sadhu on a boat in Varanasi"],
+    ["varanasi-sadhu-lying-on-boat-birds", "A sadhu with long dreadlocks lying on a boat as gulls fly above the water"],
     [2, "A sadhu in orange meditating at the bow of a boat on the Ganges"],
     [7, "A sadhu with long dreadlocks on a boat at sunrise in Varanasi"],
     [6, "A sadhu in yellow on a boat in front of the Varanasi ghats"],
@@ -69,7 +75,14 @@ export const locationPhotos = {
     [1, "A sadhu in yellow with birds flying overhead"],
   ]),
   ganga: folder("Shootingsites/Ganga", [
-    [1, "A priest raising a flaming lamp during the Ganga Aarti in Varanasi"],
+    ["ganga-aarti-varanasi-three-priests-fire-lamps", "Three young priests lifting flaming lamps together during the Ganga Aarti in Varanasi"],
+    ["ganga-aarti-varanasi-priest-brass-lamp", "A priest in dark red holding out a tall flaming brass lamp at the Ganga Aarti"],
+    ["ganga-aarti-varanasi-priest-swinging-fire", "A priest in orange swinging a flaming lamp above the crowd in Varanasi"],
+    ["ganga-aarti-varanasi-row-of-priests", "A row of priests raising lamps under strings of lights and flags by the Ganges"],
+    ["ganga-aarti-varanasi-lighting-the-lamps", "A man lighting the brass lamps before the evening Ganga Aarti"],
+    ["ganga-aarti-varanasi-incense-smoke", "A priest offering incense, with white smoke rising into the night sky"],
+    ["ganga-aarti-varanasi-crowd-on-the-ghat", "A large crowd watching the Ganga Aarti from the steps of a Varanasi ghat"],
+    ["ganga-aarti-varanasi-brass-lamps-burning", "Tiered brass lamps burning close to the camera during the Ganga Aarti"],
     [4, "A priest swinging incense above the ghats at night"],
     [5, "A priest holding a tiered brass lamp during the Ganga Aarti"],
     [3, "Incense smoke rising over a priest at the Ganga Aarti"],
@@ -93,22 +106,41 @@ export const locationPhotos = {
     [1, "A man bathing beside moored boats on the Ganges"],
   ]),
   nagas: folder("Shootingsites/Nagas", [
+    ["varanasi-naga-sadhu-smoking-portrait", "Portrait of a Naga sadhu with dreadlocks, breathing out smoke", "50% 30%"],
+    ["varanasi-aghori-bathing-in-ganges", "A holy man with long dreadlocks raising his hand while bathing in the Ganges"],
+    ["varanasi-aghori-shrine-drum", "A holy man playing a small drum below a painting of Shiva, beside a red shrine"],
+    ["varanasi-naga-sadhu-ash-profile", "A Naga sadhu covered in ash, sitting in profile against orange cloth", "50% 10%"],
+    ["varanasi-hands-raised-from-ganges", "Two hands raised in prayer from the water of the Ganges, with Varanasi in the distance"],
     [3, "An Aghori standing at the bow of a boat, holding up a skull"],
     [1, "An ascetic drinking from a skull bowl on the riverbank"],
     [4, "An Aghori holding a skull on a boat on the Ganges"],
     [2, "An Aghori seated on a boat among gulls on the Ganges"],
   ]),
   streets: folder("Shootingsites/Streets", [
+    ["varanasi-street-photography-cycle-rickshaw", "A cycle rickshaw and its driver in front of old blue doors in Varanasi"],
+    ["varanasi-streets-blue-house-scooter", "A woman stepping out of a bright blue house in Varanasi, with a white scooter outside"],
+    ["varanasi-streets-chai-shop", "A chai seller waiting behind the painted counter of his shop in Varanasi"],
+    ["varanasi-streets-goat-and-boy", "A black goat and a boy sitting on stone steps in a colourful Varanasi lane"],
+    ["varanasi-streets-man-and-rooster-dusk", "A man and a rooster crossing a square at dusk"],
+    ["varanasi-lanes-parrot-in-cage", "A hand reaching out to a green parrot in a cage in a narrow lane of Varanasi"],
+    ["varanasi-streets-morning-sun-wood-carrier", "Men sitting in the morning sun as a worker carries logs down a Varanasi street"],
+    ["varanasi-lanes-red-blue-yellow-walls", "A man on his phone between red, blue and yellow walls"],
+    ["varanasi-streets-barber-and-sadhu", "A sadhu with a white beard, seen between a street barber and his customer"],
+    ["varanasi-lanes-small-shrine", "A man in an orange turban sitting in a small shrine full of pictures of the gods"],
+    ["varanasi-lanes-two-doorways-at-night", "Two lit doorways at night, one green and one pink, with a man sitting inside"],
+    ["varanasi-streets-newspaper-seller", "A child and a woman beside piles of old newspapers as traffic rushes past"],
     [1, "A child running past a painted wall in an old lane of Varanasi"],
-    [6, "A man standing in the doorway of a blue house in Varanasi"],
-    [3, "A man and a rooster crossing a square at dusk"],
-    [2, "A man on his phone between red, blue and yellow walls"],
     [8, "People at work in a narrow lane under hanging laundry"],
     [4, "A man in the doorway of a turquoise house"],
     [5, "An elderly woman wrapped in a shawl at home"],
     [7, "A goat in front of a wall painted orange and blue"],
   ]),
   brick: folder("Shootingsites/Brick", [
+    ["varanasi-brick-factory-horse-carrying-bricks", "A worker running beside a horse loaded with bricks at a brick factory near Varanasi"],
+    ["varanasi-brick-kiln-worker-feeding-fire", "A worker feeding coal into the fire holes on top of a brick kiln near Varanasi"],
+    ["varanasi-brick-factory-worker-with-goat", "A worker resting on a rope bed with a young goat, in front of a wall of drying bricks"],
+    ["varanasi-brick-factory-father-and-child", "A brick worker smoking on a break, with a child's face close to the camera"],
+    ["varanasi-brick-factory-girl-with-bicycle", "A smiling girl with a bicycle at the clay pit of a brick factory near Varanasi"],
     [2, "Workers carrying bricks through a brick factory near Varanasi"],
     [4, "Workers stacking bricks at a brick kiln"],
     [1, "A tractor and workers between high walls of brick"],
@@ -117,10 +149,11 @@ export const locationPhotos = {
     [5, "The chimney of a brick kiln under a blue sky"],
     [3, "A woman walking past a stack of bricks"],
   ]),
-  // Stand-ins until there are photos of the market in Varanasi.
-  "flower-market": folder("gallery", [
-    [47, "A garland seller among piles of marigolds"],
-    [8, "A flower seller wearing strings of marigold garlands"],
+  "flower-market": folder("Shootingsites/Flowers", [
+    ["varanasi-flower-market-woman-making-garland", "A woman threading a marigold garland in front of old green doors in Varanasi"],
+    ["varanasi-flower-market-yellow-marigolds", "A woman in a red headscarf sorting yellow marigolds at the flower market in Varanasi"],
+    ["varanasi-flower-market-morning-sellers", "Flower sellers with sacks of roses, marigolds and white flowers in the morning light"],
+    ["varanasi-vegetable-market-morning", "Women choosing green chillies and beans at a busy morning market"],
   ]),
   mud: folder("Shootingsites/Mud", [
     [6, "Wrestlers training in the mud of a traditional akhara in Varanasi"],

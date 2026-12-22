@@ -22,9 +22,9 @@ const PhotoGrid = ({ photos, eager = 0 }) => {
   return (
     <>
       <div className="photo-grid">
-        {photos.map(({ src, alt }, i) => (
+        {photos.map(({ src, alt, focus }, i) => (
           <button key={src} type="button" className="photo-item" aria-label={`Enlarge: ${alt}`} onClick={() => setIndex(i)}>
-            <Image src={src} alt={alt} width={800} height={600} sizes="(max-width:960px) 50vw, 400px" loading={i < eager ? "eager" : "lazy"} fetchPriority={i < Math.min(eager, 1) ? "high" : undefined} />
+            <Image src={src} alt={alt} width={800} height={600} style={{ objectPosition: focus }} sizes="(max-width:960px) 50vw, 400px" loading={i < eager ? "eager" : "lazy"} fetchPriority={i < Math.min(eager, 1) ? "high" : undefined} />
             <span className="photo-caption" aria-hidden="true">{alt}</span>
           </button>
         ))}
