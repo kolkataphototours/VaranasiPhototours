@@ -313,6 +313,12 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
   .footer-col + .footer-col { border-top: 1px solid var(--border); }
 }
 
+/* Bigger touch areas for the small footer links and icons. */
+@media (pointer: coarse) {
+  .footer-col-links a, .contact-item a { display: block; padding: .3rem 0; }
+  .footer-social-btn { width: 42px; height: 42px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }

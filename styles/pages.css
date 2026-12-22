@@ -192,6 +192,11 @@
   .gallery-wrap { padding: 2rem 1rem 3.5rem; }
 }
 
+/* Tablets held upright have room for the portrait beside the text. */
+@media (min-width: 601px) and (max-width: 960px) {
+  .person, .person-section:nth-of-type(even) .person { grid-template-columns: 1fr 1.3fr; }
+}
+
 /* Phones and tablets can't hover, so captions wait for the enlarged photo. */
 @media (hover: none) { .photo-caption { display: none; } }
 
