@@ -32,3 +32,9 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+## Preview site
+
+`npm run build && scripts/push-preview.sh` sends the finished site to the `hostinger-preview` branch.
+A scheduled job on Hostinger runs a copy of `scripts/hostinger-preview.sh` every 2 minutes and puts it on
+https://loving-lightpink-vulture-78.hostingersite.com. To stop it, delete the job in hPanel under Advanced, Cron Jobs.
