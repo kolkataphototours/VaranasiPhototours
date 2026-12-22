@@ -1,18 +1,13 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import one from "./assets/1.jpg";
-import two from "./assets/2.jpg";
-import three from "./assets/3.jpg";
-import four from "./assets/4.jpg";
-import five from "./assets/5.jpg";
 
 const slides = [
-  { src: five, alt: "A rowing boat among gulls on the Ganges at dusk" },
-  { src: three, alt: "A priest raising a flaming lamp during the Ganga Aarti" },
-  { src: four, alt: "Two sadhus in a boat with the lit ghats of Varanasi behind them" },
-  { src: two, alt: "A man in a yellow shawl praying beside the Ganges" },
-  { src: one, alt: "A sadhu in yellow on a boat in front of the ghats" },
+  { src: "/images/home/5.jpg", alt: "A rowing boat among gulls on the Ganges at dusk" },
+  { src: "/images/home/3.jpg", alt: "A priest raising a flaming lamp during the Ganga Aarti" },
+  { src: "/images/home/4.jpg", alt: "Two sadhus in a boat with the lit ghats of Varanasi behind them" },
+  { src: "/images/home/2.jpg", alt: "A man in a yellow shawl praying beside the Ganges" },
+  { src: "/images/home/1.jpg", alt: "A sadhu in yellow on a boat in front of the ghats" },
 ];
 
 const HeroCarousel = () => {

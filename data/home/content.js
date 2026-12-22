@@ -83,16 +83,7 @@ export const services = [
 ];
 
 // Review addresses to feature on the homepage, in order. See data/reviews/index.js.
-export const reviews = ["10", "30", "31", "32", "01", "14"].map((id) => {
-  const { name, place, text, profilePic } = getReview(id);
-  return {
-    name,
-    place,
-    text,
-    photo: `/images/reviews/profile-image/${profilePic}.jpg`,
-    href: `/reviews/${id}`,
-  };
-});
+export const reviews = ["10", "30", "31", "32", "01", "14"].map(getReview);
 
 export const videos = [
   { id: "lCX9fgo5y-I", label: "Review 01", title: "Simon Lister" },
