@@ -139,11 +139,10 @@
 .story blockquote { padding-left: 2rem; border-left: 3px solid var(--amber); font-weight: 400; font-size: 1.35rem; line-height: 1.55; }
 .story cite { display: block; margin-top: 1rem; font-weight: 500; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .story-photo { position: relative; aspect-ratio: 21 / 9; margin-top: 4rem; overflow: hidden; border-radius: var(--round); }
-.person { display: grid; grid-template-columns: 420px 1fr; gap: 5rem; align-items: center; }
+.person { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
 .person-section:nth-of-type(odd) { background: var(--paper); }
-.person-section:nth-of-type(even) .person { grid-template-columns: 1fr 420px; }
 .person-section:nth-of-type(even) .person-photo { order: 2; }
-.person-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper); border-radius: var(--round); }
+.person-photo { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--paper); border-radius: var(--round); }
 .team-closing p { max-width: 38ch; margin: 0 auto; text-align: center; font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.5; }
 .person .sec-h { margin-bottom: 1.5rem; }
 .person p:not(.sec-tag) { margin-bottom: 1.1rem; line-height: 1.9; }
@@ -196,7 +195,7 @@
 
 /* Tablets held upright have room for the portrait beside the text. */
 @media (min-width: 601px) and (max-width: 960px) {
-  .person, .person-section:nth-of-type(even) .person { grid-template-columns: 1fr 1.3fr; }
+  .person, .person-section:nth-of-type(even) .person { grid-template-columns: 1fr 1fr; }
 }
 
 /* Phones and tablets can't hover, so captions wait for the enlarged photo. */
