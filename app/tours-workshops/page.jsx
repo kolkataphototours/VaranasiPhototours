@@ -3,9 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import CallToAction from "@/components/ui/CallToAction";
 import JsonLd from "@/components/ui/JsonLd";
-import { Avatar } from "@/components/ui/ReviewCard";
+import QuoteBand from "@/components/ui/QuoteBand";
 import { locations } from "@/data/home/content";
-import { getReview } from "@/data/reviews";
 import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs } from "@/data/site/structured";
 import { photosFor, tourKeys, tours } from "@/data/tours";
@@ -18,7 +17,6 @@ export const metadata = pageMetadata({
 });
 
 // Copied word for word from the review.
-const review = getReview("10");
 const QUOTE = "Shivam’s knowledge of Varanasi’s old city is second to none and comes from someone who is intimately familiar with the place.";
 
 const facts = [
@@ -96,22 +94,7 @@ const Tours = () => (
       </div>
     </section>
 
-    <section className="section">
-      <div className="section-inner tour-row">
-        <h2 className="sec-h">From a photographer <em>who came with us</em></h2>
-        <div className="tour-text">
-          <blockquote>“{QUOTE}”</blockquote>
-          <div className="review-person">
-            <Avatar name={review.name} photo={review.photo} />
-            <div>
-              <span className="review-name">{review.name}</span>
-              <span className="review-handle">{review.place}</span>
-            </div>
-          </div>
-          <div className="tour-end"><Link href={review.href} className="btn-ghost-ink">Read the full review →</Link></div>
-        </div>
-      </div>
-    </section>
+    <QuoteBand id="10" text={QUOTE} />
 
     <CallToAction
       title="Not sure which one is"

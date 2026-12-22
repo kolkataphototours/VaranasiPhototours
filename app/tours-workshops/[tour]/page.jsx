@@ -24,12 +24,12 @@ export const generateMetadata = async ({ params }) => {
 const TourPage = async ({ params }) => {
   const { tour: key } = await params;
   const tour = tours[key];
-  const { hero, intro, list, video, quote } = tour;
+  const { hero, intro, list, video, quote, photosTitle } = tour;
   const photos = photosFor(key);
   const path = `/tours-workshops/${key}/`;
 
   return (
-    <>
+    <div className="page">
       <JsonLd data={tourService(tour, tourSeo[key], path)} />
       <JsonLd data={breadcrumbs(["Tours & Workshops", "/tours-workshops/"], [tour.name, path])} />
       <PageHero tall eyebrow={hero.eyebrow} title={hero.title} em={hero.em} sub={hero.sub} image={hero.image} alt={hero.alt}>
@@ -40,29 +40,29 @@ const TourPage = async ({ params }) => {
       </PageHero>
 
       <section className="section">
-        <div className="section-inner intro-block">
-          <div className="intro-text">
+        <div className="section-inner tour-row">
+          <div className="tour-text">
             <p className="sec-tag">{intro.tag}</p>
-            <h2>{intro.title} <em>{intro.em}</em></h2>
+            <h2 className="sec-h">{intro.title} <em>{intro.em}</em></h2>
             {intro.text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <Link href="/contact" className="btn-ink">Ask us a question</Link>
+            <div className="tour-end"><Link href="/contact" className="btn-ink">Ask us a question →</Link></div>
           </div>
-          <div className="intro-photo">
-            <Image src={intro.image} alt={intro.alt} fill sizes="(max-width:960px) 100vw, 580px" />
+          <div className="tour-photo">
+            <Image src={intro.image} alt={intro.alt} fill sizes="(max-width:600px) 100vw, (max-width:1280px) 50vw, 610px" />
           </div>
         </div>
       </section>
 
       {list ? (
-        <section className="section reviews-section">
+        <section className="section">
           <div className="section-inner">
             <p className="sec-tag">{list.tag}</p>
             <h2 className="sec-h">{list.title} <em>{list.em}</em></h2>
-            <ol className="steps">
+            <ul className="tour-list">
               {list.items.map(({ title, text }) => (
                 <li key={title}><h3>{title}</h3><p>{text}</p></li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
       ) : (
@@ -71,25 +71,48 @@ const TourPage = async ({ params }) => {
 
       <section className="section" id="photos">
         <div className="section-inner">
-          <p className="sec-tag">Photographs</p>
-          <h2 className="sec-h">From our <em>{tour.name.toLowerCase()}.</em></h2>
+          <p className="sec-tag">Photos</p>
+          <h2 className="sec-h">{photosTitle[0]} <em>{photosTitle[1]}</em></h2>
           <PhotoGrid photos={photos} />
         </div>
       </section>
 
       {video && (
-        <section className="section reviews-section">
-          <div className="section-inner">
-            <p className="sec-tag">{video.tag}</p>
-            <h2 className="sec-h">{video.heading} <em>{video.em}</em></h2>
+        <section className="section">
+          <div className="section-inner tour-row">
+            <div className="tour-text">
+              <p className="sec-tag">{video.tag}</p>
+              <h2 className="sec-h">{video.heading} <em>{video.em}</em></h2>
+              <p>{video.text}</p>
+            </div>
             <VideoGrid videos={[video]} />
           </div>
         </section>
       )}
 
       <QuoteBand {...quote} />
+
+      <section className="section">
+        <div className="section-inner tour-row">
+          <h2 className="sec-h">Our other <em>tours and services</em></h2>
+          <ul className="tour-links">
+            {tourKeys.filter((other) => other !== key).map((other) => {
+              const { card } = tours[other];
+              return (
+                <li key={other}>
+                  <Link href={`/tours-workshops/${other}`}>
+                    <span><strong>{card.title} {card.em}</strong>{card.tag}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
       <CallToAction {...tour.cta} />
-    </>
+    </div>
   );
 };
 

@@ -66,7 +66,7 @@ export const photoGallery = (name, path, photos) => ({
 
 export const tourService = (tour, seo, path) => ({
   "@type": "Service",
-  name: tour.name,
+  name: `${tour.hero.title} ${tour.hero.em}`,
   serviceType: tour.name,
   description: seo.description,
   url: abs(path),
