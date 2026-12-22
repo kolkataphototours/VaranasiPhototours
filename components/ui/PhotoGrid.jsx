@@ -39,7 +39,7 @@ const PhotoGrid = ({ photos, eager = 0 }) => {
       >
         {isOpen && (
           <>
-            <button type="button" className="video-dialog-close" onClick={() => dialog.current.close()}>✕ Close</button>
+            <button type="button" className="video-dialog-close" onClick={() => dialog.current.close()}>× Close</button>
             <div className="lightbox-photo">
               <Image key={photos[index].src} src={photos[index].src} alt={photos[index].alt} fill sizes="100vw" />
             </div>
