@@ -1,73 +1,58 @@
-import React from 'react'
-import bg from '../../../components/Reviews/assets/bg.jpg'
-import Image from 'next/image'
-import Link from 'next/link'
-import { getReview } from '@/data/reviews'
+import React from "react";
+import Link from "next/link";
+import CallToAction from "@/components/ui/CallToAction";
+import JsonLd from "@/components/ui/JsonLd";
+import PhotoGrid from "@/components/ui/PhotoGrid";
+import { Avatar } from "@/components/ui/ReviewCard";
+import { getReview, reviewIds } from "@/data/reviews";
+import { pageMetadata } from "@/data/site/seo";
+import { breadcrumbs, review as reviewData } from "@/data/site/structured";
 
+export const dynamicParams = false;
+export const generateStaticParams = () => reviewIds.map((id) => ({ id }));
 
-const Peoples = ({ params }) => {
-    const review = getReview(params.id);
+export const generateMetadata = async ({ params }) => {
+  const { id } = await params;
+  const { name, excerpt } = getReview(id);
+  return pageMetadata({ title: `Review by ${name}`, description: excerpt, path: `/reviews/${id}/` });
+};
 
-    return (
-        <div className=''>
-            <div className=' flex flex-col ' >
-                <div className='flex flex-col   justify-center items-center   h-2/3' >
-                    <Image className=' object-cover   w-screen ' src={bg} alt='' sizes='100vw' priority style={{height:"450px"}} />
-                    <div className=' absolute  flex flex-col gap-2 items-center h-fit'>
-                        <Image className='h-20  w-20 lg:h-28 ml-2 lg:w-28 rounded-full cover' src={require(`../../../public/images/reviews/profile-image/${review.profilePic}.jpg`)} alt={review.name} width={200} height={200} />
-                        <h1 className='text-lg lg:text-xl text-white font-semibold font-sang  text-center '>{review.name}</h1>
-                        <p className='lg:text-lg font-medium text-white font-sang'>{review.place}</p>
+const ReviewPage = async ({ params }) => {
+  const { id } = await params;
+  const review = getReview(id);
+  const next = reviewIds[(reviewIds.indexOf(id) + 1) % reviewIds.length];
 
-                        <div className=' relative  text-center    flex justify-center'>
-                            {review.instagram && (
-                                <Link className='text-3xl mr-4' target='_blank' href={review.instagram}>
-                                    <i className="fab fa-instagram text-white"></i>
-                                </Link>
-                            )}
-                            {review.facebook && (
-                                <Link className='text-3xl mr-4 text-white' target='_blank' href={review.facebook}>
-                                    <i className="fab fa-facebook"></i>
-                                </Link>
-                            )}
+  return (
+    <>
+      <JsonLd data={reviewData(review)} />
+      <JsonLd data={breadcrumbs(["Reviews", "/reviews/"], [review.name, `/reviews/${id}/`])} />
+      <article className="review-page">
+        <Avatar name={review.name} photo={review.photo} size={112} />
+        <h1>Review by <em>{review.name}</em></h1>
+        {review.place && <p className="review-handle">{review.place}</p>}
+        <blockquote>“{review.full.trim()}”</blockquote>
+        {review.instagram && (
+          <a href={review.instagram} className="btn-ghost-ink" target="_blank" rel="noopener noreferrer">
+            {review.name} on Instagram →
+          </a>
+        )}
+        <nav className="review-nav" aria-label="Reviews">
+          <Link href="/reviews" className="btn-ink">All reviews</Link>
+          <Link href={`/reviews/${next}`} className="btn-ghost-ink">Next: {getReview(next).name} →</Link>
+        </nav>
+      </article>
+      {review.pics.length > 0 && (
+        <section className="section reviews-section">
+          <div className="section-inner">
+            <p className="sec-tag">Photographs</p>
+            <h2 className="sec-h">By <em>{review.name}</em></h2>
+            <PhotoGrid photos={review.pics.map((src, i) => ({ src, alt: `Photograph ${i + 1} by ${review.name}` }))} />
+          </div>
+        </section>
+      )}
+      <CallToAction />
+    </>
+  );
+};
 
-                        </div>
-                    </div>
-                </div>
-
-
-
-            </div>
-            <div className='my-12  flex flex-col items-center'>
-                <div className='md:w-5/6 shadow-xl p-8  pb-16 border-b-2'>
-                    <h2 className='text-3xl font-semibold mb-8 font-sang'>Review</h2>
-                    <p className='text-xl  font-ste'>{review.feeling}</p>
-                    <p className='text-end text-lg font-semibold font-sang mt-4'>{review.name}</p>
-                </div>
-                
-
-
-                    {review.pics[0] && (
-                        <div className=' flex flex-col pb-8 text-center items-center   '>
-                            <h2 className='text-2xl lg:text-3xl font-sang mt-12 mb-4    '>Photographs by {review.name}</h2>
-                            <div className='grid grid-cols-1  md:grid-cols-2 xl:grid-cols-3  gap-8 w-max lg:w-fit  justify-items-center lg:py-4 text-center'>
-
-
-                                {review.pics.map((url, index) => (
-                                    <Image className='h-48 w-72 rounded shadow-xl' src={require(`../../../components/Reviews/assets/${url}`)} key={index} alt={`Photograph by ${review.name}`} width={400} height={400} />
-                                ))}
-
-
-
-                            </div>
-                        </div>
-                    )
-                    }
-
-               
-            </div>
-        </div>
-    )
-}
-
-
-export default Peoples
+export default ReviewPage;

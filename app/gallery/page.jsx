@@ -1,59 +1,39 @@
-"use client"
-import React,{useState} from 'react'
-import { GalleryImages } from '@/components/Gallery/data'
-import Image from 'next/image'
-import ImageGallery from '@/components/Gallery/ImageGallery'
+import React from "react";
+import Link from "next/link";
+import CallToAction from "@/components/ui/CallToAction";
+import JsonLd from "@/components/ui/JsonLd";
+import PageHero from "@/components/ui/PageHero";
+import PhotoGrid from "@/components/ui/PhotoGrid";
+import { locations } from "@/data/home/content";
+import { galleryPhotos } from "@/data/photos";
+import { pageMetadata } from "@/data/site/seo";
+import { breadcrumbs, photoGallery } from "@/data/site/structured";
 
+export const metadata = pageMetadata({
+  title: "Photo Gallery",
+  description:
+    "Photographs from Varanasi Photo Tours: life on the Ganges, sadhus, streets, rituals and people across Varanasi and India.",
+  path: "/gallery/",
+});
 
-const Gallery = () => {
+const Gallery = () => (
+  <>
+    <JsonLd data={photoGallery("Varanasi and India photo gallery", "/gallery/", galleryPhotos)} />
+    <JsonLd data={breadcrumbs(["Gallery", "/gallery/"])} />
+    <PageHero
+      eyebrow="Photography · Varanasi & India"
+      title="River, ritual,"
+      em="people."
+      sub="Photographs from the places we take photographers to, in Varanasi and across India."
+    />
+    <section className="gallery-wrap">
+      <nav className="chips" aria-label="Galleries by location">
+        {locations.map(({ name, slug }) => <Link key={slug} href={`/gallery/${slug}`}>{name}</Link>)}
+      </nav>
+      <PhotoGrid photos={galleryPhotos} eager={4} />
+    </section>
+    <CallToAction title="Take your own photos" em="with us." />
+  </>
+);
 
-
-  const handleImageClick = (pic) => {
-    window.scrollTo(0, 0);
-    setModalImage(pic);
-    setShow(true)
-  };
-
-  const closeModal = () => {
-    setShow(false)
-    window.scrollTo(0, 0);
-  };
-
-  const ImageModal = ({ src, alt, onClose }) => {
-    return (<div
-      style={{ display: show ? 'flex' : 'none' }}
-      className='bg-white shadow-2xl h-[400px] md:h-[600px] w-5/6 md:w-1/2 mx-auto p-2 my-3 flex-col justify-center items-center'
-    >
-      <div className="text-2xl relative -right-[44%] -top-[4%] fa fa-close cursor-pointer" onClick={() => onClose()}></div>
-      <Image height={1200} width={1200} className='h-5/6 object-cover' src={src} alt={`Gallery photo ${alt}`} />
-
-    </div>
-    );
-  };
-
-  const [modalImage, setModalImage] = useState(null);
-  const [show, setShow] = useState(false)
-
-  return (
-    <>
-      <h1 className="sr-only">Varanasi and India photo gallery</h1>
-      {!show && <div className="flex justify-center  image-gallery-desktop">
-        <ImageGallery handleImageClick={handleImageClick} name="Gallery" imageList={GalleryImages} />
-      </div>}
-      {!show && <div className="card-list">
-        {GalleryImages.map((pic) => <div className="card cursor-pointer" key={pic.id} onClick={() => handleImageClick(pic)}>
-          <Image
-            className="card-image object-cover"
-            alt={`Gallery photo ${pic.id}`}
-            src={pic.src}
-            width={500}
-            height={500}
-          ></Image>
-        </div>)}
-      </div>}
-      {show && <ImageModal src={modalImage?.src} alt={modalImage?.id} onClose={closeModal} />}
-    </>
-  )
-}
-
-export default Gallery
+export default Gallery;

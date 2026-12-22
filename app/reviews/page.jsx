@@ -1,24 +1,66 @@
-import React from 'react'
-import ReviewsContent from '../../components/Reviews/Content'
-import Testimonal from '@/components/Reviews/Testimonal'
-import Video from '@/components/Reviews/Video'
-import Reviewers from '@/components/Reviews/Reviewers'
-import TestimonialDetails1 from '@/components/Reviews/TestimonialDetail1'
-import TestimonialDetails2 from '@/components/Reviews/TestimonialDetails2'
-import Link from 'next/link'
-const Reviews = () => {
-  return (
-    <div>
-      <ReviewsContent/>
-      <Video/>
-      <Testimonal number={0} testimonialDetails={TestimonialDetails1} />
-      <Reviewers/>
-      <Testimonal number={[1]} testimonialDetails={TestimonialDetails2} />
-     <div className='text-center text-lg  -mt-8 mb-8 mr-8 font-sang font-semibold'><Link className='w-max shadow-md border-b-2 p-2' href={'/reviews/moreReviews'}>Read More Reviews</Link></div>
-       
-  
-    </div>
-  )
-}
+import React from "react";
+import CallToAction from "@/components/ui/CallToAction";
+import JsonLd from "@/components/ui/JsonLd";
+import PageHero from "@/components/ui/PageHero";
+import ReviewCard, { Avatar } from "@/components/ui/ReviewCard";
+import VideoGrid from "@/components/ui/VideoGrid";
+import { videos } from "@/data/home/content";
+import { getReview, reviewIds } from "@/data/reviews";
+import { pageMetadata } from "@/data/site/seo";
+import { breadcrumbs } from "@/data/site/structured";
 
-export default Reviews
+export const metadata = pageMetadata({
+  title: "Reviews from Photographers",
+  description:
+    "Read and watch what photographers and filmmakers from around the world say about working with Shivam and Shubham Pandey in Varanasi and India.",
+  path: "/reviews/",
+});
+
+const FEATURED = "31";
+
+const Reviews = () => {
+  const featured = getReview(FEATURED);
+  return (
+    <>
+      <JsonLd data={breadcrumbs(["Reviews", "/reviews/"])} />
+      <PageHero
+        eyebrow="Reviews"
+        title="What photographers say after shooting"
+        em="with us."
+        sub="“Our guests are the heroes of our story and their reviews are our reality.” Shivam Pandey"
+        image="/images/gallery/18.jpg"
+        alt="A sadhu on a boat surrounded by gulls on the Ganges"
+      />
+
+      <section className="section">
+        <div className="section-inner">
+          <p className="sec-tag">Written reviews</p>
+          <h2 className="sec-h">In their own <em>words.</em></h2>
+          <div className="featured-review">
+            <div>
+              <Avatar name={featured.name} photo={featured.photo} size={96} />
+              <p className="review-name">{featured.name}</p>
+              <p className="review-handle">{featured.place}</p>
+            </div>
+            <blockquote>“{featured.full.trim()}”</blockquote>
+          </div>
+          <div className="reviews-grid">
+            {reviewIds.filter((id) => id !== FEATURED).map((id) => <ReviewCard key={id} review={getReview(id)} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section videos-section">
+        <div className="section-inner">
+          <p className="sec-tag">Video reviews</p>
+          <h2 className="sec-h">Hear it from <em>them.</em></h2>
+          <VideoGrid videos={videos} />
+        </div>
+      </section>
+
+      <CallToAction title="Ready to write your own" em="review?" />
+    </>
+  );
+};
+
+export default Reviews;

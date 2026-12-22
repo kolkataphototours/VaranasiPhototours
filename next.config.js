@@ -6,10 +6,14 @@ const nextConfig = {
     output: 'export',
     // Makes /about/index.html instead of /about.html, which works without server rules.
     trailingSlash: true,
+    // Finds `node_modules` here even if a parent folder has its own package files.
+    turbopack: { root: __dirname },
+    poweredByHeader: false,
     images: {
         loader: 'custom',
         loaderFile: './image-loader.js',
         imageSizes: widths.filter((width) => width < 640),
+        qualities: [70, 75],
         deviceSizes: widths.filter((width) => width >= 640),
       },
 }

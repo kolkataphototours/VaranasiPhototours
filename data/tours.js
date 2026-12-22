@@ -31,6 +31,7 @@ export const tours = {
       ],
     },
     list: null, // This page shows the shooting locations here instead.
+    quote: { id: "31", text: "Shubham’s captivating storytelling revealed a whole new side of India that I quickly fell in love with" },
     cta: { title: "Ready to photograph", em: "Varanasi?" },
   },
   workshops: {
@@ -72,6 +73,7 @@ export const tours = {
         { title: "Dos and don'ts", text: "Know what to do, and what to avoid, when photographing in India." },
       ],
     },
+    quote: { id: "32", text: "Let me tell you, Shivam’s photography workshop is an absolute gem." },
     cta: { title: "Ready to learn", em: "in the field?" },
   },
   customized: {
@@ -110,6 +112,7 @@ export const tours = {
         { title: "Unhurried", text: "Spend as long as you like in one place and try different angles." },
       ],
     },
+    quote: { id: "210", text: "It was clear Shivam’s local knowledge of India was invaluable and would help get me to the places I needed to go without wasting any time." },
     cta: { title: "Where in India", em: "shall we go?" },
   },
   fixers: {
@@ -151,6 +154,7 @@ export const tours = {
       ],
     },
     video: { id: "pn1oGp-s3uc", title: "Filming Project Review", tag: "In their words", heading: "From a", em: "filming project." },
+    quote: { id: "23", text: "From scouting locations to arranging permits and logistics, their professionalism and attention to detail were outstanding." },
     cta: { title: "Planning a shoot", em: "in India?" },
   },
 };
