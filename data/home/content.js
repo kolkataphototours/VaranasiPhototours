@@ -80,7 +80,7 @@ export const locations = [
     name: "Brick Factory",
     slug: "brick",
     seoTitle: "Varanasi Brick Factory Photography",
-    image: "/images/Shootingsites/Brick/varanasi-brick-factory-horse-carrying-bricks.jpg",
+    image: "/images/Shootingsites/Brick/varanasi-brick-factory-workers-carrying-bricks.jpg",
     text: "Outside the city, bricks are still made by hand. Dust, smoke, tall walls of brick and very hard-working people.",
     heading: ["Brick factory", "near Varanasi"],
     about: [
