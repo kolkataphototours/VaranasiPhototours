@@ -45,6 +45,7 @@ export const tours = {
     hero: {
       image: "/images/tours/workshops/photography-workshop-on-sandbank-ganges-wide.jpg",
       alt: "A photography workshop on the sandbank of the Ganges",
+      focus: "38% 50%",
       eyebrow: "Learn on the streets",
       title: "Photography workshops in", em: "Varanasi",
       sub: "Private and group workshops with Shivam Pandey, for beginners and for experienced photographers.",
@@ -129,6 +130,7 @@ export const tours = {
     hero: {
       image: "/images/tours/fixers/assistant-holding-reflector-over-two-sadhus-at-sunset-wide.jpg",
       alt: "An assistant holding a reflector over two sadhus at sunset",
+      focus: "15% 50%",
       eyebrow: "Your team on the ground",
       title: "Photo and film fixers in", em: "Varanasi and India",
       sub: "Research, permissions, locations and logistics for photographers and filmmakers.",

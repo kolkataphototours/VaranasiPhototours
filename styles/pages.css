@@ -22,7 +22,15 @@
 .page-hero h1 em { color: var(--amber-light); }
 .page-hero-sub { max-width: 52ch; margin-top: 1.25rem; line-height: 1.8; color: rgba(247, 243, 236, .78); }
 .page-hero-sub + .page-hero-sub { margin-top: 1rem; }
-.page-hero.tall .page-hero-sub { font-weight: 400; font-size: 1.2rem; line-height: 1.6; }
+.page-hero.tall .page-hero-sub { line-height: 1.6; }
+/* Tour pages: small text low on the photo, and only the part behind the text is darkened. */
+.page-hero.tall .page-hero-inner { padding-top: 3rem; padding-bottom: 3rem; }
+.page-hero.tall h1 { max-width: none; font-size: clamp(1.75rem, 3vw, 2.6rem); line-height: 1.1; }
+.page-hero.tall .hc-tag { margin-bottom: .9rem; }
+.page-hero.tall .page-hero-sub { max-width: 60ch; margin-top: .6rem; font-size: 1rem; color: rgba(247, 243, 236, .9); }
+.page-hero.tall .page-hero-actions { margin-top: 1.4rem; }
+.page-hero.tall .page-hero-actions a { padding: .85rem 1.7rem; }
+.page-hero.tall .page-hero-bg::after { background: linear-gradient(to top, rgba(15, 13, 11, .88), rgba(15, 13, 11, .66) 28%, rgba(15, 13, 11, .12) 62%, transparent); }
 .page-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.25rem; }
 
 .about-hero h1 { margin-bottom: 1.25rem; font-weight: var(--heading); font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; }
@@ -190,6 +198,11 @@
 
 @media (max-width: 600px) {
   .page-hero-inner { padding: 3rem 1.25rem; }
+  .page-hero.tall { min-height: max(70vh, 520px); }
+  .page-hero.tall .page-hero-inner { padding: 2rem 1.25rem 1.5rem; }
+  .page-hero.tall .page-hero-actions { gap: .75rem; }
+  .page-hero.tall .page-hero-actions a { padding: .8rem 1.2rem; }
+  .page-hero.tall .page-hero-bg::after { background: linear-gradient(to top, rgba(15, 13, 11, .9), rgba(15, 13, 11, .7) 38%, rgba(15, 13, 11, .12) 68%, transparent); }
   .page-hero-actions > * { text-align: center; }
   .contact-form { grid-template-columns: 1fr; }
   .tour-row { grid-template-columns: 1fr; gap: 1.5rem; }
