@@ -1,35 +1,18 @@
 "use client"
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import Carousel from '@/components/Tours/Carousel'
-import { PhotoTours, WorkShops, Customized, Fixers } from '@/components/Tours/Data'
+import { tourPages } from '@/components/Tours/Data'
 import Image from 'next/image'
 import ImageGallery from '@/components/Gallery/ImageGallery'
 import ToursVideos from '@/components/Tours/ToursVideos'
-import Modal from "react-bootstrap/Modal";
 
 const ToursDynamicPage = ({ params }) => {
 
-  const [data, setData] = useState({});
+  const data = tourPages[params.images];
   const [expanded, setExpanded] = useState(false);
   const [modalImage, setModalImage] = useState(null);
   const [show, setShow] = useState(false)
 
-
-  const handleData = () => {
-    if (params.images == 'photo-tours') {
-      setData(PhotoTours)
-    }
-    else if (params.images == 'workshops') {
-      setData(WorkShops)
-    }
-    else if (params.images == 'customized') {
-      setData(Customized)
-    }
-    else if (params.images == 'fixers') {
-      setData(Fixers)
-    }
-
-  }
 
   const handleImageClick = (pic) => {
     window.scrollTo(0, 0);
@@ -53,10 +36,6 @@ const ToursDynamicPage = ({ params }) => {
     </div>
     );
   };
-
-  useEffect(() => {
-    handleData();
-  }, [params.images])
 
   const handleReadMore = () => {
     setExpanded(true);
@@ -90,7 +69,7 @@ const ToursDynamicPage = ({ params }) => {
             {data.Images && data?.Images.map((pic) => <div className="card cursor-pointer" key={pic.id} onClick={() => handleImageClick(pic)}>
               <Image
                 className="card-image mt-5 object-cover"
-                alt={`${pic.id}`}
+                alt={`${data.heading}, photo ${pic.id}`}
                 src={pic.src}
                 width={500}
                 height={500}

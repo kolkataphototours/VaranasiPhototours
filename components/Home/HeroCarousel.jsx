@@ -17,7 +17,16 @@ const slides = [
 
 const HeroCarousel = () => {
   const [current, setCurrent] = useState(0);
+  // Only the first photo loads with the page. Each later one loads just before its turn.
+  const [requested, setRequested] = useState([0]);
   const go = (index) => setCurrent((index + slides.length) % slides.length);
+
+  useEffect(() => {
+    const upcoming = (current + 1) % slides.length;
+    setRequested((list) => [...new Set([...list, current])]);
+    const timer = setTimeout(() => setRequested((list) => [...new Set([...list, upcoming])]), 2000);
+    return () => clearTimeout(timer);
+  }, [current]);
 
   // Restarts whenever the slide changes, so a click always gets the full interval.
   useEffect(() => {
@@ -32,7 +41,9 @@ const HeroCarousel = () => {
       <div className="carousel">
         {slides.map(({ src, alt }, i) => (
           <div key={alt} className={`carousel-slide ${i === current ? "active" : ""}`} aria-hidden={i !== current}>
-            <Image src={src} alt={alt} fill sizes="100vw" priority={i === 0} />
+            {requested.includes(i) && (
+              <Image src={src} alt={alt} fill sizes="100vw" quality={70} priority={i === 0} />
+            )}
           </div>
         ))}
       </div>

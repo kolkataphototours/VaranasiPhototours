@@ -6,10 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "optimize-images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^3.11.0",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
     "@headlessui/react": "^1.7.14",
     "animated-number-react": "^0.1.2",
     "autoprefixer": "10.4.14",
@@ -34,5 +36,8 @@
   },
   "engines": {
     "node": "22.x"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
   }
 }

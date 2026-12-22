@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import PostCardNormal from './PostCardNormal';
 
-const ImageGallery = ({ imageList, handleImageClick }) => {
+const ImageGallery = ({ imageList, handleImageClick, name = 'Gallery' }) => {
 
   const [windowSize, setWindowSize] = useState({
     width: undefined,
@@ -23,6 +23,9 @@ const ImageGallery = ({ imageList, handleImageClick }) => {
   }, []);
 
 
+  // The layout needs the window width, which is unknown until the page is in the browser.
+  if (!windowSize.width) return null;
+
   var bigHeight = (windowSize.width * 2) / 3.17;
   var fixedWidth = windowSize.width;
 
@@ -30,8 +33,9 @@ const ImageGallery = ({ imageList, handleImageClick }) => {
     const finalList = [];
     for (var i = 0; i < postsList?.length; i += 6) {
       finalList.push(
-        <div style={{ display: 'flex', flexDirection: "row" }}>
+        <div key={`${i}-a`} style={{ display: 'flex', flexDirection: "row" }}>
           <PostCardNormal
+            name={name}
             handleImageClick={handleImageClick}
             postInfo={postsList[i]}
             fixedWidth={fixedWidth / 1.5}
@@ -40,7 +44,8 @@ const ImageGallery = ({ imageList, handleImageClick }) => {
           <div>
             {postsList[i + 1] ? (
               <PostCardNormal
-                handleImageClick={handleImageClick}
+                name={name}
+            handleImageClick={handleImageClick}
                 postInfo={postsList[i + 1]}
                 fixedWidth={fixedWidth / 2}
                 fixedHeight={bigHeight / 3.6}
@@ -48,7 +53,8 @@ const ImageGallery = ({ imageList, handleImageClick }) => {
             ) : null}
             {postsList[i + 2] ? (
               <PostCardNormal
-                handleImageClick={handleImageClick}
+                name={name}
+            handleImageClick={handleImageClick}
                 postInfo={postsList[i + 2]}
                 fixedWidth={fixedWidth / 2}
                 fixedHeight={bigHeight / 3.6}
@@ -58,11 +64,12 @@ const ImageGallery = ({ imageList, handleImageClick }) => {
         </div>
       );
       finalList.push(
-        <div style={{ display: 'flex', flexDirection: "row" }}>
+        <div key={`${i}-b`} style={{ display: 'flex', flexDirection: "row" }}>
           <div>
             {postsList[i + 3] ? (
               <PostCardNormal
-                handleImageClick={handleImageClick}
+                name={name}
+            handleImageClick={handleImageClick}
                 postInfo={postsList[i + 3]}
                 fixedWidth={fixedWidth / 2}
                 fixedHeight={bigHeight / 3.6}
@@ -70,7 +77,8 @@ const ImageGallery = ({ imageList, handleImageClick }) => {
             ) : null}
             {postsList[i + 4] ? (
               <PostCardNormal
-                handleImageClick={handleImageClick} 
+                name={name}
+            handleImageClick={handleImageClick} 
                 postInfo={postsList[i + 4]}
                 fixedWidth={fixedWidth / 2}
                 fixedHeight={bigHeight / 3.6}
@@ -79,7 +87,8 @@ const ImageGallery = ({ imageList, handleImageClick }) => {
           </div>
           {postsList[i + 5] ? (
             <PostCardNormal
-              handleImageClick={handleImageClick}
+              name={name}
+            handleImageClick={handleImageClick}
               postInfo={postsList[i + 5]}
               fixedWidth={fixedWidth / 1.5}
               fixedHeight={bigHeight / 1.8}

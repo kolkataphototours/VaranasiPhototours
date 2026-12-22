@@ -1,6 +1,4 @@
-import reviewCardDetails from "@/components/Home/ReviewCardDetails";
-import testimonialDetails1 from "@/components/Reviews/TestimonialDetail1";
-import testimonialDetails2 from "@/components/Reviews/TestimonialDetails2";
+import { getReview } from "@/data/reviews";
 
 export const locations = [
   {
@@ -84,27 +82,17 @@ export const services = [
   },
 ];
 
-// The first digit of a review URL picks the list, the rest is the id in it.
-// See app/reviews/[id]/page.jsx.
-const review = (list, listNumber, id) => {
-  const { name, place, text, profilePic } = list.find((r) => r.id === id);
+// Review addresses to feature on the homepage, in order. See data/reviews/index.js.
+export const reviews = ["10", "30", "31", "32", "01", "14"].map((id) => {
+  const { name, place, text, profilePic } = getReview(id);
   return {
     name,
     place,
     text,
     photo: `/images/reviews/profile-image/${profilePic}.jpg`,
-    href: `/reviews/${listNumber}${id}`,
+    href: `/reviews/${id}`,
   };
-};
-
-export const reviews = [
-  review(testimonialDetails2, 1, 0),
-  review(reviewCardDetails, 3, 0),
-  review(reviewCardDetails, 3, 1),
-  review(reviewCardDetails, 3, 2),
-  review(testimonialDetails1, 0, 1),
-  review(testimonialDetails2, 1, 4),
-];
+});
 
 export const videos = [
   { id: "lCX9fgo5y-I", label: "Review 01", title: "Simon Lister" },

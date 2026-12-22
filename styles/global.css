@@ -3,22 +3,14 @@
 @tailwind utilities;
 
 
-@font-face {
-  font-family: 'Stegal';
-  src: url('/fonts/Stegal-Re.otf') format('opentype');
-}
-@font-face {
-  font-family: 'Sang';
-  src: url('/fonts/SangBleuKingdom-Regular.otf') format('opentype');
-}
 
 
 .font-ste{
-   font-family: 'Stegal',sans-serif;
+   font-family: var(--sans);
 }
 
 .font-sang{
-  font-family: 'Sang',sans-serif;
+  font-family: var(--serif);
 }
 
 .card-list {

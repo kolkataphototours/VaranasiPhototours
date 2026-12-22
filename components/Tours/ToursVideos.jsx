@@ -2,9 +2,7 @@ import React from 'react'
 
 
 function ToursVideos({ videos }) {
-    console.log(videos);
     const vid = videos?.length;
-    console.log(vid);
     return (
         <div className='mt-12'>
             {vid === 3 && (
@@ -17,7 +15,7 @@ function ToursVideos({ videos }) {
 
 
                             <div className='w-full' >
-                                <iframe className="w-full h-[300px] md:h-[500px] rounded-lg" src={`${videos[0].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+                                <iframe loading="lazy" className="w-full h-[300px] md:h-[500px] rounded-lg" src={`${videos[0].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
                             </div>
 
 
@@ -31,10 +29,10 @@ function ToursVideos({ videos }) {
 
 
                             <div className='w-full sm:w-11/12' >
-                                <iframe className="w-full h-56 md:h-80 rounded-lg" src={`${videos[0].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+                                <iframe loading="lazy" className="w-full h-56 md:h-80 rounded-lg" src={`${videos[0].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
                             </div>
                             <div className='w-full sm:w-11/12'>
-                                <iframe className="w-full h-56 md:h-80 rounded-lg" src={`${videos[1].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+                                <iframe loading="lazy" className="w-full h-56 md:h-80 rounded-lg" src={`${videos[1].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
                             </div>
 
 
@@ -52,10 +50,10 @@ function ToursVideos({ videos }) {
 
 
                         <div className='w-full sm:w-11/12' >
-                            <iframe className="w-full h-56 md:h-80 rounded-lg" src={`${videos[0].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+                            <iframe loading="lazy" className="w-full h-56 md:h-80 rounded-lg" src={`${videos[0].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
                         </div>
                         <div className='w-full sm:w-11/12' >
-                            <iframe className="w-full h-56 md:h-80 rounded-lg" src={`${videos[1].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+                            <iframe loading="lazy" className="w-full h-56 md:h-80 rounded-lg" src={`${videos[1].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
                         </div>
 
 
@@ -71,7 +69,7 @@ function ToursVideos({ videos }) {
 
 
                         <div className='w-full' >
-                            <iframe className="w-full h-[350px] md:h-[500px] rounded-lg" src={`${videos[0].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+                            <iframe loading="lazy" className="w-full h-[350px] md:h-[500px] rounded-lg" src={`${videos[0].url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
                         </div>
 
 

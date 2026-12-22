@@ -16,10 +16,10 @@ function Testimonial({number,testimonialDetails}) {
               key={index}
               className='flex flex-col text-center items-center rounded-3xl w-80 p-4 shadow-2xl m-8 lg:m-4 xl:m-8 '
             >
-              <Image src={require(`../../public/images/reviews/profile-image/${testimonial.profilePic}.jpg`)} height={200} width={200} alt='pic' className='h-16 w-16 rounded-full' />
+              <Image src={require(`../../public/images/reviews/profile-image/${testimonial.profilePic}.jpg`)} height={200} width={200} alt={testimonial.name} className='h-16 w-16 rounded-full' />
               <h2 className='my-1 font-sang font-semibold text-base tracking-wider md:text-lg'>{testimonial.name}</h2>
              
-              <h1 className='text-lg mb-2 text-sky-700 font-medium tracking-wide font-ste'>{testimonial.place}</h1>
+              <p className='text-lg mb-2 text-sky-700 font-medium tracking-wide font-ste'>{testimonial.place}</p>
               <div className='h-0.5 w-full my-2 bg-black opacity-5'></div>
               <p className='font-medium font-ste text-base md:text-lg mt-2 p-2'>{testimonial.text} (<Link href={`/reviews/${`${number}`+testimonial.id}`} className='text-sky-700'>Read More</Link>)</p>
             </div>

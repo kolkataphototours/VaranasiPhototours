@@ -1,12 +1,13 @@
 import React from "react";
 import Link from "next/link";
+import BrandIcon from "@/components/BrandIcon";
 import { site } from "@/data/site";
 
 const socials = [
-  { href: site.instagram, label: "Instagram", icon: "fab fa-instagram" },
-  { href: site.facebook, label: "Facebook", icon: "fab fa-facebook" },
-  { href: site.youtube, label: "YouTube", icon: "fab fa-youtube" },
-  { href: site.whatsapp, label: "WhatsApp", icon: "fab fa-whatsapp" },
+  { href: site.instagram, label: "Instagram", icon: "instagram" },
+  { href: site.facebook, label: "Facebook", icon: "facebook" },
+  { href: site.youtube, label: "YouTube", icon: "youtube" },
+  { href: site.whatsapp, label: "WhatsApp", icon: "whatsapp" },
 ];
 
 const Footer = () => (
@@ -44,7 +45,7 @@ const Footer = () => (
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <i className={icon} aria-hidden="true" />
+                <BrandIcon name={icon} />
               </a>
             ))}
           </div>
@@ -92,7 +93,7 @@ const Footer = () => (
       target="_blank"
       rel="noopener noreferrer"
     >
-      <i className="fab fa-whatsapp" aria-hidden="true" />
+      <BrandIcon name="whatsapp" />
     </a>
   </>
 );

@@ -1,6 +1,9 @@
 // Details shared by the header, footer and contact page.
 export const site = {
   name: "Varanasi Photo Tours",
+  // The public address, used in search results, sharing previews and the sitemap.
+  // Change this when the site moves to its own domain.
+  url: "https://varanasi-tours.vercel.app",
   location: "Varanasi, Uttar Pradesh, India",
   phone: "+91 8240668648",
   phoneHref: "tel:+918240668648",

@@ -9,9 +9,9 @@
   --muted: #6b6254;
   --border: rgba(15, 13, 11, .1);
   --border-dark: rgba(255, 255, 255, .08);
-  --serif: 'Playfair Display', Georgia, serif;
-  --sans: 'Instrument Sans', sans-serif;
-  --mono: 'DM Mono', monospace;
+  --serif: var(--font-serif), Georgia, serif;
+  --sans: var(--font-sans), sans-serif;
+  --mono: var(--font-mono), monospace;
 }
 
 html { scroll-behavior: smooth; }

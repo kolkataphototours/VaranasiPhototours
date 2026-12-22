@@ -9,6 +9,7 @@ import 'react-responsive-carousel/lib/styles/carousel.min.css';
 const Content = () => {
   return (
     <div >
+      <h1 className="sr-only">Contact Varanasi Photo Tours</h1>
       <Carousel
         showThumbs={false}
         showStatus={false}
@@ -17,7 +18,7 @@ const Content = () => {
         interval={2000}
       >
         <div>
-          <Image src={poster} className="d-block h-[500px] md:h-screen object-cover w-screen" alt={"picture"} />
+          <Image src={poster} className="d-block h-[500px] md:h-screen object-cover w-screen" sizes="100vw" priority alt="A priest during the evening Ganga Aarti in Varanasi" />
         </div>
       </Carousel>
       <div className='mt-8 drop-shadow-xl text-center flex justify-center'>
