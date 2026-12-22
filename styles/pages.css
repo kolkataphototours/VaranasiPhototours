@@ -78,6 +78,10 @@
 .tour-links a:hover strong { color: inherit; }
 .video-single .video-item { width: 100%; }
 
+.playlist-card { padding: 3rem; background: var(--paper); border-radius: var(--round); }
+.playlist-card .videos-grid { grid-template-columns: 1fr 1fr; }
+.playlist-card .video-item-title { font-size: 1rem; }
+
 /* Workshops: how Shivam teaches */
 .approach-by { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
 .approach-by p { font-size: .9rem; line-height: 1.5; color: var(--muted); }
@@ -189,6 +193,8 @@
   .tour-row { gap: 2rem; }
   .tour-list { column-gap: 2rem; }
   .share dd { grid-template-columns: 1fr; }
+  .playlist-card { padding: 2rem; }
+  .playlist-card .video-play-btn { width: 2.5rem; height: 2.5rem; }
   .page .tour-rows { gap: 3.5rem; }
   .about-hero, .story, .contact-grid, .person,
   .person-section:nth-of-type(even) .person { grid-template-columns: 1fr; }
@@ -225,6 +231,8 @@
   .tour-photo::before { padding-top: 66.7%; }
   .tour-list { grid-template-columns: 1fr; }
   .share-bar { font-size: 1.1rem; }
+  .playlist-card { padding: 1.5rem 1.25rem; }
+  .playlist-card .videos-grid { gap: 1.25rem .75rem; }
   .share-bar span { height: 4rem; border-radius: var(--round-inner); }
   .page .share-line { margin-top: 2rem; padding-top: 1.75rem; }
   /* A photo left alone in the last row fills it. */
