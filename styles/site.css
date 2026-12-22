@@ -358,19 +358,19 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 }
 @media (max-width: 600px) {
   .hr-head { flex-wrap: wrap; margin-bottom: 1.5rem; }
-  .home .hr-head .sec-h { font-size: clamp(1.4rem, 6.9vw, 1.9rem); white-space: nowrap; }
+  .page .hr-head .sec-h { font-size: clamp(1.4rem, 6.9vw, 1.9rem); white-space: nowrap; }
   .hr-row { display: flex; margin: 0 -1.25rem; padding: 0 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; scrollbar-width: none; }
   .hr-item { flex: 0 0 84%; scroll-snap-align: start; }
 }
 
-/* Home page: every section shares the same spacing and heading size. */
-.home .section { padding-top: 5rem; padding-bottom: 5rem; }
-.home .sec-h, .home .cta-h { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
-.home .hc-heading { font-size: clamp(1.9rem, 3.4vw, 2.3rem); }
-.home .team-head { margin-bottom: 2.25rem; }
-.home .team-head > p, .home .loc-desc, .home .team-short { text-wrap: pretty; }
-.home .sec-h, .cta-h, .cta-sub { text-wrap: balance; }
-.home .sec-more { margin-top: 2.5rem; }
+/* Home, and Tours & Workshops: every section shares the same spacing and heading size. */
+.page .section { padding-top: 5rem; padding-bottom: 5rem; }
+.page .sec-h, .page .cta-h { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+.page .hc-heading { font-size: clamp(1.9rem, 3.4vw, 2.3rem); }
+.page .team-head { margin-bottom: 2.25rem; }
+.page .team-head > p, .page .loc-desc, .page .team-short { text-wrap: pretty; }
+.page .sec-h, .cta-h, .cta-sub { text-wrap: balance; }
+.page .sec-more { margin-top: 2.5rem; }
 .cta-with-form { padding: 4.5rem 3rem; }
 .cta-with-form .cta-sub { max-width: 60ch; margin-bottom: 2.25rem; }
 .cta-with-form .contact-form { max-width: 860px; margin: 0 auto; text-align: left; }
@@ -378,11 +378,11 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 .cta-with-form .contact-form-status { min-height: 0; text-align: center; }
 .cta-with-form .contact-form-status:empty { margin-top: -2rem; }
 @media (max-width: 960px) {
-  .home .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .page .section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .cta-with-form { padding: 3.5rem 1.5rem; }
 }
 @media (max-width: 600px) {
-  .home .section { padding-top: 3rem; padding-bottom: 3rem; }
+  .page .section { padding-top: 3rem; padding-bottom: 3rem; }
   .cta-with-form .form-actions > * { width: 100%; text-align: center; }
 }
 .cta-with-form .form-actions > * { padding-left: 1.6rem; padding-right: 1.6rem; }
@@ -405,14 +405,19 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 }
 
 /* What photographers say: the same black panel as the tours and the message form. */
-.home .home-reviews { margin: var(--edge); padding-top: 4.5rem; padding-bottom: 4.5rem; overflow: hidden; background: var(--ink); color: var(--cream); border-radius: var(--round); }
+.page .home-reviews { margin: var(--edge); padding-top: 4.5rem; padding-bottom: 4.5rem; overflow: hidden; background: var(--ink); color: var(--cream); border-radius: var(--round); }
 .home-reviews .sec-h em, .home-reviews .hr-item:hover blockquote { color: var(--amber-light); }
 .home-reviews .btn-ghost-ink { color: rgba(247, 243, 236, .75); border-color: rgba(247, 243, 236, .3); }
 .home-reviews .btn-ghost-ink:hover { color: var(--cream); border-color: var(--cream); }
 .home-reviews .hr-item { border-color: rgba(247, 243, 236, .18); }
 .home-reviews .hr-item blockquote { color: rgba(247, 243, 236, .85); }
 .home-reviews .review-handle { color: rgba(247, 243, 236, .6); }
-.home .videos-section { background: none; }
+.page .videos-section { background: none; }
 @media (max-width: 960px) {
-  .home .home-reviews { padding-top: 3rem; padding-bottom: 3rem; }
+  .page .home-reviews { padding-top: 3rem; padding-bottom: 3rem; }
+}
+
+/* On a computer, black panels start their text on the same line as the rest of the page. */
+@media (min-width: 961px) {
+  .page .home-reviews, .page .team-panel { padding-left: calc(3rem - var(--edge)); padding-right: calc(3rem - var(--edge)); }
 }

@@ -20,7 +20,7 @@ export const metadata = {
 };
 
 const Home = () => (
-  <div className="home">
+  <div className="page">
     <HeroCarousel />
     <Locations />
     <Services />

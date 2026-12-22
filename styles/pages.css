@@ -25,44 +25,36 @@
 .page-hero.tall .page-hero-sub { font-weight: 400; font-size: 1.2rem; line-height: 1.6; }
 .page-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.25rem; }
 
-/* Text beside a photo */
-.split-hero { border-bottom: 1px solid var(--border); }
-.split-hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: calc(var(--width) + 6rem); margin: 0 auto; padding: 5.5rem 3rem; }
-.split-hero h1, .about-hero h1 { margin-bottom: 1.25rem; font-weight: var(--heading); font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; }
-.split-hero h1 em, .about-hero h1 em { color: var(--amber); }
+.about-hero h1 { margin-bottom: 1.25rem; font-weight: var(--heading); font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; }
+.about-hero h1 em { color: var(--amber); }
 .split-hero-text { max-width: 48ch; line-height: 1.9; }
-.split-hero-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper); border-radius: var(--round); }
-.split-hero-photo img, .tour-card-photo img, .intro-photo img, .about-hero-photo img, .story-photo img, .person-photo img { object-fit: cover; }
-.photo-label {
-  position: absolute; inset: auto 0 0; padding: 2rem 1.75rem 1.1rem; background: linear-gradient(transparent, rgba(15, 13, 11, .7));
-  font-weight: 500; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cream);
-  }
+.tour-photo img, .intro-photo img, .about-hero-photo img, .story-photo img, .person-photo img { object-fit: cover; }
 
-/* Tours & Workshops */
-.tour-cards { max-width: calc(var(--width) + 6rem); margin: 0 auto; display: grid; gap: 1.5rem; padding: 4rem 3rem; }
-.tour-card { display: grid; grid-template-columns: 1fr 1fr; transition: background .2s; padding: 1rem; background: var(--paper); border-radius: var(--round); }
-.tour-card:nth-child(even) .tour-card-photo { order: 2; }
-.tour-card-photo { position: relative; min-height: 460px; overflow: hidden; background: var(--paper); border-radius: var(--round-inner); }
-.tour-card-photo img { filter: brightness(.88); transition: filter .3s, transform .5s; }
-.tour-card:hover .tour-card-photo img { filter: brightness(1); transform: scale(1.02); }
-.tour-card-num { position: absolute; top: 1.25rem; left: 1.75rem; font-weight: var(--heading); font-size: 4rem; line-height: 1; color: rgba(247, 243, 236, .8); text-shadow: 0 1px 14px rgba(15, 13, 11, .7); }
-.tour-card-body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 3.5rem; }
-.tour-card h2 { margin-bottom: 1.1rem; font-weight: var(--heading); font-size: clamp(2rem, 3vw, 2.7rem); line-height: 1.04; letter-spacing: -.03em; }
-.tour-card h2 em { color: var(--amber); }
-.tour-card.dark { background: var(--ink); color: var(--cream); }
-.tour-card.dark .sec-tag, .tour-card.dark h2 em { color: var(--amber-light); }
-.ticks { width: 100%; margin: 1.75rem 0 2rem; display: grid; gap: .5rem; }
-.ticks li { display: flex; gap: .9rem; padding: .65rem 1.3rem; font-size: .9rem; line-height: 1.6; color: var(--muted); border: 1px solid rgba(15, 13, 11, .16); border-radius: var(--pill); }
-.ticks li::before { content: ''; flex: none; width: 4px; height: 4px; margin-top: .6rem; border-radius: 50%; background: var(--amber); }
-.dark .ticks li { border-color: rgba(255, 255, 255, .2); color: rgba(247, 243, 236, .7); }
-.facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-.facts-grid .sec-h { margin-bottom: 1.5rem; }
-.facts { border: 1px solid var(--border); border-radius: var(--round); }
-.facts div { display: flex; align-items: baseline; gap: 1.5rem; padding: 1.4rem 2.5rem; }
-.facts div + div { border-top: 1px solid var(--border); }
-.facts dt { flex: none; min-width: 92px; font-weight: var(--heading); font-size: 2.4rem; line-height: 1; color: var(--amber); }
-.facts dd { font-size: .9rem; line-height: 1.5; color: var(--muted); }
-.facts strong { display: block; font-weight: 500; color: var(--ink); }
+/* Tours & Workshops: two equal columns. The text starts level with the top of the photo and its button ends level with the bottom. */
+.tour-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.tour-photo { position: relative; overflow: hidden; background: var(--paper); border-radius: var(--round); }
+/* At least 4:3, and taller when the text beside it needs more room. */
+.tour-photo::before { content: ''; display: block; padding-top: 75%; }
+.tour-text { display: flex; flex-direction: column; align-items: flex-start; }
+.tour-text h1 { margin-bottom: 1.25rem; font-weight: var(--heading); font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+.tour-text h1 em { color: var(--amber); }
+.tour-text .sec-h { margin-bottom: 1rem; }
+.tour-text > p:not(.sec-tag) { line-height: 1.8; color: var(--muted); text-wrap: pretty; }
+.tour-text blockquote { margin-bottom: 1.75rem; font-size: 1.3rem; line-height: 1.6; }
+.tour-end { width: 100%; margin-top: auto; padding-top: 1.75rem; }
+.tour-points { margin-bottom: 1.75rem; border-top: 1px solid var(--border); }
+.tour-points li { padding: .7rem 0; border-bottom: 1px solid var(--border); }
+.page .tour-rows { display: grid; gap: 5rem; padding-top: 0; }
+.tour-rows .tour-row { width: 100%; }
+.page .team-panel { margin: var(--edge); background: var(--ink); color: var(--cream); border-radius: var(--round); }
+.team-panel .sec-tag, .team-panel .sec-h em, .team-panel dt { color: var(--amber-light); }
+.team-panel .tour-text > p:not(.sec-tag) { color: rgba(247, 243, 236, .75); }
+.facts { display: grid; align-content: space-between; }
+.facts div { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: 1.5rem; padding: 1.4rem 0; border-top: 1px solid rgba(247, 243, 236, .18); }
+.facts div:last-child { border-bottom: 1px solid rgba(247, 243, 236, .18); }
+.facts dt { font-weight: var(--heading); font-size: 2.4rem; line-height: 1; }
+.facts dd { font-size: .95rem; line-height: 1.6; color: rgba(247, 243, 236, .7); }
+.facts strong { display: block; font-weight: 500; color: var(--cream); }
 
 /* One tour */
 .intro-block { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); padding: 1rem; border-radius: var(--round); }
@@ -178,17 +170,17 @@
   html { scroll-padding-top: 58px; }
   .page-hero-inner { padding: 4rem 1.5rem 3.5rem; }
   .page-hero.tall { min-height: 70vh; }
-  .split-hero-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 3.5rem 1.5rem; }
-  .tour-card, .intro-block, .facts-grid, .about-hero, .story, .contact-grid, .quote-band-inner, .person,
+  .tour-row { gap: 2rem; }
+  .page .tour-rows { gap: 3.5rem; }
+  .intro-block, .about-hero, .story, .contact-grid, .quote-band-inner, .person,
   .person-section:nth-of-type(even) .person { grid-template-columns: 1fr; }
-  .tour-card:nth-child(even) .tour-card-photo, .person-section:nth-of-type(even) .person-photo { order: 0; }
-  .tour-card, .intro-block { padding: .6rem; }
-  .tour-cards { gap: 1rem; padding: 2.5rem var(--edge); }
-  .tour-card-photo, .intro-photo { min-height: 0; aspect-ratio: 3 / 2; }
+  .person-section:nth-of-type(even) .person-photo { order: 0; }
+  .intro-block { padding: .6rem; }
+  .intro-photo { min-height: 0; aspect-ratio: 3 / 2; }
   .about-hero-photo { margin: 0 1.5rem; }
   .photo-grid { gap: .6rem; }
-  .tour-card-body, .intro-text { padding: 2rem 1rem 1.5rem; }
-  .facts-grid, .story, .person, .contact-grid { gap: 2.5rem; }
+  .intro-text { padding: 2rem 1rem 1.5rem; }
+  .story, .person, .contact-grid { gap: 2.5rem; }
   .person-photo { width: 100%; max-width: 480px; }
   .about-hero-text { padding: 3.5rem 1.5rem; }
   .quote-band { padding: 3.5rem 1.5rem; }
@@ -210,7 +202,9 @@
   .page-hero-inner { padding: 3rem 1.25rem; }
   .page-hero-actions > * { text-align: center; }
   .contact-form { grid-template-columns: 1fr; }
-  .facts div { gap: 1rem; padding: 1.25rem; }
+  .tour-row { grid-template-columns: 1fr; gap: 1.5rem; }
+  .tour-photo::before { padding-top: 66.7%; }
+  .facts div { grid-template-columns: 5.5rem 1fr; gap: 1rem; }
   .story-photo { aspect-ratio: 3 / 2; margin-top: 2.5rem; }
   .quote-band blockquote { padding-left: 1.25rem; }
   .lightbox { padding: .75rem; }
