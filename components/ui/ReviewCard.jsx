@@ -9,17 +9,21 @@ export const Avatar = ({ name, photo, size = 44 }) =>
     <span className="review-avatar review-initial" style={{ width: size, height: size }} aria-hidden="true">{name[0]}</span>
   );
 
-const ReviewCard = ({ review: { name, place, excerpt, photo, href } }) => (
-  <Link href={href} className="review-card">
-    <span className="review-quote-mark" aria-hidden="true">&quot;</span>
-    <p className="review-text">{excerpt}</p>
-    <div className="review-person">
-      <Avatar name={name} photo={photo} />
-      <div>
-        <span className="review-name">{name}</span>
-        {place && <span className="review-handle">{place}</span>}
-      </div>
+export const ReviewPerson = ({ review: { name, place, photo }, size }) => (
+  <div className="review-person">
+    <Avatar name={name} photo={photo} size={size} />
+    <div>
+      <span className="review-name">{name}</span>
+      {place && <span className="review-handle">{place}</span>}
     </div>
+  </div>
+);
+
+// The start of a review. The card opens the whole text on its own page.
+const ReviewCard = ({ review }) => (
+  <Link href={review.href} className="review-card">
+    <p className="review-text review-clamp">{review.full.trim()}</p>
+    <ReviewPerson review={review} />
   </Link>
 );
 
