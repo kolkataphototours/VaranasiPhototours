@@ -18,7 +18,7 @@
 .page-hero-bg + .page-hero-inner .hc-tag, .page-hero-bg + .page-hero-inner h1 em { color: #f2b866; }
 .page-hero-inner { position: relative; width: 100%; max-width: calc(var(--width) + 6rem); margin: 0 auto; padding: 6rem 3rem 5rem; }
 .page-hero.tall { display: flex; align-items: flex-end; min-height: min(86vh, 860px); }
-.page-hero h1 { max-width: 18ch; font-weight: 600; font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: 1.04; letter-spacing: -.03em; }
+.page-hero h1 { max-width: 18ch; font-weight: var(--heading); font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: 1.04; letter-spacing: -.03em; }
 .page-hero h1 em { color: var(--amber-light); }
 .page-hero-sub { max-width: 52ch; margin-top: 1.25rem; line-height: 1.8; color: rgba(247, 243, 236, .78); }
 .page-hero.tall .page-hero-sub { font-weight: 400; font-size: 1.2rem; line-height: 1.6; }
@@ -27,7 +27,7 @@
 /* Text beside a photo */
 .split-hero { border-bottom: 1px solid var(--border); }
 .split-hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: calc(var(--width) + 6rem); margin: 0 auto; padding: 5.5rem 3rem; }
-.split-hero h1, .about-hero h1 { margin-bottom: 1.25rem; font-weight: 600; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; }
+.split-hero h1, .about-hero h1 { margin-bottom: 1.25rem; font-weight: var(--heading); font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; }
 .split-hero h1 em, .about-hero h1 em { color: var(--amber); }
 .split-hero-text { max-width: 48ch; line-height: 1.9; }
 .split-hero-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper); border-radius: var(--round); }
@@ -44,9 +44,9 @@
 .tour-card-photo { position: relative; min-height: 460px; overflow: hidden; background: var(--paper); border-radius: var(--round-inner); }
 .tour-card-photo img { filter: brightness(.88); transition: filter .3s, transform .5s; }
 .tour-card:hover .tour-card-photo img { filter: brightness(1); transform: scale(1.02); }
-.tour-card-num { position: absolute; top: 1.25rem; left: 1.75rem; font-weight: 600; font-size: 4rem; line-height: 1; color: rgba(247, 243, 236, .8); text-shadow: 0 1px 14px rgba(15, 13, 11, .7); }
+.tour-card-num { position: absolute; top: 1.25rem; left: 1.75rem; font-weight: var(--heading); font-size: 4rem; line-height: 1; color: rgba(247, 243, 236, .8); text-shadow: 0 1px 14px rgba(15, 13, 11, .7); }
 .tour-card-body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 3.5rem; }
-.tour-card h2 { margin-bottom: 1.1rem; font-weight: 600; font-size: clamp(2rem, 3vw, 2.7rem); line-height: 1.04; letter-spacing: -.03em; }
+.tour-card h2 { margin-bottom: 1.1rem; font-weight: var(--heading); font-size: clamp(2rem, 3vw, 2.7rem); line-height: 1.04; letter-spacing: -.03em; }
 .tour-card h2 em { color: var(--amber); }
 .tour-card.dark { background: var(--ink); color: var(--cream); }
 .tour-card.dark .sec-tag, .tour-card.dark h2 em { color: var(--amber-light); }
@@ -59,14 +59,14 @@
 .facts { border: 1px solid var(--border); border-radius: var(--round); }
 .facts div { display: flex; align-items: baseline; gap: 1.5rem; padding: 1.4rem 2.5rem; }
 .facts div + div { border-top: 1px solid var(--border); }
-.facts dt { flex: none; min-width: 92px; font-weight: 600; font-size: 2.4rem; line-height: 1; color: var(--amber); }
+.facts dt { flex: none; min-width: 92px; font-weight: var(--heading); font-size: 2.4rem; line-height: 1; color: var(--amber); }
 .facts dd { font-size: .9rem; line-height: 1.5; color: var(--muted); }
 .facts strong { display: block; font-weight: 500; color: var(--ink); }
 
 /* One tour */
 .intro-block { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); padding: 1rem; border-radius: var(--round); }
 .intro-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 4rem; }
-.intro-text h2 { margin-bottom: 1.5rem; font-weight: 600; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.04; letter-spacing: -.03em; }
+.intro-text h2 { margin-bottom: 1.5rem; font-weight: var(--heading); font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.04; letter-spacing: -.03em; }
 .intro-text h2 em { color: var(--amber); }
 .intro-text p:not(.sec-tag) { margin-bottom: 1.25rem; line-height: 1.9; }
 .intro-text .btn-ink { margin-top: 1rem; }
@@ -74,7 +74,7 @@
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; counter-reset: step; }
 .steps li { padding: 2rem; background: var(--cream); counter-increment: step; border: 1px solid var(--border); border-radius: var(--round); }
 .steps li::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 1rem; font-weight: 500; font-size: .76rem; letter-spacing: .06em; color: var(--amber-deep); }
-.steps h3 { margin-bottom: .4rem; font-weight: 600; font-size: 1.25rem; line-height: 1.25; }
+.steps h3 { margin-bottom: .4rem; font-weight: var(--heading); font-size: 1.25rem; line-height: 1.25; }
 .steps p { font-size: .92rem; color: var(--muted); }
 .video-single { max-width: 760px; }
 .video-single .video-item { width: 100%; }
@@ -99,7 +99,7 @@
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
 .chips a { padding: .65rem 1.25rem; border: 1px solid var(--border); font-weight: 500; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); transition: background .2s, color .2s; border-radius: var(--pill); }
 .chips a:hover { background: var(--amber-deep); color: var(--cream); }
-.chips-title { margin: 3.5rem 0 1.25rem; font-weight: 600; font-size: 1.6rem; }
+.chips-title { margin: 3.5rem 0 1.25rem; font-weight: var(--heading); font-size: 1.6rem; }
 .photo-grid + .chips-title + .chips { margin-bottom: 0; }
 
 .lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 1rem 1.5rem; background: rgba(10, 8, 6, .96); color: var(--cream); }
@@ -121,7 +121,7 @@
 .featured-review blockquote { font-weight: 400; font-size: 1.2rem; line-height: 1.7; }
 .review-page { max-width: 820px; margin: 0 auto; padding: 5rem 1.5rem; text-align: center; }
 .review-page .review-avatar { margin: 0 auto 1.5rem; font-size: 2.5rem; }
-.review-page h1 { margin-bottom: .5rem; font-weight: 600; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.04; letter-spacing: -.03em; }
+.review-page h1 { margin-bottom: .5rem; font-weight: var(--heading); font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.04; letter-spacing: -.03em; }
 .review-page h1 em { color: var(--amber); }
 .review-page blockquote { margin: 2.5rem 0; font-weight: 400; font-size: 1.2rem; line-height: 1.85; color: #3a3028; }
 .review-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem 2rem; margin-top: 3rem; }
