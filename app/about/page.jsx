@@ -1,109 +1,109 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
+import TeamCards from "@/components/Team/TeamCards";
 import CallToAction from "@/components/ui/CallToAction";
 import JsonLd from "@/components/ui/JsonLd";
+import PageHero from "@/components/ui/PageHero";
 import VideoGrid from "@/components/ui/VideoGrid";
 import { site } from "@/data/site";
-import { team, teamClosing, teamIntro } from "@/data/team";
 import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs } from "@/data/site/structured";
+import { team, teamClosing, teamIntro } from "@/data/team";
+import { serviceKeys, tourPath, tours } from "@/data/tours";
+
+const header = { image: "/images/team/shivam-pandey-at-taj-mahal.jpg", alt: "Shivam Pandey looking at his camera beside the Taj Mahal" };
 
 export const metadata = pageMetadata({
   title: "Our Team of Photographers in Varanasi",
   description:
     "Meet the team behind Varanasi Photo Tours: Shivam Pandey, Arvind Patwal and Shubham Pandey, photographers and filmmakers who know Varanasi from the inside.",
   path: "/about/",
+  image: { url: header.image, alt: header.alt },
 });
 
 const About = () => (
-  <>
+  <div className="page">
     <JsonLd data={breadcrumbs(["About", "/about/"])} />
-    <section className="about-hero">
-      <div className="about-hero-text">
-        <p className="sec-tag">About us</p>
-        <h1>Our <em>Team</em></h1>
-        <p className="about-hero-role">Photographers, filmmakers and local experts</p>
-        <p className="split-hero-text">
-          {teamIntro}
-        </p>
-        <div className="page-hero-actions">
-          <Link href="/contact" className="btn-ink">Plan a tour</Link>
-          <Link href="/gallery" className="btn-ghost-ink">View our photos</Link>
-        </div>
+    <PageHero tall eyebrow="About us" title="The team behind" em="Varanasi Photo Tours" sub="Photographers, filmmakers and local experts." {...header}>
+      <div className="page-hero-actions">
+        <a href="#team" className="btn-light">Meet the team</a>
+        <Link href="/gallery" className="btn-outline-light">See our photos</Link>
       </div>
-      <div className="about-hero-photo">
-        <Image src="/images/about/shivam-taj-mahal.jpg" alt="Shivam Pandey beside the Taj Mahal" fill sizes="(max-width:960px) 100vw, 50vw" preload fetchPriority="high" />
+    </PageHero>
+
+    <section className="section" id="team">
+      <div className="section-inner">
+        <div className="team-head">
+          <div>
+            <p className="sec-tag">Three people, one team</p>
+            <h2 className="sec-h">Our <em>team</em></h2>
+          </div>
+          <p>{teamIntro}</p>
+        </div>
+        <TeamCards people={team} />
+      </div>
+    </section>
+
+    <section className="section team-panel">
+      <div className="section-inner tour-row">
+        <div className="tour-text">
+          <p className="sec-tag">Our story</p>
+          <h2 className="sec-h">From the holy city to the <em>City of Joy</em></h2>
+        </div>
+        <div className="tour-text">
+          <p>
+            Shivam and Shubham are brothers, both born in the holy city of Varanasi. Shubham grew up here. Shivam was
+            raised in Kolkata, the “City of Joy”, and it did not take long to fall in love with that city too.
+          </p>
+          <p>
+            As teenagers, photography took hold of them in Varanasi. Shivam pursued it as a profession. Shubham enjoyed
+            exploring the city and talking to people, which helped Shivam get his photographs.
+          </p>
+          <p>
+            That is how our first photo tour company began,{" "}
+            <a href={site.sisterSite} target="_blank" rel="noopener noreferrer">Kolkata Photo Tours</a>. Today we work
+            with photographers and filmmakers from around the world, and our tours cover places throughout India.
+          </p>
+        </div>
       </div>
     </section>
 
     <section className="section">
-      <div className="section-inner">
-        <p className="sec-tag">Our story</p>
-        <h2 className="sec-h">From the holy city to the <em>City of Joy.</em></h2>
-        <div className="story">
-          <div>
-            <p>
-              Shivam and Shubham are brothers, both born in the holy city of Varanasi. Shubham grew up here. Shivam was
-              raised in Kolkata, the “City of Joy”, and it did not take long to fall in love with that city too.
-            </p>
-            <p>
-              As teenagers, photography took hold of them in Varanasi. Shivam pursued it as a profession. Shubham enjoyed
-              exploring the city and talking to people, which helped Shivam get his photographs.
-            </p>
-            <p>
-              That is how our first photo tour company began,{" "}
-              <a href={site.sisterSite} target="_blank" rel="noopener noreferrer">Kolkata Photo Tours</a>. Over the last
-              five years we have worked with more than 200 photographers and filmmakers, and our tours now cover places
-              throughout India.
-            </p>
-          </div>
-          <blockquote>
-            “It is one thing to photograph people. It is another to make others care about them by revealing the core of
-            their humanness.”
-            <cite>Paul Strand</cite>
-          </blockquote>
+      <div className="section-inner tour-row">
+        <div className="tour-text">
+          <p className="sec-tag">What we do</p>
+          <h2 className="sec-h">How we can <em>help you</em></h2>
+          <p>{teamClosing}</p>
         </div>
-        <div className="story-photo">
-          <Image src="/images/photos/boy-leaping-through-air-against-sunset-sky-india.jpg" alt="A boy leaping through the air with his arms wide open, against a sunset sky full of clouds" fill sizes="(max-width:1200px) 100vw, 1160px" />
-        </div>
+        <ul className="tour-links">
+          {serviceKeys.map((key) => (
+            <li key={key}>
+              <Link href={tourPath(key)}>
+                <span><strong>{tours[key].card.title} {tours[key].card.em}</strong>{tours[key].card.tag}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
-    {team.map(({ id, name, role, photo, alt, text, links }) => (
-      <section key={id} id={id} className="section person-section">
-        <div className="section-inner person">
-          <div className="person-photo">
-            <Image src={photo} alt={alt} fill sizes="(max-width:600px) 100vw, (max-width:1280px) 50vw, 610px" />
-          </div>
-          <div>
-            <p className="sec-tag">{role}</p>
-            <h2 className="sec-h">{name.split(" ")[0]} <em>{name.split(" ")[1]}</em></h2>
-            {text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            {links.length > 0 && <p className="person-links">
-              {links.map(({ label, href }) => (
-                <a key={label} href={href} className="btn-ghost-ink" aria-label={`${name} on ${label}`} target="_blank" rel="noopener noreferrer">{label}</a>
-              ))}
-            </p>}
+    <section className="section">
+      <div className="section-inner playlist-card tour-row">
+        <div className="tour-text">
+          <p className="sec-tag">On video</p>
+          <h2 className="sec-h">See how <em>we work</em></h2>
+          <p>A short film about photographing Kolkata, the city where our first photo tours began.</p>
+          <div className="tour-end">
+            <a href={site.youtube} className="btn-ink" target="_blank" rel="noopener noreferrer">Watch more on YouTube →</a>
           </div>
         </div>
-      </section>
-    ))}
-
-    <section className="section team-closing">
-      <div className="section-inner"><p>{teamClosing}</p></div>
-    </section>
-
-    <section className="section videos-section">
-      <div className="section-inner">
-        <p className="sec-tag">On video</p>
-        <h2 className="sec-h">See how we <em>work.</em></h2>
         <VideoGrid videos={[{ id: "5jiSX-V0Kek", title: "Experience Kolkata with your lens" }]} />
       </div>
     </section>
 
-    <CallToAction title="Let us explore and shoot" em="together." />
-  </>
+    <CallToAction title="Let us explore and shoot" em="together" />
+  </div>
 );
 
 export default About;

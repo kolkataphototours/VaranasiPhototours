@@ -6,7 +6,7 @@ import { reviewsPage } from "@/data/reviews/page";
 import { places } from "@/data/places";
 import { site } from "@/data/site";
 import { photoUrl } from "@/data/site/structured";
-import { team } from "@/data/team";
+import { personPath, team } from "@/data/team";
 import { cardPhoto, photosFor, serviceKeys, tourKeys, tourPath, tours } from "@/data/tours";
 
 export const dynamic = "force-static";
@@ -27,7 +27,8 @@ export default function sitemap() {
     ...locations.map(({ slug }) => page(`/gallery/${slug}`, sources(locationPhotos[slug]))),
     page("/reviews", [reviewsPage.hero.image]),
     ...reviewIds.map((id) => page(`/reviews/${id}`, sources(getReview(id).pics))),
-    page("/about", team.map(({ photo }) => photo)),
+    page("/about", ["/images/team/shivam-pandey-at-taj-mahal.jpg", ...team.map(({ photo }) => photo)]),
+    ...team.map((person) => page(personPath(person), [person.header.image, person.intro.image, person.photo])),
     page("/contact"),
   ];
 }

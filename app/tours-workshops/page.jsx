@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
 const QUOTE = "Shivam’s knowledge of Varanasi’s old city is second to none and comes from someone who is intimately familiar with the place.";
 
 const facts = [
-  { number: "200+", title: "Photographers and filmmakers", text: "People we have worked with, from all over the world" },
+  { number: "500+", title: "Photographers and filmmakers", text: "People we have worked with, from all over the world" },
   { number: "3", title: "Team members", text: "Two photographers and a filmmaker" },
   { number: String(locations.length), title: "Favourite locations", text: "From the river at sunrise to the old wrestling schools" },
 ];
@@ -78,7 +78,7 @@ const Tours = () => (
           <p className="sec-tag">Who you work with</p>
           <h2 className="sec-h">One team, <em>one city</em></h2>
           <p>
-            Shivam and Arvind are photographers who lead our tours and workshops. Shubham is a filmmaker and fixer who
+            <Link href="/about/shivam-pandey">Shivam</Link> and <Link href="/about/arvind-patwal">Arvind</Link> are photographers who lead our tours and workshops. <Link href="/about/shubham-pandey">Shubham</Link> is a filmmaker and fixer who
             looks after the logistics. So you get an eye for the picture, and someone who can take you to the right people.
           </p>
           <div className="tour-end"><Link href="/about" className="btn-outline-light">Meet the team →</Link></div>

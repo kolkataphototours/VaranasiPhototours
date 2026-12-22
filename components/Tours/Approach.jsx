@@ -1,11 +1,11 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { team } from "@/data/team";
+import { personPath, team } from "@/data/team";
 
 // How Shivam teaches, in his own words. The texts are in data/tours.js, under `approach`.
 const Approach = ({ intro, slow, share }) => {
-  const teacher = team.find(({ id }) => id === "shivam");
+  const teacher = team.find(({ id }) => id === "shivam-pandey");
   return (
     <>
       <section className="section" id="approach">
@@ -19,7 +19,7 @@ const Approach = ({ intro, slow, share }) => {
             {intro.text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <div className="tour-end approach-by">
               <p><strong>{teacher.name}</strong>{teacher.role}</p>
-              <Link href={`/about#${teacher.id}`} className="btn-ghost-ink">More about Shivam →</Link>
+              <Link href={personPath(teacher)} className="btn-ghost-ink">More about Shivam →</Link>
             </div>
           </div>
         </div>

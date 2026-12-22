@@ -35,10 +35,8 @@
 .page-hero.tall.text-top .page-hero-bg::after { background: linear-gradient(to bottom, rgba(15, 13, 11, .6), rgba(15, 13, 11, .35) 35%, transparent 58%); }
 .page-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.25rem; }
 
-.about-hero h1 { margin-bottom: 1.25rem; font-weight: var(--heading); font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.03em; }
-.about-hero h1 em { color: var(--amber); }
 .split-hero-text { max-width: 48ch; line-height: 1.9; }
-.tour-photo img, .about-hero-photo img, .story-photo img, .person-photo img { object-fit: cover; }
+.tour-photo img { object-fit: cover; }
 
 /* Tours & Workshops: two equal columns. The text starts level with the top of the photo and its button ends level with the bottom. */
 .tour-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
@@ -159,26 +157,23 @@
 .review-page blockquote { margin: 2.5rem 0; font-weight: 400; font-size: 1.2rem; line-height: 1.85; color: #3a3028; }
 .review-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem 2rem; margin-top: 3rem; }
 
-/* About */
-.about-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: min(80vh, 760px); padding: 3rem 0; align-items: stretch; }
-.about-hero-text { display: flex; flex-direction: column; justify-content: center; padding: 2rem 4rem 2rem var(--side); }
-.about-hero-role { margin-bottom: 1.5rem; font-weight: 400; font-size: 1.2rem; color: var(--muted); }
-.about-hero-photo { position: relative; min-height: 420px; background: var(--paper); overflow: hidden; margin-right: var(--side); border-radius: var(--round); }
-.story { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: center; }
-.story p { line-height: 1.9; }
-.story p + p { margin-top: 1.25rem; }
-.story a { color: var(--amber-deep); text-decoration: underline; }
-.story blockquote { padding-left: 2rem; border-left: 3px solid var(--amber); font-weight: 400; font-size: 1.35rem; line-height: 1.55; }
-.story cite { display: block; margin-top: 1rem; font-weight: 500; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.story-photo { position: relative; aspect-ratio: 21 / 9; margin-top: 4rem; overflow: hidden; border-radius: var(--round); }
-.person { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-.person-section:nth-of-type(odd) { background: var(--paper); }
-.person-section:nth-of-type(even) .person-photo { order: 2; }
-.person-photo { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--paper); border-radius: var(--round); }
-.team-closing p { max-width: 38ch; margin: 0 auto; text-align: center; font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.5; }
-.person .sec-h { margin-bottom: 1.5rem; }
-.person p:not(.sec-tag) { margin-bottom: 1.1rem; line-height: 1.9; }
-.person .person-links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.75rem 0 0; }
+/* About and the page of each team member */
+.team-card { display: flex; flex-direction: column; }
+.team-card .team-short { margin-bottom: 1rem; }
+.team-more { margin-top: auto; font-weight: 500; color: var(--amber-deep); }
+.team-card:hover .team-more { text-decoration: underline; }
+.team-photo img { transition: transform .5s; }
+.team-card:hover .team-photo img { transform: scale(1.03); }
+.team-panel .tour-text a:not([class]) { text-decoration: underline; text-underline-offset: .2em; }
+.team-panel .tour-links, .team-panel .tour-links a { border-color: rgba(247, 243, 236, .18); }
+.team-panel .tour-links a:hover, .team-panel .tour-links a:hover strong { color: var(--amber-light); }
+.team-panel .tour-links span { color: rgba(247, 243, 236, .7); }
+.team-panel .tour-links strong { color: var(--cream); }
+.team-panel .tour-text .facts { width: 100%; }
+/* One column of text and two of photo cards. */
+.team-rest { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; }
+.team-rest .team-photos { grid-template-columns: 1fr 1fr; min-width: 0; }
+.person-links { display: flex; flex-wrap: wrap; gap: .6rem; }
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 5rem; align-items: start; }
@@ -216,15 +211,10 @@
   .playlist-card { padding: 2rem; }
   .playlist-card .video-play-btn { width: 2.5rem; height: 2.5rem; }
   .page .tour-rows { gap: 3.5rem; }
-  .about-hero, .story, .contact-grid, .person,
-  .person-section:nth-of-type(even) .person { grid-template-columns: 1fr; }
-  .person-section:nth-of-type(even) .person-photo { order: 0; }
-  .about-hero-photo { margin: 0 1.5rem; }
+  .contact-grid { grid-template-columns: 1fr; }
   .photo-grid, .photo-rows { gap: .6rem; }
   .photo-rows { --row: 190px; }
-  .story, .person, .contact-grid { gap: 2.5rem; }
-  .person-photo { width: 100%; max-width: 480px; }
-  .about-hero-text { padding: 3.5rem 1.5rem; }
+  .contact-grid { gap: 2.5rem; }
   .photo-grid { grid-template-columns: 1fr 1fr; }
   .gallery-wrap { padding: 2rem 1rem 3.5rem; }
 }
@@ -233,7 +223,6 @@
 @media (min-width: 601px) and (max-width: 960px) {
   #places .loc-card-more { grid-column: auto; }
   .page .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .person, .person-section:nth-of-type(even) .person { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 600px) {
@@ -247,7 +236,7 @@
   .page-hero.tall.text-top .page-hero-inner { padding-top: 1.5rem; }
   .page-hero-actions > * { text-align: center; }
   .contact-form { grid-template-columns: 1fr; }
-  .tour-row { grid-template-columns: 1fr; gap: 1.5rem; }
+  .tour-row, .team-rest { grid-template-columns: 1fr; gap: 1.5rem; }
   .tour-photo::before { padding-top: 66.7%; }
   .tour-list { grid-template-columns: 1fr; }
   .share-bar { font-size: 1.1rem; }
@@ -259,7 +248,6 @@
   /* A photo left alone in the last row fills it. */
   .page .photo-item:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
   .facts div { grid-template-columns: 5.5rem 1fr; gap: 1rem; }
-  .story-photo { aspect-ratio: 3 / 2; margin-top: 2.5rem; }
   .lightbox { padding: .75rem; }
 }
 

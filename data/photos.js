@@ -203,7 +203,7 @@ const photos = {
   "traveller-two-motorbikes-in-mountain-desert": "A traveller with two motorbikes in a mountain desert",
 };
 
-const pick = (...names) =>
+export const pick = (...names) =>
   names.map((name) => {
     if (!photos[name]) throw new Error(`No photo called ${name}`);
     const [alt, focus] = [photos[name]].flat();

@@ -53,6 +53,10 @@ export const faqs = [
     link: { href: "/fixers", label: "About our fixer services" },
   },
   {
+    question: "Can I cancel a tour or workshop?",
+    answer: "Yes. If you cancel at least 30 days before your tour or workshop starts, you get half of your deposit back. Write to us by email or on WhatsApp to cancel.",
+  },
+  {
     question: "How do I book a photo tour in Varanasi?",
     answer: "Send us a message with the form below, by email or on WhatsApp. Tell us your dates, your experience and what you would love to photograph, and we will plan it with you from there.",
   },

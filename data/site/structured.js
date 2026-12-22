@@ -1,5 +1,5 @@
 import { site } from "@/data/site";
-import { team } from "@/data/team";
+import { personPath, team } from "@/data/team";
 import { locations } from "@/data/home/content";
 import { serviceKeys, tourPath, tours } from "@/data/tours";
 import { tourSeo } from "@/data/site/seo";
@@ -14,18 +14,40 @@ export const aboutBusiness =
 
 export const businessId = abs("/#business");
 
-const people = team.map(({ id, name, role, photo, links }) => {
-  const instagram = links.find(({ label }) => label === "Instagram");
+const personId = (person) => abs(`${personPath(person)}/#person`);
+const place = (name) => ({ "@type": "Place", name });
+
+const personData = (person) => {
+  const { name, photo, links, seo, award, person: { jobTitle, birthPlace, homeLocation, knowsAbout } } = person;
+  const profiles = links.filter(({ label }) => label !== "WhatsApp").map(({ href }) => href);
   return {
     "@type": "Person",
-    "@id": abs(`/#${id}`),
+    "@id": personId(person),
     name,
-    jobTitle: role,
-    url: abs(`/about/#${id}`),
-    image: abs(photo),
-    ...(instagram && { sameAs: [instagram.href] }),
+    givenName: name.split(" ")[0],
+    familyName: name.split(" ")[1],
+    jobTitle,
+    description: seo.description,
+    url: abs(`${personPath(person)}/`),
+    image: photoUrl(photo),
+    ...(birthPlace && { birthPlace: place(birthPlace) }),
+    homeLocation: place(homeLocation),
+    knowsAbout,
+    ...(award && { award }),
+    ...(profiles.length && { sameAs: profiles }),
     worksFor: { "@id": businessId },
   };
+};
+
+const people = team.map(personData);
+
+// On the page of one team member: this page is about that person.
+export const profilePage = (person) => ({
+  "@type": "ProfilePage",
+  url: abs(`${personPath(person)}/`),
+  name: person.seo.title,
+  mainEntity: personData(person),
+  isPartOf: { "@id": abs("/#website") },
 });
 
 // On every page: who runs the business, and where.
@@ -53,7 +75,7 @@ export const businessData = {
         })),
       },
       contactPoint: { "@type": "ContactPoint", telephone: site.phone, email: site.email, contactType: "bookings", url: abs("/contact/") },
-      founder: { "@id": abs("/#shivam") },
+      founder: { "@id": people[0]["@id"] },
       employee: people.slice(1).map((person) => ({ "@id": person["@id"] })),
       sameAs: [site.instagram, site.facebook, site.youtube],
     },
