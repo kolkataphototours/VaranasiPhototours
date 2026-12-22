@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 // A grid of photos. Clicking one opens it large, with arrows and arrow keys to browse.
+// The descriptions are only for search engines and screen readers, so they never show on the page.
 // `eager`: how many photos load at once, for grids near the top of a page.
 const PhotoGrid = ({ photos, eager = 0 }) => {
   const [index, setIndex] = useState(null);
@@ -25,7 +26,6 @@ const PhotoGrid = ({ photos, eager = 0 }) => {
         {photos.map(({ src, alt, focus }, i) => (
           <button key={src} type="button" className="photo-item" aria-label={`Enlarge: ${alt}`} onClick={() => setIndex(i)}>
             <Image src={src} alt={alt} width={800} height={600} style={{ objectPosition: focus }} sizes="(max-width:960px) 50vw, 400px" loading={i < eager ? "eager" : "lazy"} fetchPriority={i < Math.min(eager, 1) ? "high" : undefined} />
-            <span className="photo-caption" aria-hidden="true">{alt}</span>
           </button>
         ))}
       </div>
@@ -45,7 +45,7 @@ const PhotoGrid = ({ photos, eager = 0 }) => {
             </div>
             <div className="lightbox-bar">
               <button type="button" className="carousel-arrow" aria-label="Previous photo" onClick={() => step(-1)}>←</button>
-              <p>{photos[index].alt}<span>{index + 1} / {photos.length}</span></p>
+              <p>{index + 1} / {photos.length}</p>
               <button type="button" className="carousel-arrow" aria-label="Next photo" onClick={() => step(1)}>→</button>
             </div>
           </>
