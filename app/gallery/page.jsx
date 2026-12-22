@@ -12,7 +12,7 @@ import { breadcrumbs, photoGallery } from "@/data/site/structured";
 export const metadata = pageMetadata({
   title: "Varanasi Photography Gallery",
   description:
-    "Photographs from Varanasi Phototours: life on the Ganges, sadhus, streets, rituals and people across Varanasi and India.",
+    "Photographs from Varanasi Photo Tours: life on the Ganges, sadhus, streets, rituals and people across Varanasi and India.",
   path: "/gallery/",
 });
 

@@ -15,9 +15,8 @@ export const businessData = {
       "@type": ["LocalBusiness", "Organization"],
       "@id": businessId,
       name: site.name,
-      alternateName: "Varanasi Photo Tours", // the spelling many people search for
       url: abs("/"),
-      logo: abs("/images/logo/varanasi-phototours-logo.png"),
+      logo: abs("/images/logo/varanasi-photo-tours-logo.png"),
       image: abs("/images/share.jpg"),
       description: "Photo tours, photography workshops and fixer services in Varanasi and across India.",
       telephone: site.phone,
