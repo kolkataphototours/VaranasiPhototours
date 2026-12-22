@@ -170,16 +170,18 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
   .hc-inner { grid-template-columns: 1fr; gap: 2rem; }
 }
 
-/* Brothers */
-.about-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: calc(var(--width) + 6rem); margin: 0 auto; padding: 6rem 3rem; align-items: center; }
-.about-img-side { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.about-img-side img { width: 100%; height: auto; object-fit: cover; object-position: center top; filter: sepia(12%); border-radius: var(--round); aspect-ratio: 3 / 4; }
-.about-text-side { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0; }
-.about-quote {
-  margin: 1rem 0 2.5rem; padding-left: 2rem; border-left: 3px solid var(--amber);
-  font-weight: 400; font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.5;
+/* Our Team */
+.team-head { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 4rem; align-items: end; margin-bottom: 2.5rem; }
+.team-head .sec-h { margin-bottom: 0; }
+.team-head > p, .team-short { line-height: 1.8; color: var(--muted); }
+.team-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.team-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper); border-radius: var(--round); }
+.team-photo img { object-fit: cover; }
+.team-photo h3 {
+  position: absolute; left: 1rem; bottom: 1rem; padding: .55rem 1.1rem; border-radius: var(--pill);
+  background: var(--cream); color: var(--ink); font-weight: 500; font-size: 1rem; line-height: 1.2;
 }
-.about-text { max-width: 46ch; margin-bottom: 2.5rem; line-height: 1.9; color: var(--muted); }
+.team-role { margin: 1rem 0 .4rem; font-weight: 500; color: var(--amber-deep); }
 
 /* Reviews */
 .reviews-section, .videos-section { background: var(--paper); }
@@ -294,8 +296,6 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
   .hc-inner { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 1.5rem; }
   .hc-card-subtitle { flex: 1; margin-bottom: 1rem; }
   .hc-card-desc { display: none; }
-  .about-strip { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
-  .about-text-side { padding: 0; }
   .cta-section { padding: 4rem 1.5rem; }
   .contact-strip { padding: 1.25rem 1.5rem; }
   .footer-top { grid-template-columns: 1fr 1fr; }
@@ -315,8 +315,6 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
   .hc-card-body { padding: .9rem; }
   .hc-card-link { padding: .6rem .7rem; font-size: .68rem; letter-spacing: .02em; white-space: nowrap; }
   .hc-heading, .cta-h { font-size: 2.1rem; }
-  .about-img-side { gap: .75rem; }
-  .about-quote { padding-left: 1.25rem; }
   .review-card { padding: 2rem 1.75rem; }
   .cta-row { flex-direction: column; align-items: stretch; }
   .contact-info { gap: .5rem 1.5rem; }
@@ -334,4 +332,12 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+@media (max-width: 760px) {
+  .team-head { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .team-photos { display: flex; gap: .9rem; margin: 0 -1.25rem; padding: 0 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; scrollbar-width: none; }
+  .team-photos > * { flex: 0 0 76%; scroll-snap-align: start; }
 }

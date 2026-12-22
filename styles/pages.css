@@ -144,6 +144,7 @@
 .person-section:nth-of-type(even) .person { grid-template-columns: 1fr 420px; }
 .person-section:nth-of-type(even) .person-photo { order: 2; }
 .person-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper); border-radius: var(--round); }
+.team-closing p { max-width: 38ch; margin: 0 auto; text-align: center; font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.5; }
 .person .sec-h { margin-bottom: 1.5rem; }
 .person p:not(.sec-tag) { margin-bottom: 1.1rem; line-height: 1.9; }
 .person .person-links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.75rem 0 0; }

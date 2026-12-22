@@ -106,7 +106,7 @@ export const services = [
   {
     title: "Photo Tours",
     subtitle: "Guided photo tours through the ghats, lanes and villages of Varanasi.",
-    text: "Discover hidden gems and iconic locations with guides who know the city from the inside out.",
+    text: "Discover hidden gems and iconic locations with a team who knows the city from the inside out.",
     image: "/images/home/services/photo-tour-hands-in-red-cloth.jpg",
     alt: "Close view of a woman's hand and sleeve in deep red cloth",
     focus: "50% 65%", // the part to keep in view when the card crops the photo

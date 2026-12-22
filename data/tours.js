@@ -9,7 +9,7 @@ export const tours = {
     card: {
       title: "Photo", em: "Tours",
       tag: "Varanasi, for all skill levels",
-      text: "Discover the hidden corners and iconic places of Varanasi with guides who are photographers themselves. We take you to the right place at the right time, and help you make the most of the light.",
+      text: "Discover the hidden corners and iconic places of Varanasi with a team of photographers. We take you to the right place at the right time, and help you make the most of the light.",
       points: ["Sadhu boat shoots at dawn", "Ghats, markets and nearby villages", "Personal guidance from start to finish"],
       cta: "Explore photo tours",
     },
@@ -26,7 +26,7 @@ export const tours = {
       image: "/images/Toursworkshops/Phototours/4.jpg",
       alt: "A man in a yellow shawl praying beside the Ganges",
       text: [
-        "Our photo tours help you capture the culture and spirituality of Varanasi, both at its best known landmarks and well off the beaten path. As guides and photographers ourselves, we know how much the right spot matters.",
+        "Our photo tours help you capture the culture and spirituality of Varanasi, both at its best known landmarks and well off the beaten path. As photographers ourselves, we know how much the right spot matters.",
         "We also connect you with the people who live here, so you can photograph their lives with respect. Whether you are a professional or just starting out, you get personal guidance throughout.",
       ],
     },
@@ -82,7 +82,7 @@ export const tours = {
       title: "Customized", em: "Photo Tours",
       tag: "Private, in Varanasi and across India",
       text: "A private tour built around what you want to photograph. Set your own pace in Varanasi, or travel further into India with us.",
-      points: ["An itinerary designed with you", "Undivided attention from your guide", "Time to stay longer where it matters"],
+      points: ["An itinerary designed with you", "Undivided attention from your tour leader", "Time to stay longer where it matters"],
       cta: "Plan your own tour",
     },
     hero: {
@@ -99,7 +99,7 @@ export const tours = {
       alt: "A herder walking through a line of camels at sunrise",
       text: [
         "Every photographer has their own vision and interests. On a private tour you design the itinerary with us, whether that means the rituals along the Ganges, life in the streets or a festival elsewhere in India.",
-        "Your guide stays with you throughout, with advice on composition, light and storytelling when you want it.",
+        "Your tour leader stays with you throughout, with advice on composition, light and storytelling when you want it.",
       ],
     },
     list: {
@@ -108,7 +108,7 @@ export const tours = {
       items: [
         { title: "Flexible", text: "The plan follows your goals and interests, not a fixed programme." },
         { title: "Personal", text: "You get the full attention and guidance of an experienced photographer." },
-        { title: "Closer to people", text: "Local guides take you to places that large tour groups rarely see." },
+        { title: "Closer to people", text: "Our local team takes you to places that large tour groups rarely see." },
         { title: "Unhurried", text: "Spend as long as you like in one place and try different angles." },
       ],
     },
