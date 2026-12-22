@@ -142,8 +142,10 @@ export const tours = {
       cta: "See customized tours",
     },
     hero: {
-      image: "/images/tours/customized/man-sweeping-floor-taj-mahal-framed-in-arch-behind-wide.jpg",
-      alt: "A man sweeping the floor with the Taj Mahal framed in the arch behind him",
+      image: "/images/tours/customized/man-standing-in-front-of-field-fire-at-night-wide.jpg",
+      alt: "A man standing in front of a fire in a field after sunset, with smoke rising into the dark blue sky",
+      focus: "50% 85%",
+      textTop: true, // The man stands low in the photo, so the text goes on the sky.
       eyebrow: "Multi-day and multi-city",
       title: "Customized photo tours in", em: "Varanasi and India",
       sub: "Private tours of many days and many cities, planned around what you want to photograph.",
@@ -151,8 +153,8 @@ export const tours = {
     intro: {
       tag: "Made for you",
       title: "Tell us what you want", em: "to photograph",
-      image: "/images/photos/herder-walking-through-line-camels-at-sunrise.jpg",
-      alt: "A herder walking through a line of camels at sunrise",
+      image: "/images/photos/boy-leaping-through-air-against-sunset-sky-india.jpg",
+      alt: "A boy leaping through the air with his arms wide open, against a sunset sky full of clouds",
       text: [
         "Our customized tours are multi-day, multi-city trips all across India. It can be the rituals on the Ganges, the camels of Pushkar, or a festival in another part of the country. Tell us what you have in mind and how many days you have, and we plan the route with you.",
         "Your tour leader stays with you from start to finish. You can ask for help with light, composition and storytelling, or simply take your time and shoot.",

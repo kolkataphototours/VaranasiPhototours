@@ -65,7 +65,7 @@ const About = () => (
           </blockquote>
         </div>
         <div className="story-photo">
-          <Image src="/images/about/story.jpg" alt="A boy in mid-jump against a sunset sky" fill sizes="(max-width:1200px) 100vw, 1160px" />
+          <Image src="/images/photos/boy-leaping-through-air-against-sunset-sky-india.jpg" alt="A boy leaping through the air with his arms wide open, against a sunset sky full of clouds" fill sizes="(max-width:1200px) 100vw, 1160px" />
         </div>
       </div>
     </section>
