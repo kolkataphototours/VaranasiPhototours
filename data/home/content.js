@@ -107,28 +107,36 @@ export const services = [
     title: "Photo Tours",
     subtitle: "Guided photo tours through the ghats, lanes and villages of Varanasi.",
     text: "Discover hidden gems and iconic locations with guides who know the city from the inside out.",
-    image: "/images/Toursworkshops/Phototours/1.jpg",
+    image: "/images/home/services/photo-tour-hands-in-red-cloth.jpg",
+    alt: "Close view of a woman's hand and sleeve in deep red cloth",
+    focus: "50% 65%", // the part to keep in view when the card crops the photo
     href: "/tours-workshops/photo-tours",
   },
   {
     title: "Workshops",
     subtitle: "Private or group photography workshops with Shivam.",
     text: "From camera technique and choosing a subject to telling stories through your photographs.",
-    image: "/images/Toursworkshops/Workshop/1.jpg",
+    image: "/images/home/services/photography-workshop-family-under-tree.jpg",
+    alt: "A woman in a yellow sari and three children standing under a large tree in evening light",
+    focus: "50% 85%", // the part to keep in view when the card crops the photo
     href: "/tours-workshops/workshops",
   },
   {
     title: "Fixer Services",
     subtitle: "Your team on the ground for shoots in Varanasi and across India.",
     text: "Research, permissions, location scouting and logistics for photographers and filmmakers.",
-    image: "/images/Toursworkshops/Fixers/1.jpg",
+    image: "/images/home/services/photo-fixer-side-lit-portrait.jpg",
+    alt: "Tight portrait of a man with grey stubble, lit from one side against black",
+    focus: "50% 10%", // the part to keep in view when the card crops the photo
     href: "/tours-workshops/fixers",
   },
   {
     title: "Customized Photo Tours",
     subtitle: "Varanasi and the rest of India, at your own pace.",
     text: "A private itinerary designed around your photography goals and interests.",
-    image: "/images/Toursworkshops/Customized/1.jpg",
+    image: "/images/home/services/custom-photo-tour-monk-by-fire.jpg",
+    alt: "A monk in a red robe beside a small fire in a painted monastery hall",
+    focus: "72% 50%", // the part to keep in view when the card crops the photo
     href: "/tours-workshops/customized",
   },
 ];
