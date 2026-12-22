@@ -20,7 +20,7 @@ export const locations = [
     name: "Ganga Aarti Ceremony",
     slug: "ganga",
     seoTitle: "Ganga Aarti Photography in Varanasi",
-    image: "/images/Shootingsites/Ganga/4.jpg",
+    image: "/images/Shootingsites/Ganga/ganga-aarti-varanasi-three-priests-fire-lamps.jpg",
     text: "Every evening, priests offer fire to the river Ganga. Big brass lamps, smoke, bells and a crowd that goes quiet.",
     heading: ["Ganga Aarti", "ceremony"],
     about: [
@@ -32,7 +32,7 @@ export const locations = [
     name: "Streets and Lanes of Varanasi",
     slug: "streets",
     seoTitle: "Varanasi Street Photography Tour",
-    image: "/images/Shootingsites/Streets/1.jpg",
+    image: "/images/Shootingsites/Streets/varanasi-street-photography-cycle-rickshaw.jpg",
     text: "Narrow lanes, painted walls, cows, chai shops and open doors. This is where the city really lives.",
     heading: ["Streets and lanes", "of Varanasi"],
     about: [
@@ -44,8 +44,7 @@ export const locations = [
     name: "Flower Market of Varanasi",
     slug: "flower-market",
     seoTitle: "Varanasi Flower Market Photography",
-    // These two photos stand in until there are pictures of the market itself.
-    image: "/images/gallery/47.jpg",
+    image: "/images/Shootingsites/Flowers/varanasi-flower-market-woman-making-garland.jpg",
     text: "Heaps of orange and yellow marigold, sold early in the morning before they reach the temples.",
     heading: ["Flower market", "of Varanasi"],
     about: [
@@ -57,7 +56,7 @@ export const locations = [
     name: "Sadhu and Early Morning Boat Shoot",
     slug: "sadhu",
     seoTitle: "Varanasi Sadhu and Boat Photography",
-    image: "/images/Shootingsites/Sadhu/2.jpg",
+    image: "/images/Shootingsites/Sadhu/varanasi-sadhu-boat-shoot-gulls.jpg",
     text: "A sadhu, a wooden boat and the first light on the Ganges. Quiet, simple and all the time you need for a portrait.",
     heading: ["Sadhu and early morning", "boat shoot"],
     about: [
@@ -69,7 +68,7 @@ export const locations = [
     name: "Nagas and Aghoris Shoot",
     slug: "nagas",
     seoTitle: "Naga and Aghori Photography in Varanasi",
-    image: "/images/Shootingsites/Nagas/1.jpg",
+    image: "/images/Shootingsites/Nagas/varanasi-aghori-bathing-in-ganges.jpg",
     text: "Holy men who have left the normal life behind and given everything to Shiva. Strong faces, and stories to go with them.",
     heading: ["Nagas and Aghoris", "shoot"],
     about: [
@@ -81,7 +80,7 @@ export const locations = [
     name: "Brick Factory",
     slug: "brick",
     seoTitle: "Varanasi Brick Factory Photography",
-    image: "/images/Shootingsites/Brick/2.jpg",
+    image: "/images/Shootingsites/Brick/varanasi-brick-factory-horse-carrying-bricks.jpg",
     text: "Outside the city, bricks are still made by hand. Dust, smoke, tall walls of brick and very hard-working people.",
     heading: ["Brick factory", "near Varanasi"],
     about: [
