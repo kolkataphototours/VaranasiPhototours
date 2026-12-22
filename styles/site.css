@@ -30,7 +30,8 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
   height: 85px; padding: 0 var(--side);
   background: var(--cream); border-bottom: 1px solid var(--border);
 }
-.logo { font-weight: var(--heading); font-size: 1.25rem; white-space: nowrap; }
+.logo { display: flex; flex-direction: column; align-items: center; gap: .3rem; font-weight: var(--heading); font-size: 1.02rem; line-height: 1; white-space: nowrap; }
+.logo img { width: auto; height: 42px; }
 .nav-links { display: flex; align-items: center; gap: .35rem; }
 .nav-links a {
   padding: .5rem 1rem; white-space: nowrap;
@@ -232,7 +233,7 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 .footer-col { padding: 3rem 2.5rem; border-right: 1px solid var(--border); }
 .footer-col:first-child { padding-left: 3rem; }
 .footer-col:last-child { border-right: none; }
-.footer-brand-name { margin-bottom: 1rem; font-weight: var(--heading); font-size: 1.25rem; }
+.footer-logo { width: 210px; height: auto; margin-bottom: 1.25rem; }
 .footer-tagline { max-width: 24ch; margin-bottom: 1.5rem; font-weight: 400; font-size: .9rem; color: var(--muted); }
 .footer-tagline a { text-decoration: underline; }
 .footer-tagline a:hover { color: var(--amber-deep); }
@@ -267,6 +268,8 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 @media (max-width: 960px) {
   :root { --round: 24px; --round-inner: 16px; --side: 1.5rem; --edge: .6rem; }
   .site-header { height: 68px; padding: 0 1.5rem; }
+  .logo { gap: .2rem; font-size: .92rem; }
+  .logo img { height: 34px; }
   .nav-toggle { display: flex; margin-left: auto; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 8px; z-index: 102; }
   .nav-toggle span { height: 1px; background: var(--ink); transition: transform .25s, opacity .25s; }
   .nav-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }

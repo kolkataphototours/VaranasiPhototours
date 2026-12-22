@@ -10,12 +10,12 @@ import { pageMetadata } from "@/data/site/seo";
 
 export const metadata = {
   ...pageMetadata({
-    title: "Varanasi Photo Tours | Photography Tours and Workshops",
+    title: "Varanasi Phototours | Photography Tours and Workshops",
     description:
       "Photo tours, workshops and fixer services in Varanasi, led by two brothers born in the city. Photograph the ghats, Ganga Aarti, sadhus and old lanes.",
     path: "/",
   }),
-  title: { absolute: "Varanasi Photo Tours | Photography Tours and Workshops" },
+  title: { absolute: "Varanasi Phototours | Photography Tours and Workshops" },
 };
 
 const Home = () => (
