@@ -68,9 +68,6 @@
 <image:image>
 <image:loc>https://www.varanasiphototours.com/_img/images/photos/man-sweeping-floor-taj-mahal-framed-in-arch-1920.webp</image:loc>
 </image:image>
-<image:image>
-<image:loc>https://www.varanasiphototours.com/_img/images/photos/assistant-holding-reflector-over-two-sadhus-at-sunset-1920.webp</image:loc>
-</image:image>
 </url>
 <url>
 <loc>https://www.varanasiphototours.com/tours-workshops/photo-tours/</loc>
@@ -265,7 +262,7 @@
 </image:image>
 </url>
 <url>
-<loc>https://www.varanasiphototours.com/tours-workshops/fixers/</loc>
+<loc>https://www.varanasiphototours.com/fixers/</loc>
 <image:image>
 <image:loc>https://www.varanasiphototours.com/_img/images/tours/fixers/assistant-holding-reflector-over-two-sadhus-at-sunset-wide-1920.webp</image:loc>
 </image:image>
