@@ -2,6 +2,7 @@ import React from "react";
 import ContactForm from "@/components/Contact/ContactForm";
 import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
+import { enquiries } from "@/data/places";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs } from "@/data/site/structured";
@@ -27,7 +28,7 @@ const Contact = () => (
         <div>
           <p className="sec-tag">Send a message</p>
           <h2 className="sec-h">Tell us about your <em>plans.</em></h2>
-          <ContactForm />
+          <ContactForm enquiries={enquiries} />
         </div>
         <aside>
           <p className="footer-col-title">Reach us directly</p>

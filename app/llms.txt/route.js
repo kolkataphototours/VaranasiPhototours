@@ -1,5 +1,6 @@
 import { faqs } from "@/data/home/faqs";
 import { locations } from "@/data/home/content";
+import { places } from "@/data/places";
 import { site } from "@/data/site";
 import { tourSeo } from "@/data/site/seo";
 import { aboutBusiness } from "@/data/site/structured";
@@ -32,6 +33,10 @@ ${tourKeys.map((key) => link(tours[key].name, `/tours-workshops/${key}/`, tourSe
 ## Places to photograph in Varanasi
 
 ${locations.map(({ name, slug, text }) => link(name, `/gallery/${slug}/`, text)).join("\n")}
+
+## Multi-day photo tours across India
+
+${places.map(({ name, text }) => `- ${name}: ${text}`).join("\n")}
 
 ## The team
 

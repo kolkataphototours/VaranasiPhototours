@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Locations from "@/components/Home/Locations";
 import Approach from "@/components/Tours/Approach";
+import Places from "@/components/Tours/Places";
 import Playlist from "@/components/Tours/Playlist";
 import CallToAction from "@/components/ui/CallToAction";
 import JsonLd from "@/components/ui/JsonLd";
@@ -38,7 +39,7 @@ const TourList = ({ tag, title, em, items }) => (
 const TourPage = async ({ params }) => {
   const { tour: key } = await params;
   const tour = tours[key];
-  const { hero, intro, approach, list, who, playlist, video, quote, photosTitle } = tour;
+  const { hero, intro, approach, places, list, who, playlist, video, quote, photosTitle } = tour;
   const photos = photosFor(key);
   const path = `/tours-workshops/${key}/`;
 
@@ -70,6 +71,7 @@ const TourPage = async ({ params }) => {
         </div>
       </section>
 
+      {places && <Places />}
       {list ? <TourList {...list} /> : <Locations />}
       {who && <TourList {...who} />}
       {playlist && <Playlist {...playlist} />}

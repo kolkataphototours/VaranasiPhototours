@@ -78,6 +78,8 @@
 .tour-links a:hover strong { color: inherit; }
 .video-single .video-item { width: 100%; }
 
+.loc-ask { display: inline-block; margin-top: .6rem; font-weight: 500; font-size: .85rem; color: var(--amber-deep); }
+.loc-card:hover .loc-ask { text-decoration: underline; }
 .playlist-card { padding: 3rem; background: var(--paper); border-radius: var(--round); }
 .playlist-card .videos-grid { grid-template-columns: 1fr 1fr; }
 .playlist-card .video-item-title { font-size: 1rem; }
@@ -211,6 +213,7 @@
 
 /* Tablets held upright have room for the portrait beside the text. */
 @media (min-width: 601px) and (max-width: 960px) {
+  #places .loc-card-more { grid-column: auto; }
   .page .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
   .person, .person-section:nth-of-type(even) .person { grid-template-columns: 1fr 1fr; }
 }

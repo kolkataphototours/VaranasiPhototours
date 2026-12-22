@@ -29,9 +29,9 @@ export const tourSeo = {
       "Private and group photography workshops in Varanasi. Learn to find a subject, approach people, use light and tell stories, with support on editing and colour.",
   },
   customized: {
-    title: "Private Photo Tours in Varanasi & India",
+    title: "Customized Photo Tours Across India",
     description:
-      "A private Varanasi photography experience, planned around your goals and pace, with personal guidance. Add other places in India if you like.",
+      "Private multi-day photo tours in Varanasi and across India, planned with you: Kolkata, Delhi, Agra, Rajasthan, Ladakh, Mumbai, Nagaland and more.",
   },
   fixers: {
     title: "Photo and Film Fixers in Varanasi",
