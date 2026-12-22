@@ -1,11 +1,26 @@
-import testimonialDetails1 from "@/components/Reviews/TestimonialDetail1";
-import testimonialDetails2 from "@/components/Reviews/TestimonialDetails2";
-import testimonialDetails3 from "@/data/reviews/testimonialDetails/1";
-import reviewCardDetails from "@/components/Home/ReviewCardDetails";
+import list0 from "./lists/0";
+import list1 from "./lists/1";
+import list2 from "./lists/2";
+import list3 from "./lists/3";
 
 // A review address is /reviews/<list number><position in that list>, for example /reviews/30.
-const lists = [testimonialDetails1, testimonialDetails2, testimonialDetails3, reviewCardDetails];
+const lists = [list0, list1, list2, list3];
 
-export const reviewIds = lists.flatMap((list, n) => list.map((_, i) => `${n}${i}`));
+// The order on the reviews page: list 3 first, then 1, 0 and 2.
+export const reviewIds = [3, 1, 0, 2].flatMap((n) => lists[n].map((_, i) => `${n}${i}`));
 
-export const getReview = (id) => lists[Number(id[0])]?.[Number(id.slice(1))];
+export const getReview = (id) => {
+  const { name, place, text, feeling, instagram, profilePic, pics } = lists[Number(id[0])][Number(id.slice(1))];
+  return {
+    id,
+    name,
+    place,
+    excerpt: text,
+    full: feeling,
+    instagram,
+    // Reviewers without a portrait get their initial instead.
+    photo: profilePic === "no_profile" ? null : `/images/reviews/profile-image/${profilePic}.jpg`,
+    pics: pics.map((file) => `/images/reviews/photos/${file}`),
+    href: `/reviews/${id}`,
+  };
+};
