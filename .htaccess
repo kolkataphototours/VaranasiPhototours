@@ -30,6 +30,9 @@ RewriteRule ^tours-workshops/fixers/?$ /fixers/ [R=301,L]
 RewriteRule ^gallery/dhobi/?$ /gallery/ganges/ [R=301,L]
 RewriteRule ^reviews/moreReviews/?$ /reviews/ [R=301,L]
 
+# Old photo folders that no page uses any more. They stay closed until they are deleted from the server.
+RewriteRule ^(_img/)?images/(gallery|about|contact|Shootingsites/(Brick|Flowers|Ganga|Ganges|Mud|Nagas|Sadhu|Streets)|Toursworkshops/Customized|reviews/photos/(alice|george|somer))/ - [R=404,L]
+
 AddType image/webp .webp
 AddType font/woff2 .woff2
 
