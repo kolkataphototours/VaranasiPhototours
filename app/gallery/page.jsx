@@ -10,7 +10,7 @@ import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs, photoGallery } from "@/data/site/structured";
 
 export const metadata = pageMetadata({
-  title: "Photo Gallery",
+  title: "Varanasi Photography Gallery",
   description:
     "Photographs from Varanasi Photo Tours: life on the Ganges, sadhus, streets, rituals and people across Varanasi and India.",
   path: "/gallery/",

@@ -12,7 +12,7 @@ import { photosFor, tourKeys, tours } from "@/data/tours";
 export const metadata = pageMetadata({
   title: "Photo Tours and Workshops in Varanasi",
   description:
-    "Compare photo tours, workshops, customized trips and fixer services in Varanasi and across India, led by brothers Shivam and Shubham Pandey.",
+    "Varanasi photo tours, photography workshops and private photography experiences across India, led by brothers Shivam and Shubham Pandey.",
   path: "/tours-workshops/",
 });
 

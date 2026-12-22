@@ -38,3 +38,12 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
 `npm run build && scripts/push-preview.sh` sends the finished site to the `hostinger-preview` branch.
 A scheduled job on Hostinger runs a copy of `scripts/hostinger-preview.sh` every 2 minutes and puts it on
 https://loving-lightpink-vulture-78.hostingersite.com. To stop it, delete the job in hPanel under Advanced, Cron Jobs.
+
+## Adding photos and text
+
+Every new photo and page should help people find Varanasi photo tours, photography workshops and photography experiences.
+
+- Photos: resize to 2000 px on the long side (2400 px for the home slider). Give the file a descriptive name, such as
+  `varanasi-ghats-morning-prayer.jpg`, and add one plain sentence in `data/photos.js` saying what the photo shows.
+- Pages: give each one its own title (up to 65 characters with the site name) and description (60 to 165 characters).
+- Use the search words where they read naturally. Do not repeat them in every sentence, because Google marks that down.

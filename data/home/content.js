@@ -2,14 +2,15 @@ import { getReview } from "@/data/reviews";
 
 // The places we take photographers to, in the order the cards appear.
 // `name` and `text` are the card. `heading` and `about` are the title (second half in
-// amber) and the description on the page that opens from it.
+// amber) and the description on the page that opens from it. `seoTitle` is the title in Google.
 export const locations = [
   {
-    name: "Ghats of Varanasi Photo Walk",
+    name: "Ghats of Varanasi",
     slug: "ganges",
-    image: "/images/Shootingsites/Ganges/6.jpg",
-    text: "A slow walk along the river, from the first light. People bathing, praying, rowing and drinking chai, all on the same steps.",
-    heading: ["Ghats of Varanasi", "photo walk"],
+    seoTitle: "Ghats of Varanasi Photography Tour",
+    image: "/images/Shootingsites/Ganges/varanasi-ghats-orange-temple-offering.jpg",
+    text: "A slow walk along the river from first light. People bathing, praying, rowing and drinking chai, all on the same steps.",
+    heading: ["Ghats", "of Varanasi"],
     about: [
       "Varanasi has more than 80 ghats, and no two of them feel the same. One is full of people taking their morning bath, the next one is quiet, with just a boatman fixing his boat.",
       "We start before sunrise and walk slowly, because the light changes every few minutes and so does the life on the steps. You will find priests, pilgrims, kids flying kites and old men who have been coming here every day for years. Bring comfortable shoes, and don't be in a hurry.",
@@ -18,6 +19,7 @@ export const locations = [
   {
     name: "Ganga Aarti Ceremony",
     slug: "ganga",
+    seoTitle: "Ganga Aarti Photography in Varanasi",
     image: "/images/Shootingsites/Ganga/4.jpg",
     text: "Every evening, priests offer fire to the river Ganga. Big brass lamps, smoke, bells and a crowd that goes quiet.",
     heading: ["Ganga Aarti", "ceremony"],
@@ -29,6 +31,7 @@ export const locations = [
   {
     name: "Streets and Lanes of Varanasi",
     slug: "streets",
+    seoTitle: "Varanasi Street Photography Tour",
     image: "/images/Shootingsites/Streets/1.jpg",
     text: "Narrow lanes, painted walls, cows, chai shops and open doors. This is where the city really lives.",
     heading: ["Streets and lanes", "of Varanasi"],
@@ -40,6 +43,7 @@ export const locations = [
   {
     name: "Flower Market of Varanasi",
     slug: "flower-market",
+    seoTitle: "Varanasi Flower Market Photography",
     // These two photos stand in until there are pictures of the market itself.
     image: "/images/gallery/47.jpg",
     text: "Heaps of orange and yellow marigold, sold early in the morning before they reach the temples.",
@@ -52,6 +56,7 @@ export const locations = [
   {
     name: "Sadhu and Early Morning Boat Shoot",
     slug: "sadhu",
+    seoTitle: "Varanasi Sadhu and Boat Photography",
     image: "/images/Shootingsites/Sadhu/2.jpg",
     text: "A sadhu, a wooden boat and the first light on the Ganges. Quiet, simple and all the time you need for a portrait.",
     heading: ["Sadhu and early morning", "boat shoot"],
@@ -63,6 +68,7 @@ export const locations = [
   {
     name: "Nagas and Aghoris Shoot",
     slug: "nagas",
+    seoTitle: "Naga and Aghori Photography in Varanasi",
     image: "/images/Shootingsites/Nagas/1.jpg",
     text: "Holy men who have left the normal life behind and given everything to Shiva. Strong faces, and stories to go with them.",
     heading: ["Nagas and Aghoris", "shoot"],
@@ -74,6 +80,7 @@ export const locations = [
   {
     name: "Brick Factory",
     slug: "brick",
+    seoTitle: "Varanasi Brick Factory Photography",
     image: "/images/Shootingsites/Brick/2.jpg",
     text: "Outside the city, bricks are still made by hand. Dust, smoke, tall walls of brick and very hard-working people.",
     heading: ["Brick factory", "near Varanasi"],
@@ -85,6 +92,7 @@ export const locations = [
   {
     name: "Mud Wrestling",
     slug: "mud",
+    seoTitle: "Varanasi Mud Wrestling Photography",
     image: "/images/Shootingsites/Mud/1.jpg",
     text: "Kushti, the old Indian way of wrestling, in a mud pit called an akhara. Early mornings, sweat and discipline.",
     heading: ["Mud wrestling", "in Varanasi"],
