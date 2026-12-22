@@ -364,8 +364,6 @@ export const tourPhotos = {
   ),
   customized: pick(
     "man-sweeping-floor-taj-mahal-framed-in-arch",
-    "herder-walking-through-line-camels-at-sunrise",
-    "elder-in-traditional-headdress-necklaces",
     "two-performers-in-front-jal-mahal-in-jaipur",
     "birds-circling-man-on-riverbank-at-sunrise",
     "man-sweeping-riverside-under-howrah-bridge-in-kolkata",
@@ -379,7 +377,6 @@ export const tourPhotos = {
     "two-men-in-turbans-reading-newspaper-together",
     "traveller-two-motorbikes-in-mountain-desert",
     "women-in-saris-lined-up-in-prayer-by-river",
-    "people-resting-on-grass-taj-mahal-in-distance",
     "visitors-in-front-amber-fort-in-jaipur",
   ),
   fixers: pick(

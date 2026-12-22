@@ -40,7 +40,7 @@ export const faqs = [
   },
   {
     question: "Do you run photo tours outside Varanasi?",
-    answer: "Yes. We plan customized photo tours in other parts of India as well. We also have a sister company in Kolkata, Kolkata Photo Tours.",
+    answer: "Yes. We plan private multi-day, multi-city photo tours all across India: Kolkata, Delhi, Agra, Rajasthan, the Pushkar Camel Fair, Ladakh, Mumbai, Nagaland, Chennai and many festivals. We also have a sister company in Kolkata, Kolkata Photo Tours.",
     link: { href: "/tours-workshops/customized", label: "Photo tours across India" },
   },
   {

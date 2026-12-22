@@ -2,6 +2,7 @@ import { locations, services } from "@/data/home/content";
 import { slides } from "@/data/home/slides";
 import { galleryPhotos, locationPhotos } from "@/data/photos";
 import { getReview, reviewIds } from "@/data/reviews";
+import { places } from "@/data/places";
 import { site } from "@/data/site";
 import { photoUrl } from "@/data/site/structured";
 import { team } from "@/data/team";
@@ -20,7 +21,7 @@ export default function sitemap() {
   return [
     page("", [...sources(slides), ...[...locations, ...services].map(({ image }) => image)]),
     page("/tours-workshops", tourKeys.map((key) => cardPhoto(key).src)),
-    ...tourKeys.map((key) => page(`/tours-workshops/${key}`, [tours[key].hero.image, tours[key].intro.image, ...sources(photosFor(key))])),
+    ...tourKeys.map((key) => page(`/tours-workshops/${key}`, [tours[key].hero.image, tours[key].intro.image, ...(tours[key].places ? places.map(({ image }) => image) : []), ...sources(photosFor(key))])),
     page("/gallery", sources(galleryPhotos)),
     ...locations.map(({ slug }) => page(`/gallery/${slug}`, sources(locationPhotos[slug]))),
     page("/reviews"),

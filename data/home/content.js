@@ -140,7 +140,7 @@ export const services = [
   },
   {
     title: "Customized Photo Tours",
-    subtitle: "Varanasi and the rest of India, at your own pace.",
+    subtitle: "Multi-day trips in Varanasi and the rest of India.",
     text: "A private itinerary designed around your photography goals and interests.",
     image: "/images/home/services/custom-photo-tour-monk-by-fire.jpg",
     alt: "A monk in a red robe beside a small fire in a painted monastery hall",

@@ -137,16 +137,16 @@ export const tours = {
     card: {
       title: "Customized", em: "Photo Tours",
       tag: "Varanasi and all of India",
-      text: "A private tour made around what you want to photograph. Stay only in Varanasi, or travel to other parts of India with us. You set the pace, so you never have to hurry.",
+      text: "A private multi-day tour made around what you want to photograph. Stay in Varanasi, or travel through many cities with us, from Rajasthan to Ladakh and Nagaland. You set the pace, so you never have to hurry.",
       points: ["An itinerary planned with you", "Full attention from your tour leader", "More time in the places you like"],
       cta: "See customized tours",
     },
     hero: {
       image: "/images/tours/customized/man-sweeping-floor-taj-mahal-framed-in-arch-behind-wide.jpg",
       alt: "A man sweeping the floor with the Taj Mahal framed in the arch behind him",
-      eyebrow: "Your journey, your pace",
+      eyebrow: "Multi-day and multi-city",
       title: "Customized photo tours in", em: "Varanasi and India",
-      sub: "Private tours planned around what you want to photograph.",
+      sub: "Private tours of many days and many cities, planned around what you want to photograph.",
     },
     intro: {
       tag: "Made for you",
@@ -154,10 +154,11 @@ export const tours = {
       image: "/images/photos/herder-walking-through-line-camels-at-sunrise.jpg",
       alt: "A herder walking through a line of camels at sunrise",
       text: [
-        "Every photographer is looking for something different. It can be the rituals on the Ganges, daily life on the streets, or a festival in another part of India. Tell us what you have in mind, and we plan the days with you.",
+        "Our customized tours are multi-day, multi-city trips all across India. It can be the rituals on the Ganges, the camels of Pushkar, or a festival in another part of the country. Tell us what you have in mind and how many days you have, and we plan the route with you.",
         "Your tour leader stays with you from start to finish. You can ask for help with light, composition and storytelling, or simply take your time and shoot.",
       ],
     },
+    places: true, // Shows the places in data/places.js.
     list: {
       tag: "Why go private",
       title: "More freedom,", em: "more time",

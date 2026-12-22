@@ -11,14 +11,21 @@ const MIN_SECONDS = 3; // People need longer than this to fill in the form. Bots
 const MAX_LINKS = 2; // Spam is usually full of links.
 
 // `dark` is the version on the black panel of the home page.
-const ContactForm = ({ dark = false }) => {
+// `enquiries` are ready first lines, chosen by the ?trip= in the address.
+const ContactForm = ({ dark = false, enquiries }) => {
   const [status, setStatus] = useState("idle");
   const openedAt = useRef(0);
+  const messageBox = useRef(null);
   const captcha = useCaptcha(site.recaptchaKey, dark ? "dark" : "light");
 
   useEffect(() => {
     openedAt.current = Date.now();
   }, []);
+
+  useEffect(() => {
+    const trip = new URLSearchParams(window.location.search).get("trip");
+    if (enquiries && Object.hasOwn(enquiries, trip) && !messageBox.current.value) messageBox.current.value = `${enquiries[trip]}\n\n`;
+  }, [enquiries]);
 
   const sendEmail = async (e) => {
     e.preventDefault();
@@ -96,7 +103,7 @@ ${message}` : message;
       </div>
       <label className="form-message">
         Message *
-        <textarea name="message" maxLength={5000} placeholder="Tell us about your photography goals, preferred dates, experience level, or anything you would like to explore in Varanasi." required />
+        <textarea ref={messageBox} name="message" maxLength={5000} placeholder="Tell us about your photography goals, preferred dates, experience level, or anything you would like to explore in Varanasi." required />
       </label>
       <div className="form-check" aria-hidden="true">
         <label>
