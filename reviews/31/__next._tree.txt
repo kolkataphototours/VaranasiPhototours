@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/3qo_8gilkz1vn.css","style"]
+:HL["/_next/static/chunks/2erjf62m7rj9h.css","style"]
 :HL["/_next/static/media/league_spartan.p.0q0by7x04ozbw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"id","t":"d","k":"31","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"reviews","h":262208,"c":"$Q2"}]]
-0:{"b":"u7DnqbRxQTkvX_B3rls_y","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"5bEfN6Arydu8wkrwP7Jnd","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
