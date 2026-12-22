@@ -21,17 +21,17 @@ export const tourSeo = {
   "photo-tours": {
     title: "Guided Photo Tours of Varanasi",
     description:
-      "Guided photo tours of Varanasi with local photographers. Sunrise on the Ganges, sadhu boat shoots, dhobi ghats, markets and wrestling schools, for all skill levels.",
+      "Guided photo tours of Varanasi with local photographers. Sunrise on the Ganges, sadhu boat shoots, old lanes and wrestling schools, for all skill levels.",
   },
   workshops: {
-    title: "Photography Workshops in Varanasi",
+    title: "Varanasi Photography Workshops",
     description:
       "Private and group photography workshops in Varanasi. Learn to find a subject, approach people, use light and tell stories, with support on editing and colour.",
   },
   customized: {
     title: "Private Photo Tours in Varanasi & India",
     description:
-      "Private photo tours of Varanasi and other places in India, planned around your photography goals and pace, with personal guidance throughout.",
+      "A private Varanasi photography experience, planned around your goals and pace, with personal guidance. Add other places in India if you like.",
   },
   fixers: {
     title: "Photo and Film Fixers in Varanasi",

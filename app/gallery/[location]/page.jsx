@@ -16,10 +16,10 @@ export const dynamicParams = false;
 export const generateStaticParams = () => locations.map(({ slug }) => ({ location: slug }));
 
 export const generateMetadata = async ({ params }) => {
-  const { name, slug, text, image } = find((await params).location);
+  const { name, slug, seoTitle, text, image } = find((await params).location);
   return pageMetadata({
-    title: inVaranasi(name),
-    description: text,
+    title: seoTitle,
+    description: `${text} Photograph it on our Varanasi photo tours.`,
     path: `/gallery/${slug}/`,
     image: { url: image, alt: inVaranasi(name) },
   });
@@ -36,7 +36,8 @@ const LocationGallery = async ({ params }) => {
       <JsonLd data={breadcrumbs(["Gallery", "/gallery/"], [name, path])} />
       <PageHero eyebrow="Varanasi, location by location" title={heading[0]} em={heading[1]} sub={about}>
         <div className="page-hero-actions">
-          <Link href="/tours-workshops/photo-tours" className="btn-light">See our photo tours</Link>
+          <Link href="/tours-workshops/photo-tours" className="btn-light">Varanasi photo tours</Link>
+          <Link href="/tours-workshops/workshops" className="btn-outline-light">Photography workshops</Link>
         </div>
       </PageHero>
       <section className="gallery-wrap">
