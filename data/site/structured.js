@@ -1,12 +1,22 @@
 import { site } from "@/data/site";
+import { team } from "@/data/team";
 
 const abs = (path) => `${site.url}${path}`;
 export const businessId = abs("/#business");
 
-const people = [
-  { "@type": "Person", "@id": abs("/#shivam"), name: "Shivam Pandey", jobTitle: "Photographer and tour leader", url: abs("/about/"), image: abs("/images/about/shivam-profile-picture.jpg"), sameAs: [site.instagram], worksFor: { "@id": businessId } },
-  { "@type": "Person", "@id": abs("/#shubham"), name: "Shubham Pandey", jobTitle: "Tour guide and filming fixer", url: abs("/about/"), image: abs("/images/about/shubham-profile-picture.jpg"), sameAs: ["https://www.instagram.com/shubhxfilms/"], worksFor: { "@id": businessId } },
-];
+const people = team.map(({ id, name, role, photo, links }) => {
+  const instagram = links.find(({ label }) => label === "Instagram");
+  return {
+    "@type": "Person",
+    "@id": abs(`/#${id}`),
+    name,
+    jobTitle: role,
+    url: abs(`/about/#${id}`),
+    image: abs(photo),
+    ...(instagram && { sameAs: [instagram.href] }),
+    worksFor: { "@id": businessId },
+  };
+});
 
 // On every page: who runs the business, and where.
 export const businessData = {
@@ -23,7 +33,8 @@ export const businessData = {
       address: { "@type": "PostalAddress", addressLocality: "Varanasi", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
       areaServed: { "@type": "Country", name: "India" },
       contactPoint: { "@type": "ContactPoint", telephone: site.phone, contactType: "bookings", url: abs("/contact/") },
-      founder: people.map((person) => ({ "@id": person["@id"] })),
+      founder: { "@id": abs("/#shivam") },
+      employee: people.slice(1).map((person) => ({ "@id": person["@id"] })),
       sameAs: [site.instagram, site.facebook, site.youtube],
     },
     ...people,

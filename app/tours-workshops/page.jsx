@@ -12,13 +12,13 @@ import { photosFor, tourKeys, tours } from "@/data/tours";
 export const metadata = pageMetadata({
   title: "Photo Tours and Workshops in Varanasi",
   description:
-    "Varanasi photo tours, photography workshops and private photography experiences across India, led by brothers Shivam and Shubham Pandey.",
+    "Varanasi photo tours, photography workshops and private photography experiences across India, led by a team of local photographers and filmmakers.",
   path: "/tours-workshops/",
 });
 
 const facts = [
   { number: "200+", title: "Photographers and filmmakers", text: "We have worked with, from all over the world" },
-  { number: "2", title: "Brothers", text: "Born in Varanasi, working as a team" },
+  { number: "3", title: "People", text: "Photographers and a filmmaker, one team" },
   { number: String(locations.length), title: "Favourite locations", text: "From the river at sunrise to the old wrestling schools" },
 ];
 
@@ -31,8 +31,8 @@ const Tours = () => (
           <p className="sec-tag">Varanasi &amp; India</p>
           <h1>Four ways to experience Varanasi through a <em>lens.</em></h1>
           <p className="split-hero-text">
-            Whether you want to photograph with a guide, learn on the streets, plan a private journey or get
-            support for a shoot, you work directly with two brothers who were born here.
+            Whether you want to photograph with our team, learn on the streets, plan a private journey or get
+            support for a shoot, you work directly with people who know this city from the inside.
           </p>
         </div>
         <div className="split-hero-photo">
@@ -68,12 +68,13 @@ const Tours = () => (
       <div className="section-inner facts-grid">
         <div>
           <p className="sec-tag">What every experience shares</p>
-          <h2 className="sec-h">Two brothers. <em>One city.</em></h2>
+          <h2 className="sec-h">One team. <em>One city.</em></h2>
           <p className="split-hero-text">
-            Shivam is a photographer and tour leader. Shubham is a tour guide and filming fixer. Between them you get
-            an eye for the picture and someone who knows how to reach the people and places in it.
+            Shivam and Arvind are photographers who lead our tours and workshops. Shubham is a filmmaker and fixer
+            who looks after the logistics. You get an eye for the picture, and someone who knows how to reach the
+            people and places in it.
           </p>
-          <p className="more-link"><Link href="/about" className="btn-ghost-ink">Read our story →</Link></p>
+          <p className="more-link"><Link href="/about" className="btn-ghost-ink">Meet the team →</Link></p>
         </div>
         <dl className="facts">
           {facts.map(({ number, title, text }) => (
