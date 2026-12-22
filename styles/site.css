@@ -19,7 +19,7 @@
   --side: max(3rem, calc((100vw - var(--width)) / 2)); /* lines content up with the header */
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+html { scroll-behavior: smooth; scroll-padding-top: 66px; }
 body { background: var(--cream); color: var(--ink); font-family: var(--font), Arial, sans-serif; font-weight: 400; line-height: 1.7; }
 :focus-visible { outline: 2px solid var(--amber-light); outline-offset: 3px; }
 
@@ -27,11 +27,11 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 .site-header {
   position: sticky; top: 0; z-index: 100;
   display: flex; justify-content: space-between; align-items: center;
-  height: 85px; padding: 0 var(--side);
-  background: var(--cream); border-bottom: 1px solid var(--border);
+  height: 66px; padding: 0 var(--side);
+  background: var(--cream);
 }
-.logo { display: flex; flex-direction: column; align-items: center; gap: .3rem; font-weight: var(--heading); font-size: 1.02rem; line-height: 1; white-space: nowrap; }
-.logo img { width: auto; height: 42px; }
+.logo { display: flex; flex-direction: column; align-items: center; gap: .22rem; font-weight: var(--heading); font-size: .86rem; line-height: 1; white-space: nowrap; }
+.logo img { width: auto; height: 33px; }
 .nav-links { display: flex; align-items: center; gap: .35rem; }
 .nav-links a {
   padding: .5rem 1rem; white-space: nowrap;
@@ -90,7 +90,7 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 .btn-ghost-ink:hover { color: var(--ink); border-color: var(--ink); }
 
 /* Hero slideshow */
-.hero { position: relative; height: calc(100vh - 85px - var(--edge)); min-height: 520px; overflow: hidden; background: var(--ink); margin: 0 var(--edge); border-radius: var(--round); }
+.hero { position: relative; height: calc(100vh - 66px - var(--edge)); min-height: 520px; overflow: hidden; background: var(--ink); margin: 0 var(--edge); border-radius: var(--round); }
 .carousel { position: absolute; inset: 0; }
 .carousel-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease-in-out; }
 .carousel-slide.active { opacity: 1; }
@@ -267,9 +267,9 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 
 @media (max-width: 960px) {
   :root { --round: 24px; --round-inner: 16px; --side: 1.5rem; --edge: .6rem; }
-  .site-header { height: 68px; padding: 0 1.5rem; }
-  .logo { gap: .2rem; font-size: .92rem; }
-  .logo img { height: 34px; }
+  .site-header { height: 58px; padding: 0 1.5rem; }
+  .logo { font-size: .8rem; }
+  .logo img { height: 28px; }
   .nav-toggle { display: flex; margin-left: auto; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 8px; z-index: 102; }
   .nav-toggle span { height: 1px; background: var(--ink); transition: transform .25s, opacity .25s; }
   .nav-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
