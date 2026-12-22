@@ -41,6 +41,10 @@ export const tours = {
       text: "Learn on the streets with Shivam Pandey, who has worked with photographers from all over the world. You practise in the field first, and then learn how to edit what you shot.",
       points: ["Camera technique and settings", "Light, people and storytelling", "Editing and colour grading"],
       cta: "See workshops",
+      photo: {
+        src: "/images/photos/photographer-with-boys-in-orange-robes-varanasi-ghat.jpg",
+        alt: "A photographer holding a camera, sitting among boys in orange robes on the steps of a Varanasi ghat",
+      },
     },
     hero: {
       image: "/images/tours/workshops/photography-workshop-on-sandbank-ganges-wide.jpg",
@@ -166,3 +170,5 @@ export const tours = {
 
 export const tourKeys = Object.keys(tours);
 export const photosFor = (key) => tourPhotos[key];
+// The photo on the Tours & Workshops page: the card's own, or the first one from the tour page.
+export const cardPhoto = (key) => tours[key].card.photo ?? photosFor(key)[0];
