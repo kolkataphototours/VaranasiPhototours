@@ -46,7 +46,7 @@ const LinkColumns = ({ items }) => (
 
 const Person = async ({ params }) => {
   const person = find((await params).person);
-  const { name, role, header, intro, text, numbers, work, awards, awardText, press, photos, videos, quote, links } = person;
+  const { name, role, header, intro, text, numbers, work, awards, awardText, press, photos, photoFit, videos, quote, links } = person;
   const [first, last] = name.split(" ");
   const path = `${personPath(person)}/`;
   const gallery = photos && (await withRatios(photos));
@@ -80,7 +80,7 @@ const Person = async ({ params }) => {
               ))}
             </ul>
           </div>
-          <div className="tour-photo">
+          <div className={intro.tall ? "tour-photo tall" : "tour-photo"}>
             <Image src={intro.image} alt={intro.alt} fill style={{ objectPosition: intro.focus }} sizes="(max-width:600px) 100vw, (max-width:1280px) 50vw, 610px" />
           </div>
         </div>
@@ -124,7 +124,7 @@ const Person = async ({ params }) => {
       )}
 
       {photos && (
-        <section className="section person-photos">
+        <section className="section person-photos" style={photoFit && { "--fit": photoFit.wide, "--fit-phone": photoFit.phone }}>
           <div className="section-inner">
             <h2 className="sec-h">Photographs by <em>{name}</em></h2>
             <PhotoGrid photos={gallery} />

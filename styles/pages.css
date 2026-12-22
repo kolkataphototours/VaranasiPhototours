@@ -193,10 +193,11 @@
 .team-panel .link-columns strong { color: var(--cream); }
 .team-panel .link-columns a:hover strong { color: var(--amber-light); }
 .page .person-press { margin-top: 3.5rem; }
-/* Three photos in a row, or four when one is upright, so the last row is full. Pairs on a phone. */
-@media (min-width: 601px) { .person-photos .photo-rows { --row: calc((100vw - 3rem) * .167); } }
-@media (min-width: 961px) { .person-photos .photo-rows { --row: calc(min(100vw - 6rem, var(--width)) * .167); gap: 1.5rem; } }
-@media (max-width: 600px) { .person-photos .photo-rows { --row: calc((100vw - 2.5rem) * .29); } }
+/* Every row of photos is full: --fit is how wide the fullest row is, as a multiple of its height. */
+.person-photos .photo-rows { --row: calc((min(100vw - 6rem, var(--width)) - 4.5rem) / var(--fit, 5.5)); gap: 1.5rem; }
+@media (max-width: 960px) { .person-photos .photo-rows { --row: calc((100vw - 4.8rem) / var(--fit, 5.5)); gap: .6rem; } }
+@media (max-width: 600px) { .person-photos .photo-rows { --row: calc((100vw - 3.1rem) / var(--fit-phone, 3.35)); } }
+.tour-photo.tall::before { padding-top: 112%; }
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 5rem; align-items: start; }
