@@ -11,7 +11,7 @@ export const team = [
     id: "shivam",
     name: "Shivam Pandey",
     role: "Founder & Photography Workshop Instructor",
-    photo: "/images/team/shivam-pandey-varanasi-photo-tours.jpg",
+    photo: "/images/team/shivam-pandey-with-sadhus-varanasi.jpg",
     alt: "Shivam Pandey, founder of Varanasi Photo Tours, holding his camera beside sadhus in Varanasi",
     short: "Born in Varanasi and raised in Kolkata, Shivam has been photographing for over a decade and teaches photography workshops across India.",
     text: [
@@ -30,7 +30,7 @@ export const team = [
     id: "arvind",
     name: "Arvind Patwal",
     role: "Photography Tour Leader & Workshop Instructor",
-    photo: "/images/team/arvind-patwal-varanasi-photo-tours.jpg",
+    photo: "/images/team/arvind-patwal-with-sadhus-varanasi.jpg",
     alt: "Arvind Patwal, photography tour leader in Varanasi, greeting with folded hands beside sadhus",
     short: "Based in Varanasi, Arvind has spent more than a decade photographing the city, its people and its everyday life.",
     text: [
@@ -43,7 +43,7 @@ export const team = [
     id: "shubham",
     name: "Shubham Pandey",
     role: "Operations & Filmmaking Specialist",
-    photo: "/images/team/shubham-pandey-varanasi-photo-tours.jpg",
+    photo: "/images/team/shubham-pandey-with-sadhus-varanasi.jpg",
     alt: "Shubham Pandey, filmmaker and fixer in Varanasi, sitting with sadhus and holding a camera",
     short: "Born and raised in Varanasi, Shubham is a documentary film director and fixer who handles the logistics behind our workshops and productions.",
     text: [

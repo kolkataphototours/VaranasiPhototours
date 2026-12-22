@@ -74,7 +74,7 @@ const About = () => (
       <section key={id} id={id} className="section person-section">
         <div className="section-inner person">
           <div className="person-photo">
-            <Image src={photo} alt={alt} fill sizes="(max-width:960px) 100vw, 420px" />
+            <Image src={photo} alt={alt} fill sizes="(max-width:600px) 100vw, (max-width:1280px) 50vw, 610px" />
           </div>
           <div>
             <p className="sec-tag">{role}</p>

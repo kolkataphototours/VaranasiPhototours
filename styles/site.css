@@ -175,7 +175,7 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 .team-head .sec-h { margin-bottom: 0; }
 .team-head > p, .team-short { line-height: 1.8; color: var(--muted); }
 .team-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-.team-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper); border-radius: var(--round); }
+.team-photo { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--paper); border-radius: var(--round); }
 .team-photo img { object-fit: cover; }
 .team-photo h3 {
   position: absolute; left: 1rem; bottom: 1rem; padding: .55rem 1.1rem; border-radius: var(--pill);
@@ -340,4 +340,7 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 @media (max-width: 600px) {
   .team-photos { display: flex; gap: .9rem; margin: 0 -1.25rem; padding: 0 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; scrollbar-width: none; }
   .team-photos > * { flex: 0 0 76%; scroll-snap-align: start; }
+}
+@media (min-width: 601px) and (max-width: 960px) {
+  .team-photo h3 { left: .6rem; bottom: .6rem; padding: .4rem .8rem; font-size: .85rem; }
 }
