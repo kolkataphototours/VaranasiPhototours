@@ -195,6 +195,8 @@
   .tour-row { grid-template-columns: 1fr; gap: 1.5rem; }
   .tour-photo::before { padding-top: 66.7%; }
   .tour-list { grid-template-columns: 1fr; }
+  /* A photo left alone in the last row fills it. */
+  .page .photo-item:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
   .facts div { grid-template-columns: 5.5rem 1fr; gap: 1rem; }
   .story-photo { aspect-ratio: 3 / 2; margin-top: 2.5rem; }
   .lightbox { padding: .75rem; }
