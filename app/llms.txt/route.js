@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 import { tourSeo } from "@/data/site/seo";
 import { aboutBusiness } from "@/data/site/structured";
 import { team } from "@/data/team";
-import { tourKeys, tours } from "@/data/tours";
+import { serviceKeys, tourPath, tours } from "@/data/tours";
 
 export const dynamic = "force-static";
 
@@ -28,7 +28,7 @@ export function GET() {
 
 ## Tours and services
 
-${tourKeys.map((key) => link(tours[key].name, `/tours-workshops/${key}/`, tourSeo[key].description)).join("\n")}
+${serviceKeys.map((key) => link(tours[key].name, `${tourPath(key)}/`, tourSeo[key].description)).join("\n")}
 
 ## Places to photograph in Varanasi
 

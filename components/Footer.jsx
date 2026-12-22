@@ -55,7 +55,7 @@ const Footer = () => (
           <ul className="footer-col-links">
             <li><Link href="/tours-workshops/photo-tours">Photo Tours</Link></li>
             <li><Link href="/tours-workshops/workshops">Workshops</Link></li>
-            <li><Link href="/tours-workshops/fixers">Fixers</Link></li>
+            <li><Link href="/fixers">Fixers</Link></li>
             <li><Link href="/tours-workshops/customized">Customized Tours</Link></li>
           </ul>
         </div>

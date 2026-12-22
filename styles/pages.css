@@ -46,7 +46,7 @@
 /* At least 4:3, and taller when the text beside it needs more room. */
 .tour-photo::before { content: ''; display: block; padding-top: 75%; }
 .tour-text { display: flex; flex-direction: column; align-items: flex-start; }
-.tour-text h1 { margin-bottom: 1.25rem; font-weight: var(--heading); font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+.tour-text h1 { margin-bottom: 1rem; font-weight: var(--heading); font-size: clamp(1.9rem, 3.2vw, 2.8rem); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
 .tour-text h1 em { color: var(--amber); }
 .tour-text .sec-h { margin-bottom: 1rem; }
 .tour-text > p:not(.sec-tag) { line-height: 1.8; color: var(--muted); text-wrap: pretty; }

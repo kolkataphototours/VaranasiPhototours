@@ -1,6 +1,6 @@
 import { tourPhotos } from "@/data/photos";
 
-// The four tour pages. The key is the last part of the address, /tours-workshops/<key>.
+// The three tours, at /tours-workshops/<key>, and the fixer service, at /fixers.
 export const tours = {
   "photo-tours": {
     name: "Photo Tours",
@@ -223,7 +223,10 @@ export const tours = {
   },
 };
 
-export const tourKeys = Object.keys(tours);
+export const serviceKeys = Object.keys(tours);
+// The ones on the Tours & Workshops page. Fixers has its own page in the menu.
+export const tourKeys = serviceKeys.filter((key) => key !== "fixers");
+export const tourPath = (key) => (key === "fixers" ? "/fixers" : `/tours-workshops/${key}`);
 export const photosFor = (key) => tourPhotos[key];
 // The photo on the Tours & Workshops page: the card's own, or the first one from the tour page.
 export const cardPhoto = (key) => tours[key].card.photo ?? photosFor(key)[0];

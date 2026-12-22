@@ -7,7 +7,7 @@ import QuoteBand from "@/components/ui/QuoteBand";
 import { locations } from "@/data/home/content";
 import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs } from "@/data/site/structured";
-import { cardPhoto, tourKeys, tours } from "@/data/tours";
+import { cardPhoto, tourKeys, tourPath, tours } from "@/data/tours";
 
 export const metadata = pageMetadata({
   title: "Photo Tours and Workshops in Varanasi",
@@ -33,9 +33,9 @@ const Tours = () => (
       <div className="section-inner tour-row">
         <div className="tour-text">
           <p className="sec-tag">Tours &amp; Workshops</p>
-          <h1>Four ways to photograph <em>Varanasi</em></h1>
+          <h1>Three ways to photograph <em>Varanasi</em></h1>
           <p>
-            Join a photo tour, learn in a photography workshop, plan a private trip or get help with your shoot.
+            Join a photo tour, learn in a photography workshop, or plan a private trip across India.
             Whatever you choose, you work directly with people who know this city from the inside.
           </p>
           <div className="tour-end page-hero-actions">
@@ -49,7 +49,7 @@ const Tours = () => (
       </div>
     </section>
 
-    <section className="section tour-rows" aria-label="Tours and services">
+    <section className="section tour-rows" aria-label="Tours and workshops">
       {tourKeys.map((key) => {
         const { card } = tours[key];
         const photo = cardPhoto(key);
@@ -64,7 +64,7 @@ const Tours = () => (
               <p>{card.text}</p>
               <div className="tour-end">
                 <ul className="tour-points">{card.points.map((point) => <li key={point}>{point}</li>)}</ul>
-                <Link href={`/tours-workshops/${key}`} className="btn-ink">{card.cta} →</Link>
+                <Link href={tourPath(key)} className="btn-ink">{card.cta} →</Link>
               </div>
             </div>
           </article>

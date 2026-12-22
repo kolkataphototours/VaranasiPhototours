@@ -26,7 +26,7 @@ RewriteCond %{HTTP_HOST} hostingersite\.com$ [NC]
 RewriteRule ^ - [E=TEST_SITE:1]
 
 # Old addresses
-RewriteRule ^fixers/?$ /tours-workshops/fixers/ [R=301,L]
+RewriteRule ^tours-workshops/fixers/?$ /fixers/ [R=301,L]
 RewriteRule ^gallery/dhobi/?$ /gallery/ganges/ [R=301,L]
 RewriteRule ^reviews/moreReviews/?$ /reviews/ [R=301,L]
 
