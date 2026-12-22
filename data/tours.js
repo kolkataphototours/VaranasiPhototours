@@ -195,8 +195,10 @@ export const tours = {
     intro: {
       tag: "Varanasi and beyond",
       title: "You focus on the story,", em: "we handle the rest",
-      image: "/images/photos/clay-idol-goddess-durga-in-dim-workshop.jpg",
-      alt: "A clay idol of the goddess Durga in a dim workshop",
+      image: "/images/photos/woman-in-red-sari-by-river-near-taj-mahal-agra.jpg",
+      alt: "A woman in a red sari washing her hands in the river, with the Taj Mahal and a buffalo in the water behind her",
+      focus: "39% 50%",
+      wide: true, // The Taj Mahal and the woman are far apart, so tablets show the whole photo below the text.
       text: [
         "Varanasi is full of life, but it is not an easy place to work in. We know how to get around, whom to talk to, and how to approach people with respect for local customs.",
         "Over the years we have built good relationships with local communities, artists and craftsmen. They help us arrange access to places, ceremonies and events that are hard to reach on your own.",
