@@ -22,7 +22,7 @@ export const team = [
     links: [
       { label: "Instagram", href: site.instagram },
       { label: "Behance", href: "https://www.behance.net/shivpandey5" },
-      { label: "YouTube", href: "https://www.youtube.com/@shivamphotofarm5707" },
+      { label: "YouTube", href: "https://www.youtube.com/@Shivamphotofarm" },
       { label: "WhatsApp", href: site.whatsapp },
     ],
   },
