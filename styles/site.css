@@ -12,8 +12,8 @@
   --border-dark: rgba(255, 255, 255, .08);
   --heading: 500; /* weight of every heading; League Spartan goes from 100 to 900 */
   --pill: 999px; /* buttons, labels and form fields */
-  --round: 36px; /* every photo, card and panel */
-  --round-inner: 24px; /* a photo inside a card */
+  --round: 20px; /* every photo, card and panel */
+  --round-inner: 14px; /* a photo inside a card */
   --edge: 1rem; /* gap between a large panel and the screen edge */
   --width: 1280px; /* content width on every page */
   --side: max(3rem, calc((100vw - var(--width)) / 2)); /* lines content up with the header */
@@ -277,7 +277,7 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 }
 
 @media (max-width: 960px) {
-  :root { --round: 24px; --round-inner: 16px; --side: 1.5rem; --edge: .6rem; }
+  :root { --round: 14px; --round-inner: 10px; --side: 1.5rem; --edge: .6rem; }
   .site-header { height: 58px; padding: 0 1.5rem; }
   .logo { font-size: .8rem; }
   .logo img { height: 28px; }
