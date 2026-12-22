@@ -301,8 +301,17 @@
 
 /* The smallest phones: both header buttons stay on one line. */
 @media (max-width: 360px) {
-  .page-hero.tall.text-top .page-hero-actions { flex-wrap: nowrap; gap: .5rem; }
-  .page-hero.tall.text-top .page-hero-actions a { padding: .75rem .8rem; white-space: nowrap; font-size: .68rem; }
+  .page-hero.tall:is(.text-top, .whole-photo) .page-hero-actions { flex-wrap: nowrap; gap: .5rem; }
+  .page-hero.tall:is(.text-top, .whole-photo) .page-hero-actions a { padding: .75rem .8rem; white-space: nowrap; font-size: .68rem; }
+}
+
+/* An upright photo in the header: full width on every screen, and nearly all of it on tablets and phones. */
+.page .page-hero.whole-photo { min-height: 0; aspect-ratio: 4 / 5; }
+.page .page-hero.whole-photo .page-hero-bg::after { background: linear-gradient(to top, rgba(15, 13, 11, .9), rgba(15, 13, 11, .7) 28%, transparent 52%); }
+@media (max-width: 600px) { .page .page-hero.whole-photo { aspect-ratio: auto; min-height: 540px; } }
+@media (min-width: 961px) {
+  .page .page-hero.whole-photo { aspect-ratio: 1.32; align-items: flex-start; }
+  .page .page-hero.whole-photo .page-hero-bg::after { background: linear-gradient(to right, rgba(15, 13, 11, .75), rgba(15, 13, 11, .4) 28%, transparent 52%); }
 }
 
 /* A photo that must not lose its sides goes below the text before the column gets narrow. */
