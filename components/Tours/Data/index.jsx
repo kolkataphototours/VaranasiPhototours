@@ -23,7 +23,7 @@ export const Home = {
 
 
 export const PhotoTours = {
-  heading: 'PhotoTours',
+  heading: 'Photo Tours',
   carousel: [
     {
       id: 1,
@@ -84,7 +84,7 @@ export const PhotoTours = {
 };
 
 export const WorkShops = {
-  heading: 'WorkShops',
+  heading: 'Workshops',
   carousel: [
     {
       id: 1,
@@ -250,7 +250,7 @@ Choose us as your photography and filmmaking fixers, and let us help you bring y
   videos:youtubeFixer
 };
 export const Customized = {
-  heading: 'Custormized PhotoTours',
+  heading: 'Customized Photo Tours',
   carousel: [
     {
       id: 1,
@@ -377,3 +377,10 @@ Contact us today to embark on an unforgettable photography journey through Varan
   videos: youtubeCutomizedPhotoTours
 };
 
+// Keyed by the last part of the page address, /tours-workshops/<key>.
+export const tourPages = {
+  "photo-tours": PhotoTours,
+  workshops: WorkShops,
+  customized: Customized,
+  fixers: Fixers,
+};

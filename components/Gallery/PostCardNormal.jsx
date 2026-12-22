@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 
-const PostCardNormal = ({ fixedHeight, fixedWidth, postInfo, handleImageClick }) => {
+const PostCardNormal = ({ fixedHeight, fixedWidth, postInfo, handleImageClick, name }) => {
     const [isHovered, setIsHovered] = useState(false);
 
     const handleMouseEnter = () => {
@@ -24,10 +24,10 @@ const PostCardNormal = ({ fixedHeight, fixedWidth, postInfo, handleImageClick })
                 <Image
                     style={{ height: fixedHeight, width: fixedWidth }}
                     className='object-cover rounded-md'
-                    alt={`${postInfo.id}`}
+                    alt={`${name}, photo ${postInfo.id}`}
                     src={postInfo.src}
-                    height={500}
-                    width={500}
+                    height={800}
+                    width={800}
                 />
                 {isHovered && (
                     <div

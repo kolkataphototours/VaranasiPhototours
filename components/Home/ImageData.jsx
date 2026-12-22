@@ -217,3 +217,15 @@ export const Streets = [
         src: '/images/Shootingsites/Streets/5.jpg'
     },
 ]
+
+// Keyed by the last part of the page address, /gallery/<key>.
+export const locationImages = {
+  sadhu: Sadhu,
+  ganga: Ganga,
+  ganges: Ganges,
+  nagas: Nagas,
+  streets: Streets,
+  brick: Brick,
+  dhobi: Dhobi,
+  mud: Mud,
+};

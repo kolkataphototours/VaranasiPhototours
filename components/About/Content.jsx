@@ -25,10 +25,10 @@ const Content = () => {
       </div>
       <div className='mb-8 lg:h-screen w-full mt-8 '>
         <div className=' relative h-1/2 md:h-5/6 text-center  flex  items-center  justify-center '>
-          <Image className='h-full w-full ' src={aboutHeader} alt="Your Image" />
-          <div className=' absolute  font-sang text-white font-bold text-lg md:text-3xl lg:text-4xl'>
+          <Image className='h-full w-full ' src={aboutHeader} sizes="100vw" priority alt="A boy in mid-jump against a sunset sky" />
+          <h1 className=' absolute  font-sang text-white font-bold text-lg md:text-3xl lg:text-4xl'>
             This is our story
-          </div>
+          </h1>
         </div>
       </div>
 
@@ -56,7 +56,7 @@ const Content = () => {
       <div className=' w-full   flex justify-center my-12  '>
         <div className='grid lg:grid-cols-3 w-screen  my-8  lg:w-11/12 gap-0  shadow-2xl rounded-lg	 lg:rounded' >
           <div className="h-80 lg:h-full w-max lg:w-11/12 relative">
-            <Image className="h-80 lg:h-full w-screen object-cover" src={shivamPic} alt="pic" />
+            <Image className="h-80 lg:h-full w-screen object-cover" src={shivamPic} sizes="(max-width:1024px) 100vw, 33vw" alt="Shivam Pandey" />
             <div className="absolute bottom-0 left-0 w-full h-20 bg-black bg-opacity-50 flex items-center justify-around">
 
               <Link href={shivamLink.Website} target="_blank">
@@ -74,7 +74,7 @@ const Content = () => {
             </div>
           </div>
           <div className='col-span-2 m-2 lg:m-8  tracking-wide '>
-            <h1 className='text-center text-3xl font-semibold mt-4 font-sang'>Meet Shivam Pandey </h1>
+            <h2 className='text-center text-3xl font-semibold mt-4 font-sang'>Meet Shivam Pandey </h2>
             <p className='m-3 text-left md:p-4 font-sang text-base md:text-xl'>Introducing Shivam Pandey, a devoted photographer currently residing in Kolkata, a lively and
               vibrant city in India. Shivam is an inquisitive and daring individual who takes pleasure in
               discovering novel locations, immersing himself in diverse cultures, and seizing the essence of
@@ -97,7 +97,7 @@ const Content = () => {
         <div className='flex flex-col-reverse lg:grid  lg:grid-cols-3 w-screen   lg:w-11/12 gap-0  shadow-2xl 	 lg:rounded' >
 
           <div className='col-span-2 m-2 lg:m-8  tracking-wide '>
-            <h1 className='text-center text-3xl font-semibold mt-4 font-sang '>Meet Shubham Pandey </h1>
+            <h2 className='text-center text-3xl font-semibold mt-4 font-sang '>Meet Shubham Pandey </h2>
             <p className='m-3 text-left md:p-4 font-sang text-base md:text-xl'>
               Introducing Shubham Pandey, a dynamic and gifted young
               communicator, and aspiring documentary filmmaker known for
@@ -121,7 +121,7 @@ const Content = () => {
             </p>
           </div>
           <div className="h-80 lg:h-full w-max lg:w-11/12 relative">
-            <Image className="h-80 lg:h-full w-screen object-cover" src={shubhamPic} alt="pic" />
+            <Image className="h-80 lg:h-full w-screen object-cover" src={shubhamPic} sizes="(max-width:1024px) 100vw, 33vw" alt="Shubham Pandey" />
             <div className="absolute bottom-0 left-0 w-full h-20 bg-black bg-opacity-50 flex items-center justify-around">
               <Link href={shubhamLink.Website}  target="_blank">
                 <i className="fa fa-whatsapp icon text-white text-2xl hover:text-[#25D366]" />
@@ -147,10 +147,10 @@ const Content = () => {
 
 
           <div className='w-11/12'>
-            <iframe className="w-full h-56 md:h-80 rounded-lg" src={`${youtube1.url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+            <iframe loading="lazy" className="w-full h-56 md:h-80 rounded-lg" src={`${youtube1.url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
           </div>
           <div className='w-11/12'>
-            <iframe className="w-full h-56 md:h-80 rounded-lg" src={`${youtube2.url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
+            <iframe loading="lazy" className="w-full h-56 md:h-80 rounded-lg" src={`${youtube2.url}?rel=0`} allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
           </div>
 
 

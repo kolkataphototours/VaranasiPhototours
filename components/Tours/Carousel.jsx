@@ -15,9 +15,9 @@ const Crousel = ({ heading, data }) => {
                 infiniteLoop
                 interval={2000}
             >
-                {data && data.map((item) => (
-                    <div>
-                        <img key={item.id} src={item.url} height={500} width={500} className="d-block h-[500px] md:h-screen object-cover w-screen" alt={"picture"} />
+                {data && data.map((item, i) => (
+                    <div key={item.id} className="relative h-[500px] md:h-screen">
+                        <Image src={item.url} fill sizes="100vw" priority={i === 0} className="object-cover" alt={`${heading} in Varanasi and India`} />
                     </div>
                 ))}
             </Carousel>
