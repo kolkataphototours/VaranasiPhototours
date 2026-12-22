@@ -21,14 +21,14 @@ const HeroCarousel = () => {
   useEffect(() => {
     const upcoming = (current + 1) % slides.length;
     setRequested((list) => [...new Set([...list, current])]);
-    const timer = setTimeout(() => setRequested((list) => [...new Set([...list, upcoming])]), 2000);
+    const timer = setTimeout(() => setRequested((list) => [...new Set([...list, upcoming])]), 1000);
     return () => clearTimeout(timer);
   }, [current]);
 
   // Restarts whenever the slide changes, so a click always gets the full interval.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setTimeout(() => go(current + 1), 5000);
+    const timer = setTimeout(() => go(current + 1), 3500);
     return () => clearTimeout(timer);
   }, [current]);
 
