@@ -108,7 +108,7 @@ export const team = [
     header: { image: "/images/team/arvind-patwal-photographer-varanasi.jpg", alt: "Photographer Arvind Patwal with folded hands, sitting among sadhus in Varanasi", focus: "44% 40%" },
     intro: {
       title: "He leads our tours", em: "in Varanasi",
-      image: "/images/team/arvind-patwal-with-sadhus-in-varanasi-temple.jpg", alt: "Arvind Patwal sitting with sadhus under a red arch decorated with flower garlands in Varanasi", focus: "50% 62%",
+      image: "/images/team/arvind-patwal-portrait-with-camera.jpg", alt: "Black and white portrait of photographer Arvind Patwal smiling with a camera in his hands", focus: "50% 20%", tall: true,
     },
     text: [
       "Arvind Patwal is an accomplished photographer who leads our tours in Varanasi. He has years of experience photographing the city, its people and its everyday life.",
@@ -127,6 +127,26 @@ export const team = [
       { title: "GFX Challenge Grant Program 2025", text: "Regional Grant Award, for The School of Second Chances", href: "https://www.fujifilm-x.com/global/gfx-challenge-grant-program/year-2025/regional-grant-award/arvind-patwal/" },
     ],
     awardText: "Fujifilm gave Arvind this grant for a documentary project about Aajibaichi Shala, a school in India for women over sixty. They could not study when they were young, and now they are learning to read, write and sign their names.",
+    photos: pick(
+      "older-woman-in-pink-sari-writing-on-slate-in-class-india",
+      "two-children-dressed-for-festival-in-front-of-mural-india",
+      "old-man-with-stick-across-river-from-taj-mahal",
+      "elephant-touching-painted-flower-on-wall-india",
+      "performer-with-blue-face-among-fires-at-night-india",
+      "sadhu-covering-face-on-boat-with-gulls-varanasi",
+      "girl-in-flower-headdress-under-white-blossom",
+      "woman-in-red-hat-among-pink-blossom",
+      "sadhu-lying-on-cracked-earth-with-trident-india",
+      "boatman-with-oar-behind-fires-at-dawn-india",
+      "women-working-at-brick-kiln-with-tall-chimney-india",
+      "wrestler-sweeping-outside-akhara-india",
+      "woman-with-red-headscarf-and-gold-nose-ornament-india",
+      "student-in-yellow-walking-past-classmates-on-steps-india",
+      "sadhu-with-ash-on-face-close-portrait-india",
+      "ascetic-smoking-by-light-of-flame-india",
+    ),
+    // The shape of this mix of upright and wide photos, so that every row is full.
+    photoFit: { wide: 3.64, phone: 2.5 },
     award: "Fujifilm GFX Challenge Grant Program 2025, Regional Grant Award",
     seo: {
       title: "Arvind Patwal, Varanasi Photo Tour Leader",

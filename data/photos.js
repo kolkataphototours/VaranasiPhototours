@@ -217,6 +217,23 @@ const photos = {
   "man-lighting-lamp-in-orange-hanuman-temple-at-night": "A man with a small flame inside an orange Hanuman temple at night",
   "ganga-aarti-varanasi-seen-from-under-orange-canopy": "Priests lifting fire lamps at Ganga Aarti in Varanasi, seen from under an orange canopy",
   "man-smoking-beside-fire-on-riverbank-at-night": "A man smoking in the dark while a wood fire burns on the riverbank behind him",
+  // Photographs by Arvind, for his own page
+  "woman-with-red-headscarf-and-gold-nose-ornament-india": "Portrait of a woman in a red headscarf and embroidered dress, holding a large gold nose ornament",
+  "performer-with-blue-face-among-fires-at-night-india": "A performer with a painted blue face and flower garlands sitting among small fires at night",
+  "boatman-with-oar-behind-fires-at-dawn-india": "A man raising an oar behind three small fires before sunrise, with birds flying above",
+  "sadhu-lying-on-cracked-earth-with-trident-india": "A sadhu covered in ash lying on cracked earth, his dreadlocks spread out beside a trident",
+  "ascetic-smoking-by-light-of-flame-india": "A holy man with a shaved head smoking by the light of one flame",
+  "elephant-touching-painted-flower-on-wall-india": "An elephant with a rider touching a flower painted on a white wall with its trunk",
+  "old-man-with-stick-across-river-from-taj-mahal": "An old man with a walking stick sitting across the river from the Taj Mahal, with buffaloes behind him",
+  "women-working-at-brick-kiln-with-tall-chimney-india": "Three women working at a brick kiln below a tall chimney",
+  "girl-in-flower-headdress-under-white-blossom": "A smiling girl in a flower headdress and silver jewellery under trees full of white blossom",
+  "woman-in-red-hat-among-pink-blossom": "An older woman in a tall red hat sitting among trees with pink blossom",
+  "older-woman-in-pink-sari-writing-on-slate-in-class-india": "An older woman in a pink sari laughing in class with a writing slate in her hands",
+  "student-in-yellow-walking-past-classmates-on-steps-india": "A student in yellow and dark red robes walking past his classmates, who are sitting on stone steps",
+  "wrestler-sweeping-outside-akhara-india": "A man in red shorts sweeping the ground outside a traditional wrestling hall",
+  "sadhu-with-ash-on-face-close-portrait-india": "Close portrait of a sadhu with grey ash on his face and a long beard",
+  "sadhu-covering-face-on-boat-with-gulls-varanasi": "A sadhu sitting on a boat with his hands over his face as gulls fly over the river in Varanasi",
+  "two-children-dressed-for-festival-in-front-of-mural-india": "Two children dressed as gods with silver plates in their hands, in front of a painted wall",
 };
 
 export const pick = (...names) =>
