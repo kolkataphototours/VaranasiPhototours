@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fgallery\u002F[location]","\u002Freviews\u002F[id]","\u002Ftours-workshops\u002F[tour]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
