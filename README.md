@@ -50,7 +50,7 @@ Every new photo and page should help people find Varanasi photo tours, photograp
 
 ## Contact form captcha
 
-Both forms use Google reCAPTCHA v2 ("I'm not a robot"). The public site key is `recaptchaKey` in `data/site/index.js`; it
-is Google's test key until the real one is added. At launch, also turn on "Enable reCAPTCHA V2 verification" in the
+Both forms use Google reCAPTCHA v2 ("I'm not a robot"). The public site key is `recaptchaKey` in `data/site/index.js`,
+and works only on the domains listed for it in the reCAPTCHA admin. At launch, also turn on "Enable reCAPTCHA V2 verification" in the
 EmailJS template settings with the secret key. Without that step a bot can call EmailJS directly and skip the box. Do not
 turn it on earlier if the old website still uses the same template, because its form has no captcha and would stop working.
