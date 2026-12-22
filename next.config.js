@@ -1,18 +1,16 @@
+const { widths } = require('./image-widths.json')
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Builds plain files into `out`, so any web host can serve the site.
+    output: 'export',
+    // Makes /about/index.html instead of /about.html, which works without server rules.
+    trailingSlash: true,
     images: {
-        minimumCacheTTL: 60 * 60 * 24 * 31,
-        remotePatterns: [
-          {
-            protocol: 'https',
-            hostname: 'images.unsplash.com',
-          },
-        ],
+        loader: 'custom',
+        loaderFile: './image-loader.js',
+        imageSizes: widths.filter((width) => width < 640),
+        deviceSizes: widths.filter((width) => width >= 640),
       },
-    async redirects() {
-        return [
-          { source: '/fixers', destination: '/tours-workshops/fixers', permanent: true },
-        ]
-    },
 }
 module.exports = nextConfig

@@ -15,5 +15,5 @@ export default function sitemap() {
     ...reviewIds.map((id) => `/reviews/${id}`),
     "/about",
     "/contact",
-  ].map((path) => ({ url: `${site.url}${path}` }));
+  ].map((path) => ({ url: `${site.url}${path}/` }));
 }

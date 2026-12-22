@@ -1,6 +1,6 @@
 import { site } from "@/data/site";
 
-// Search and sharing details for one page. `path` starts with "/".
+// Search and sharing details for one page. `path` starts and ends with "/".
 export const pageMetadata = ({ title, description, path, image }) => ({
   title,
   description,

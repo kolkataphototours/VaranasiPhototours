@@ -1,0 +1,21 @@
+# Rules for Hostinger's web server.
+Options -Indexes
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^varanasiphototours\.com$ [NC]
+RewriteRule ^(.*)$ https://www.varanasiphototours.com/$1 [R=301,L]
+RewriteRule ^fixers/?$ /tours-workshops/fixers/ [R=301,L]
+
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_headers.c>
+  # Photos keep their name when replaced, so browsers check again after a week.
+  <FilesMatch "\.(jpe?g|png|webp)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
