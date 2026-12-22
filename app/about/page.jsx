@@ -11,7 +11,7 @@ import { breadcrumbs } from "@/data/site/structured";
 import { team, teamClosing, teamIntro } from "@/data/team";
 import { serviceKeys, tourPath, tours } from "@/data/tours";
 
-const header = { image: "/images/team/shivam-pandey-at-taj-mahal.jpg", alt: "Shivam Pandey looking at his camera beside the Taj Mahal" };
+const header = { image: "/images/team/varanasi-photo-tours-team-with-cameras-on-the-ghats.jpg", alt: "The Varanasi Photo Tours team smiling with their cameras beside the Ganges, with boats behind them", focus: "50% 0%", group: true };
 
 export const metadata = pageMetadata({
   title: "Our Team of Photographers in Varanasi",
