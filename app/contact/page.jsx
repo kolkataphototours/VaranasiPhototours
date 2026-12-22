@@ -5,7 +5,6 @@ import PageHero from "@/components/ui/PageHero";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs } from "@/data/site/structured";
-import { tourKeys, tours } from "@/data/tours";
 
 export const metadata = pageMetadata({
   title: "Contact and Bookings",
@@ -28,7 +27,7 @@ const Contact = () => (
         <div>
           <p className="sec-tag">Send a message</p>
           <h2 className="sec-h">Tell us about your <em>plans.</em></h2>
-          <ContactForm interests={tourKeys.map((key) => tours[key].name)} />
+          <ContactForm />
         </div>
         <aside>
           <p className="footer-col-title">Reach us directly</p>

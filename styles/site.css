@@ -377,9 +377,8 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 .home .sec-more { margin-top: 2.5rem; }
 .cta-with-form { padding: 4.5rem 3rem; }
 .cta-with-form .cta-sub { max-width: 60ch; margin-bottom: 2.25rem; }
-.cta-with-form .contact-form { max-width: 720px; margin: 0 auto; gap: 1.25rem; text-align: left; }
-.cta-with-form .contact-form > label { color: rgba(247, 243, 236, .75); }
-.cta-with-form .form-actions { justify-content: center; margin-top: .5rem; }
+.cta-with-form .contact-form { max-width: 800px; margin: 0 auto; gap: 1.25rem; text-align: left; }
+.cta-with-form .contact-form label { color: rgba(247, 243, 236, .75); }
 .cta-with-form .contact-form-status { min-height: 0; text-align: center; }
 .cta-with-form .contact-form-status:empty { margin-top: -1.25rem; }
 @media (max-width: 960px) {
@@ -394,3 +393,4 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
   .home .home-reviews + .section { padding-top: 1.25rem; }
   .cta-with-form .form-actions > * { width: 100%; text-align: center; }
 }
+.cta-with-form .form-actions > * { padding-left: 1.6rem; padding-right: 1.6rem; }

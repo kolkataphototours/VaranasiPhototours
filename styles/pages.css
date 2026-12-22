@@ -152,9 +152,13 @@
 .contact-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 5rem; align-items: start; }
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 .contact-form label { min-width: 0; font-weight: 500; font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.contact-form .wide, .contact-form-status { grid-column: 1 / -1; }
+.form-details { display: grid; gap: 1.25rem; align-content: start; }
+.form-message { display: flex; flex-direction: column; }
+.contact-form .form-message textarea { flex: 1 0 auto; min-height: 170px; }
+.form-captcha { min-height: 78px; }
+.contact-form-status { grid-column: 1 / -1; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-.contact-form input, .contact-form textarea, .contact-form select {
+.contact-form input, .contact-form textarea {
   display: block; width: 100%; min-height: 52px; margin-top: .4rem; padding: .8rem 1.4rem;
   font-size: 1rem; letter-spacing: normal; text-transform: none; color: var(--ink);
   background: #fff; border: 1px solid rgba(15, 13, 11, .25);
