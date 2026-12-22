@@ -8,7 +8,7 @@ const Services = () => (
     <div className="hc-inner">
       <div className="hc-header">
         <p className="hc-tag">Tours &amp; Workshops</p>
-        <h2 className="hc-heading">Four ways to shoot<br /><em>Varanasi</em></h2>
+        <h2 className="hc-heading">Four ways to shoot <em>Varanasi</em></h2>
       </div>
       <div className="hc-grid">
         {services.map(({ title, subtitle, text, image, alt, focus, href }, i) => (

@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import Link from "next/link";
 
 const SERVICE = "service_cy3bos6";
 const TEMPLATE = "template_3wd7rr1";
@@ -8,7 +8,8 @@ const PUBLIC_KEY = "user_XHF86IxgqPH6n4BmCRK2m";
 const MIN_SECONDS = 3; // People need longer than this to fill in the form. Bots don't.
 const MAX_LINKS = 2; // Spam is usually full of links.
 
-const ContactForm = ({ interests }) => {
+// `short` is the version on the home page: name, email and message only.
+const ContactForm = ({ interests = [], short = false }) => {
   const [status, setStatus] = useState("idle");
   const openedAt = useRef(0);
 
@@ -39,6 +40,8 @@ const ContactForm = ({ interests }) => {
     // The email template only has a name, email and message, so the extra answers go in the message.
     const extras = [interest && `Interested in: ${interest}`, dates && `Travel dates: ${dates}`].filter(Boolean);
     try {
+      // Loads only when someone sends a message, so the page itself stays light.
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(
         SERVICE,
         TEMPLATE,
@@ -71,21 +74,25 @@ const ContactForm = ({ interests }) => {
         Email address
         <input type="email" name="email" autoComplete="email" maxLength={200} required />
       </label>
-      <label>
-        I am interested in (optional)
-        <select name="interest" defaultValue="">
-          <option value="">Please choose</option>
-          {interests.map((name) => <option key={name}>{name}</option>)}
-          <option>Something else</option>
-        </select>
-      </label>
-      <label>
-        Travel dates (optional)
-        <input type="text" name="dates" maxLength={100} placeholder="For example, early March" />
-      </label>
+      {!short && (
+        <>
+          <label>
+            I am interested in (optional)
+            <select name="interest" defaultValue="">
+              <option value="">Please choose</option>
+              {interests.map((name) => <option key={name}>{name}</option>)}
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>
+            Travel dates (optional)
+            <input type="text" name="dates" maxLength={100} placeholder="For example, early March" />
+          </label>
+        </>
+      )}
       <label className="wide">
         Message
-        <textarea name="message" rows={6} maxLength={5000} required />
+        <textarea name="message" rows={short ? 4 : 6} maxLength={5000} placeholder={short ? "Your dates, and what you would love to photograph" : undefined} required />
       </label>
       <div className="form-check" aria-hidden="true">
         <label>
@@ -93,9 +100,12 @@ const ContactForm = ({ interests }) => {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <button type="submit" className="btn-ink" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Send message →"}
-      </button>
+      <div className="form-actions wide">
+        <button type="submit" className={short ? "btn-amber" : "btn-ink"} disabled={status === "sending"}>
+          {status === "sending" ? "Sending…" : "Send message →"}
+        </button>
+        {short && <Link href="/contact" className="btn-outline-light">Go to the contact page</Link>}
+      </div>
       <p role="status" className="contact-form-status">{messages[status]}</p>
     </form>
   );

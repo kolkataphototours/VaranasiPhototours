@@ -34,7 +34,7 @@ const HeroCarousel = () => {
 
   return (
     <section className="hero" aria-label="Photographs of Varanasi">
-      <h1 className="sr-only">Varanasi Photo Tours</h1>
+      <h1 className="sr-only">Varanasi photo tours and photography workshops</h1>
       <div className="carousel">
         {slides.map(({ src, alt, focus }, i) => (
           <div key={alt} className={`carousel-slide ${i === current ? "active" : ""}`} aria-hidden={i !== current}>
