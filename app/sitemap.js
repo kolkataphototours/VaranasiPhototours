@@ -5,7 +5,7 @@ import { getReview, reviewIds } from "@/data/reviews";
 import { site } from "@/data/site";
 import { photoUrl } from "@/data/site/structured";
 import { team } from "@/data/team";
-import { photosFor, tourKeys, tours } from "@/data/tours";
+import { cardPhoto, photosFor, tourKeys, tours } from "@/data/tours";
 
 export const dynamic = "force-static";
 
@@ -19,7 +19,7 @@ const sources = (photos) => photos.map(({ src }) => src);
 export default function sitemap() {
   return [
     page("", [...sources(slides), ...[...locations, ...services].map(({ image }) => image)]),
-    page("/tours-workshops", tourKeys.map((key) => photosFor(key)[0].src)),
+    page("/tours-workshops", tourKeys.map((key) => cardPhoto(key).src)),
     ...tourKeys.map((key) => page(`/tours-workshops/${key}`, [tours[key].hero.image, tours[key].intro.image, ...sources(photosFor(key))])),
     page("/gallery", sources(galleryPhotos)),
     ...locations.map(({ slug }) => page(`/gallery/${slug}`, sources(locationPhotos[slug]))),

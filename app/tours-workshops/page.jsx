@@ -7,7 +7,7 @@ import QuoteBand from "@/components/ui/QuoteBand";
 import { locations } from "@/data/home/content";
 import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs } from "@/data/site/structured";
-import { photosFor, tourKeys, tours } from "@/data/tours";
+import { cardPhoto, tourKeys, tours } from "@/data/tours";
 
 export const metadata = pageMetadata({
   title: "Photo Tours and Workshops in Varanasi",
@@ -52,7 +52,7 @@ const Tours = () => (
     <section className="section tour-rows" aria-label="Tours and services">
       {tourKeys.map((key) => {
         const { card } = tours[key];
-        const photo = photosFor(key)[0];
+        const photo = cardPhoto(key);
         return (
           <article key={key} className="section-inner tour-row">
             <div className="tour-photo">
