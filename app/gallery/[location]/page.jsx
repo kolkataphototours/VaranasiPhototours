@@ -9,6 +9,7 @@ import { locationPhotos } from "@/data/photos";
 import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs, photoGallery } from "@/data/site/structured";
 
+const inVaranasi = (name) => (name.includes("Varanasi") ? name : `${name} in Varanasi`);
 const find = (slug) => locations.find((location) => location.slug === slug);
 
 export const dynamicParams = false;
@@ -17,23 +18,23 @@ export const generateStaticParams = () => locations.map(({ slug }) => ({ locatio
 export const generateMetadata = async ({ params }) => {
   const { name, slug, text, image } = find((await params).location);
   return pageMetadata({
-    title: `${name} Photography in Varanasi`,
-    description: `${text} See photographs from our Varanasi photo tours.`,
+    title: inVaranasi(name),
+    description: text,
     path: `/gallery/${slug}/`,
-    image: { url: image, alt: `${name} in Varanasi` },
+    image: { url: image, alt: inVaranasi(name) },
   });
 };
 
 const LocationGallery = async ({ params }) => {
-  const { name, slug, text } = find((await params).location);
+  const { name, slug, heading, about } = find((await params).location);
   const photos = locationPhotos[slug];
   const path = `/gallery/${slug}/`;
 
   return (
     <>
-      <JsonLd data={photoGallery(`${name} in Varanasi`, path, photos)} />
+      <JsonLd data={photoGallery(inVaranasi(name), path, photos)} />
       <JsonLd data={breadcrumbs(["Gallery", "/gallery/"], [name, path])} />
-      <PageHero eyebrow="Varanasi, location by location" title={name} em="in Varanasi" sub={text}>
+      <PageHero eyebrow="Varanasi, location by location" title={heading[0]} em={heading[1]} sub={about}>
         <div className="page-hero-actions">
           <Link href="/tours-workshops/photo-tours" className="btn-light">See our photo tours</Link>
         </div>

@@ -27,6 +27,7 @@ RewriteRule ^ - [E=TEST_SITE:1]
 
 # Old addresses
 RewriteRule ^fixers/?$ /tours-workshops/fixers/ [R=301,L]
+RewriteRule ^gallery/dhobi/?$ /gallery/ganges/ [R=301,L]
 RewriteRule ^reviews/moreReviews/?$ /reviews/ [R=301,L]
 
 AddType image/webp .webp
