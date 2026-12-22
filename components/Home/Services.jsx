@@ -15,7 +15,7 @@ const Services = () => (
           <div key={href} className="hc-card">
             <span className="hc-card-num">{String(i + 1).padStart(2, "0")}</span>
             <div className="hc-card-img">
-              <Image src={image} alt={alt} width={600} height={450} style={{ objectPosition: focus }} sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 25vw" />
+              <Image src={image} alt={alt} width={600} height={450} style={{ objectPosition: focus }} sizes="(max-width:600px) 50vw, 25vw" />
             </div>
             <div className="hc-card-body">
               <h3 className="hc-card-title">{title}</h3>
