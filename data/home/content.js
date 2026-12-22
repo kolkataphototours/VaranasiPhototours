@@ -44,7 +44,7 @@ export const locations = [
     name: "Flower Market of Varanasi",
     slug: "flower-market",
     seoTitle: "Varanasi Flower Market Photography",
-    image: "/images/Shootingsites/Flowers/varanasi-flower-market-woman-making-garland.jpg",
+    image: "/images/Shootingsites/Flowers/varanasi-flower-market-morning-sellers.jpg",
     text: "Heaps of orange and yellow marigold, sold early in the morning before they reach the temples.",
     heading: ["Flower market", "of Varanasi"],
     about: [
