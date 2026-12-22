@@ -141,7 +141,7 @@ export const locationPhotos = {
     ["varanasi-brick-factory-worker-with-goat", "A worker resting on a rope bed with a young goat, in front of a wall of drying bricks"],
     ["varanasi-brick-factory-father-and-child", "A brick worker smoking on a break, with a child's face close to the camera"],
     ["varanasi-brick-factory-girl-with-bicycle", "A smiling girl with a bicycle at the clay pit of a brick factory near Varanasi"],
-    [2, "Workers carrying bricks through a brick factory near Varanasi"],
+    ["varanasi-brick-factory-workers-carrying-bricks", "Workers carrying bricks through a brick factory near Varanasi"],
     [4, "Workers stacking bricks at a brick kiln"],
     [1, "A tractor and workers between high walls of brick"],
     [7, "A smiling child among rows of drying bricks"],
