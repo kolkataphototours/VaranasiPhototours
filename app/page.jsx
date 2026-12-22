@@ -5,6 +5,7 @@ import Services from "@/components/Home/Services";
 import Team from "@/components/Home/Team";
 import Reviews from "@/components/Home/Reviews";
 import Videos from "@/components/Home/Videos";
+import Faqs from "@/components/Home/Faqs";
 import CallToAction from "@/components/ui/CallToAction";
 import { pageMetadata } from "@/data/site/seo";
 
@@ -26,6 +27,7 @@ const Home = () => (
     <Team />
     <Reviews />
     <Videos />
+    <Faqs />
     <CallToAction form />
   </div>
 );
