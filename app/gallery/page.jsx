@@ -1,11 +1,10 @@
 import React from "react";
-import path from "node:path";
 import Link from "next/link";
-import sharp from "sharp";
 import CallToAction from "@/components/ui/CallToAction";
 import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
 import PhotoGrid from "@/components/ui/PhotoGrid";
+import { withRatios } from "@/data/photoRatios";
 import { galleryHeader, galleryPhotos } from "@/data/photos";
 import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs, photoGallery } from "@/data/site/structured";
@@ -18,14 +17,8 @@ export const metadata = pageMetadata({
   image: { url: galleryHeader.src, alt: galleryHeader.alt },
 });
 
-// The shape of each photo, read when the site is built, so every photo shows whole.
-const withRatio = async (photo) => {
-  const { width, height } = await sharp(path.join(process.cwd(), "public", photo.src)).metadata();
-  return { ...photo, ratio: Number((width / height).toFixed(4)) };
-};
-
 const Gallery = async () => {
-  const photos = await Promise.all(galleryPhotos.map(withRatio));
+  const photos = await withRatios(galleryPhotos);
   return (
     <div className="page">
       <JsonLd data={photoGallery("Varanasi and India photo gallery", "/gallery/", [galleryHeader, ...galleryPhotos])} />

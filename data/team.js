@@ -11,7 +11,8 @@ export const teamClosing =
 // One entry per person, in the order they appear on the site. The page address is /about/<id>.
 // `text` is the main part of the page. `work` is what they do, with links to the right pages.
 // Optional: `numbers`, `awards` (with `press`, or with `awardText` when there is no press), `photos` (names in data/photos.js), `videos` and `quote`
-// (copied word for word from that review). `links` also tell Google who the person is.
+// (copied word for word from that review). `links` also tell Google who the person is;
+// `short` is the name under the button when the full one is too long.
 export const team = [
   {
     id: "shivam-pandey",
@@ -26,15 +27,15 @@ export const team = [
       image: "/images/team/shivam-pandey-showing-photo-to-sadhu-varanasi.jpg", alt: "Shivam Pandey showing a sadhu a photo on his camera beside the Ganges in Varanasi", focus: "50% 30%",
     },
     text: [
-      "Shivam Pandey is a street, documentary and travel photographer, and the founder of Varanasi Photo Tours and Kolkata Photo Tours. He has been a photographer for over a decade.",
-      "He says both cities taught him to read the street long before he had a camera: how to blend into a crowd, how to feel a moment coming, and how to earn the trust of a stranger.",
-      "He conducts photography workshops across India, and helps photographers from around the world sharpen their skills, develop their vision and experience India through their cameras. For him, the best learning happens on the street, not in a classroom.",
-      "Shivam works with a Leica M11-P and keeps his settings simple, so his attention stays on what is in front of him. You can come with any camera.",
+      "Shivam Pandey is a street, documentary and travel photographer with more than ten years of experience. He is the founder of Varanasi Photo Tours and Kolkata Photo Tours.",
+      "Varanasi and Kolkata taught him to read the street long before he had a camera: how to blend into a crowd, how to feel a moment coming, and how to earn a stranger's trust.",
+      "He teaches photography workshops across India, and helps photographers from around the world to improve their skills and develop their own vision. He believes the best learning happens on the street, not in a classroom.",
+      "He works with a Leica M11-P and keeps his settings simple, so that his attention stays on the scene in front of him. You can bring any camera.",
     ],
     numbers: [
-      { number: "10+", title: "Years", text: "As a photographer in India" },
-      { number: "500+", title: "Photographers", text: "Who have worked with him, from around the world" },
-      { number: "50+", title: "Tours and workshops", text: "With groups across India" },
+      { number: "10+", title: "Years", text: "As a photographer" },
+      { number: "500+", title: "Photographers", text: "From around the world" },
+      { number: "50+", title: "Tours and workshops", text: "Led across India" },
     ],
     work: {
       title: "What Shivam", em: "does",
@@ -58,18 +59,25 @@ export const team = [
       { title: "O My Bag", text: "Behind the Lens with Shivam", href: "https://omybagamsterdam.com/blogs/articles/behind-the-lens-with-shivam" },
     ],
     photos: pick(
-      "woman-in-red-sari-against-red-cloth",
-      "varanasi-sadhu-lying-on-boat-birds",
-      "varanasi-ghats-orange-temple-offering",
-      "varanasi-aghori-shrine-drum",
-      "boy-jumping-between-boats-on-ganges-varanasi",
-      "varanasi-ghats-brass-pot-bathing",
-      "man-stretching-beside-ganges-early-morning-varanasi",
-      "ganga-aarti-varanasi-crowd-on-the-ghat",
-      "varanasi-ghats-boat-through-cloth",
+      "yellow-ambassador-taxis-in-kolkata",
+      "man-in-white-turban-and-shadow-of-smoker-on-yellow-wall",
+      "two-sadhus-with-trident-on-boat-and-gulls-varanasi",
+      "man-carrying-brass-pots-down-red-stairs-india",
+      "boy-in-yellow-robe-leaving-blue-house-varanasi",
+      "five-workers-in-truck-cabin-in-sunlight-india",
+      "man-looking-up-with-light-on-his-chest-blue-cloth",
+      "shadow-of-man-behind-cloth-beside-river-india",
+      "sadhus-around-fire-in-tent-at-night",
+      "man-leaning-out-of-yellow-taxi-window-kolkata",
+      "boatman-rowing-past-varanasi-ghats",
+      "vegetable-sellers-at-market-in-backlight-india",
+      "varanasi-brick-factory-father-and-child",
+      "man-lighting-lamp-in-orange-hanuman-temple-at-night",
+      "ganga-aarti-varanasi-seen-from-under-orange-canopy",
+      "man-smoking-beside-fire-on-riverbank-at-night",
     ),
     videos: tours.workshops.playlist,
-    quote: { id: "27", text: "Each time I leave challenged by what I’ve learned and delighted by the culture, we and I have the privilege of connecting with through the lens." },
+    quote: { id: "24", text: "Shivam has an amazing knowledge of the cities of India and what a photographer is uniquely looking for." },
     seo: {
       title: "Shivam Pandey, Photographer in Varanasi",
       description: "Shivam Pandey is a street and documentary photographer, born in Varanasi. He founded Varanasi Photo Tours and teaches photography workshops across India.",
@@ -81,13 +89,13 @@ export const team = [
       knowsAbout: ["Street photography", "Documentary photography", "Travel photography", "Photography workshops", "Varanasi", "Kolkata"],
     },
     links: [
-      { label: "Shivam Photofarm", href: "https://www.shivamphotofarm.com" },
-      { label: "Kolkata Photo Tours", href: site.sisterSite },
-      { label: "Instagram", href: site.instagram },
-      { label: "YouTube", href: "https://www.youtube.com/@Shivamphotofarm" },
-      { label: "Behance", href: "https://www.behance.net/shivpandey5" },
-      { label: "Substack", href: "https://substack.com/@shivamphotofarm" },
-      { label: "WhatsApp", href: site.whatsapp },
+      { icon: "globe", label: "Shivam Photofarm", short: "Photofarm", href: "https://www.shivamphotofarm.com" },
+      { icon: "globe", label: "Kolkata Photo Tours", short: "Kolkata", href: site.sisterSite },
+      { icon: "instagram", label: "Instagram", href: site.instagram },
+      { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@Shivamphotofarm" },
+      { icon: "behance", label: "Behance", href: "https://www.behance.net/shivpandey5" },
+      { icon: "substack", label: "Substack", href: "https://substack.com/@shivamphotofarm" },
+      { icon: "whatsapp", label: "WhatsApp", href: site.whatsapp },
     ],
   },
   {
@@ -129,9 +137,9 @@ export const team = [
       knowsAbout: ["Travel photography", "Documentary photography", "Photo tours in Varanasi", "Photography workshops", "Varanasi"],
     },
     links: [
-      { label: "Instagram", href: "https://www.instagram.com/arvindpatwalphotography/" },
-      { label: "YouTube", href: "https://www.youtube.com/@arvindpatwalphotography" },
-      { label: "Facebook", href: "https://www.facebook.com/patwal.77/" },
+      { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/arvindpatwalphotography/" },
+      { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/@arvindpatwalphotography" },
+      { icon: "facebook", label: "Facebook", href: "https://www.facebook.com/patwal.77/" },
     ],
   },
   {
@@ -172,12 +180,12 @@ export const team = [
       knowsAbout: ["Documentary filmmaking", "Fixer services in India", "Film production logistics", "Varanasi"],
     },
     links: [
-      { label: "India Travel Photography", href: "https://www.indiatravelphotography.com" },
-      { label: "Instagram", href: "https://www.instagram.com/shubhxfilms/" },
-      { label: "Facebook", href: "https://www.facebook.com/shubham.pandey.346282" },
-      { label: "YouTube", href: "https://www.youtube.com/channel/UCPw6vhyryjiINuskiMbe1_Q" },
-      { label: "Behance", href: "https://www.behance.net/shubhampandey88" },
-      { label: "WhatsApp", href: "https://wa.me/919875337430" },
+      { icon: "globe", label: "India Travel Photography", short: "India Travel", href: "https://www.indiatravelphotography.com" },
+      { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/shubhxfilms/" },
+      { icon: "facebook", label: "Facebook", href: "https://www.facebook.com/shubham.pandey.346282" },
+      { icon: "youtube", label: "YouTube", href: "https://www.youtube.com/channel/UCPw6vhyryjiINuskiMbe1_Q" },
+      { icon: "behance", label: "Behance", href: "https://www.behance.net/shubhampandey88" },
+      { icon: "whatsapp", label: "WhatsApp", href: "https://wa.me/919875337430" },
     ],
   },
 ];

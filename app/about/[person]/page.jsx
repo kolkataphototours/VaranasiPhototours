@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import BrandIcon from "@/components/BrandIcon";
 import TeamCards from "@/components/Team/TeamCards";
 import Playlist from "@/components/Tours/Playlist";
 import CallToAction from "@/components/ui/CallToAction";
@@ -8,8 +9,9 @@ import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
 import PhotoGrid from "@/components/ui/PhotoGrid";
 import QuoteBand from "@/components/ui/QuoteBand";
+import { withRatios } from "@/data/photoRatios";
 import { pageMetadata } from "@/data/site/seo";
-import { breadcrumbs, profilePage } from "@/data/site/structured";
+import { breadcrumbs, photoGallery, profilePage } from "@/data/site/structured";
 import { firstName, personPath, team, teamIntro } from "@/data/team";
 
 const find = (id) => team.find((person) => person.id === id);
@@ -25,15 +27,16 @@ export const generateMetadata = async ({ params }) => {
   return { ...metadata, openGraph: { ...metadata.openGraph, type: "profile", firstName: first, lastName: last } };
 };
 
-const LinkList = ({ items }) => (
-  <ul className="tour-links">
+// Links side by side in equal columns, so they line up with everything else on the page.
+const LinkColumns = ({ items }) => (
+  <ul className="link-columns" style={{ "--columns": items.length }}>
     {items.map(({ href, title, text }) => {
       const out = href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
       return (
         <li key={title}>
           <Link href={href} {...out}>
-            <span><strong>{title}</strong>{text}</span>
-            <span aria-hidden="true">→</span>
+            <strong>{title}<span aria-hidden="true">→</span></strong>
+            {text}
           </Link>
         </li>
       );
@@ -46,11 +49,13 @@ const Person = async ({ params }) => {
   const { name, role, header, intro, text, numbers, work, awards, awardText, press, photos, videos, quote, links } = person;
   const [first, last] = name.split(" ");
   const path = `${personPath(person)}/`;
+  const gallery = photos && (await withRatios(photos));
 
   return (
     <div className="page">
       <JsonLd data={profilePage(person)} />
       <JsonLd data={breadcrumbs(["About", "/about/"], [name, path])} />
+      {photos && <JsonLd data={photoGallery(`Photographs by ${name}`, path, photos, person)} />}
       <PageHero tall eyebrow="Our team" title={first} em={last} sub={role} {...header}>
         <div className="page-hero-actions">
           <Link href="/contact" className="btn-light">Plan with us</Link>
@@ -64,13 +69,16 @@ const Person = async ({ params }) => {
             <p className="sec-tag">About {first}</p>
             <h2 className="sec-h">{intro.title} <em>{intro.em}</em></h2>
             {text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            {links.length > 0 && (
-              <div className="tour-end person-links">
-                {links.map(({ label, href }) => (
-                  <a key={label} href={href} className="btn-ghost-ink" aria-label={`${name}: ${label}`} target="_blank" rel="noopener noreferrer me">{label}</a>
-                ))}
-              </div>
-            )}
+            <ul className="tour-end person-links" style={{ "--links": links.length }}>
+              {links.map(({ icon, label, short = label, href }) => (
+                <li key={label}>
+                  <a href={href} title={label} aria-label={`${name}: ${label}`} target="_blank" rel="noopener noreferrer me">
+                    <span className="person-icon"><BrandIcon name={icon} /></span>
+                    <span className={icon === "globe" ? "person-site" : "person-social"}>{short}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="tour-photo">
             <Image src={intro.image} alt={intro.alt} fill style={{ objectPosition: intro.focus }} sizes="(max-width:600px) 100vw, (max-width:1280px) 50vw, 610px" />
@@ -79,43 +87,37 @@ const Person = async ({ params }) => {
       </section>
 
       <section className="section team-panel">
-        <div className="section-inner tour-row">
-          <div className="tour-text">
-            <h2 className="sec-h">{work.title} <em>{work.em}</em></h2>
-            {numbers && (
-              <dl className="facts">
-                {numbers.map(({ number, title, text: detail }) => (
-                  <div key={title}><dt>{number}</dt><dd><strong>{title}</strong>{detail}</dd></div>
-                ))}
-              </dl>
-            )}
-          </div>
-          <LinkList items={work.items} />
+        <div className="section-inner">
+          <h2 className="sec-h">{work.title} <em>{work.em}</em></h2>
+          {numbers && (
+            <dl className="number-columns">
+              {numbers.map(({ number, title, text: detail }) => (
+                <div key={title}><dt>{number}</dt><dd><strong>{title}</strong>{detail}</dd></div>
+              ))}
+            </dl>
+          )}
+          <LinkColumns items={work.items} />
         </div>
       </section>
 
       {awards && (
         <section className="section">
-          <div className="section-inner tour-row">
+          <div className="section-inner">
             {press ? (
               <>
-                <div>
-                  <h2 className="sec-h">Exhibitions <em>and awards</em></h2>
-                  <LinkList items={awards} />
-                </div>
-                <div>
-                  <h2 className="sec-h">Interviews <em>and features</em></h2>
-                  <LinkList items={press} />
-                </div>
+                <h2 className="sec-h">Exhibitions <em>and awards</em></h2>
+                <LinkColumns items={awards} />
+                <h2 className="sec-h person-press">Interviews <em>and features</em></h2>
+                <LinkColumns items={press} />
               </>
             ) : (
-              <>
+              <div className="tour-row">
                 <div className="tour-text">
                   <h2 className="sec-h">{first}&apos;s <em>award</em></h2>
                   <p>{awardText}</p>
                 </div>
-                <LinkList items={awards} />
-              </>
+                <LinkColumns items={awards} />
+              </div>
             )}
           </div>
         </section>
@@ -125,7 +127,7 @@ const Person = async ({ params }) => {
         <section className="section person-photos">
           <div className="section-inner">
             <h2 className="sec-h">Photographs by <em>{name}</em></h2>
-            <PhotoGrid photos={photos} />
+            <PhotoGrid photos={gallery} />
           </div>
         </section>
       )}
