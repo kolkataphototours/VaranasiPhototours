@@ -54,6 +54,7 @@ RewriteRule ^(_img/)?images/tours/workshops/(photography-workshop-on-sandbank-ga
 RewriteRule ^_img/_next/ - [R=404,L]
 RewriteRule ^_next/static/media/(?!apple-icon|icon).*\.(jpe?g|png|webp)$ - [R=404,L]
 RewriteRule ^(fonts/(SangBleu|Steagal).*|next\.svg|vercel\.svg)$ - [R=404,L]
+RewriteRule \.(zip|tar|gz|sql|bak)$ - [NC,R=404,L]
 
 AddType image/webp .webp
 AddType font/woff2 .woff2
