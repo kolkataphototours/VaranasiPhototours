@@ -96,15 +96,15 @@ export const team = [
     role: "Photography Tour Leader & Workshop Instructor",
     photo: "/images/team/arvind-patwal-with-sadhus-varanasi.jpg",
     alt: "Arvind Patwal, photography tour leader in Varanasi, greeting with folded hands beside sadhus",
-    short: "Based in Varanasi, Arvind has spent more than a decade photographing the city, its people and its everyday life.",
+    short: "Arvind leads our tours in Varanasi. He has years of experience photographing the city, its people and its everyday life.",
     header: { image: "/images/team/arvind-patwal-photographer-varanasi.jpg", alt: "Photographer Arvind Patwal with folded hands, sitting among sadhus in Varanasi", focus: "44% 40%" },
     intro: {
-      title: "More than ten years", em: "in one city",
+      title: "He leads our tours", em: "in Varanasi",
       image: "/images/team/arvind-patwal-with-sadhus-in-varanasi-temple.jpg", alt: "Arvind Patwal sitting with sadhus under a red arch decorated with flower garlands in Varanasi", focus: "50% 62%",
     },
     text: [
-      "Arvind Patwal is an accomplished photographer based in Varanasi. He has spent more than a decade photographing the city, its people and its everyday life.",
-      "He leads our photography tours and workshops in Varanasi. With his local knowledge and his experience behind the camera, he helps visiting photographers discover the city beyond the usual routes and find pictures that mean something.",
+      "Arvind Patwal is an accomplished photographer who leads our tours in Varanasi. He has years of experience photographing the city, its people and its everyday life.",
+      "He also teaches at our workshops. With his local knowledge and his experience behind the camera, he helps visiting photographers discover the city beyond the usual routes and find pictures that mean something.",
       "In 2025 he won a Regional Grant Award in Fujifilm's GFX Challenge Grant Program.",
     ],
     work: {
@@ -121,12 +121,11 @@ export const team = [
     awardText: "Fujifilm gave Arvind this grant for a documentary project about Aajibaichi Shala, a school in India for women over sixty. They could not study when they were young, and now they are learning to read, write and sign their names.",
     award: "Fujifilm GFX Challenge Grant Program 2025, Regional Grant Award",
     seo: {
-      title: "Arvind Patwal, Photographer in Varanasi",
-      description: "Arvind Patwal is a photographer based in Varanasi. He won a Fujifilm GFX Challenge Regional Grant Award in 2025 and leads our photo tours and workshops.",
+      title: "Arvind Patwal, Varanasi Photo Tour Leader",
+      description: "Arvind Patwal is a photographer who leads our photo tours and workshops in Varanasi. He won a Fujifilm GFX Challenge Regional Grant Award in 2025.",
     },
     person: {
       jobTitle: ["Photographer", "Photography tour leader", "Photography workshop instructor"],
-      homeLocation: "Varanasi, India",
       knowsAbout: ["Travel photography", "Documentary photography", "Photo tours in Varanasi", "Photography workshops", "Varanasi"],
     },
     links: [

@@ -31,7 +31,7 @@ const personData = (person) => {
     url: abs(`${personPath(person)}/`),
     image: photoUrl(photo),
     ...(birthPlace && { birthPlace: place(birthPlace) }),
-    homeLocation: place(homeLocation),
+    ...(homeLocation && { homeLocation: place(homeLocation) }),
     knowsAbout,
     ...(award && { award }),
     ...(profiles.length && { sameAs: profiles }),
