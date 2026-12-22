@@ -185,6 +185,16 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 
 /* Reviews */
 .reviews-section, .videos-section { background: var(--paper); }
+.home-reviews { padding-top: 4rem; padding-bottom: 4rem; }
+.hr-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-bottom: 2.25rem; }
+.hr-head .sec-h { margin-bottom: 0; font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
+.hr-head .btn-ghost-ink { flex: none; }
+.hr-row { display: grid; grid-template-columns: repeat(3, 1fr); }
+.hr-item { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: .25rem 2.25rem; border-left: 1px solid rgba(10, 6, 2, .14); }
+.hr-item:first-child { padding-left: 0; border-left: 0; }
+.hr-item:last-child { padding-right: 0; }
+.hr-item blockquote { line-height: 1.7; color: #3a3028; transition: color .2s; }
+.hr-item:hover blockquote { color: var(--amber-deep); }
 .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .review-card {
   position: relative; display: flex; flex-direction: column; padding: 2.5rem;
@@ -343,4 +353,14 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font), Ar
 }
 @media (min-width: 601px) and (max-width: 960px) {
   .team-photo h3 { left: .6rem; bottom: .6rem; padding: .4rem .8rem; font-size: .85rem; }
+}
+@media (max-width: 960px) {
+  .home-reviews { padding-top: 3rem; padding-bottom: 3rem; }
+  .hr-item { padding: .25rem 1.25rem; }
+}
+@media (max-width: 600px) {
+  .hr-head { flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .hr-head .sec-h { font-size: clamp(1.45rem, 7.4vw, 1.9rem); white-space: nowrap; }
+  .hr-row { display: flex; margin: 0 -1.25rem; padding: 0 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.25rem; scrollbar-width: none; }
+  .hr-item { flex: 0 0 84%; scroll-snap-align: start; }
 }

@@ -142,7 +142,16 @@ export const services = [
 ];
 
 // Review addresses to feature on the homepage, in order. See data/reviews/index.js.
-export const reviews = ["10", "30", "31", "32", "01", "14"].map(getReview);
+// Whole sentences, copied word for word from the full review. The build stops if one doesn't match.
+export const reviews = [
+  ["31", "With complete confidence, I can say that entrusting your trip to these talented brothers guarantees an extraordinary adventure in Varanasi and beyond in India."],
+  ["01", "As a woman traveller, it is truly comforting to have someone who not only understands my preferences but also goes above and beyond to ensure my comfort and safety throughout the trip."],
+  ["24", "They help you get the shot you want, help you navigate the language and culture, and what’s more, they are super enjoyable guys to be around."],
+].map(([id, quote]) => {
+  const review = getReview(id);
+  if (!review.full.includes(quote)) throw new Error(`Quote is not in review ${id}`);
+  return { ...review, quote };
+});
 
 export const videos = [
   { id: "lCX9fgo5y-I", label: "Review 01", title: "Simon Lister" },
