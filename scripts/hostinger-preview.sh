@@ -1,5 +1,5 @@
 #!/bin/bash
-# Runs on Hostinger every few minutes. When the `hostinger-preview` branch has a new
+# Runs on Hostinger every 2 minutes. When the `hostinger-preview` branch has a new
 # version of the finished site, copies its files into the preview site's folder.
 # It only adds and replaces files there. It never deletes any.
 set -eu
