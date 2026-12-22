@@ -14,7 +14,7 @@ export const locations = [
     heading: ["Ghats", "of Varanasi"],
     about: [
       "Varanasi has more than 80 ghats, and no two of them feel the same. One is full of people taking their morning bath, the next one is quiet, with just a boatman fixing his boat.",
-      "We start before sunrise and walk slowly, because the light changes every few minutes and so does the life on the steps. You will find priests, pilgrims, kids flying kites and old men who have been coming here every day for years. Bring comfortable shoes, and don't be in a hurry.",
+      "We start at 6 in the morning and walk slowly, because the light changes every few minutes and so does the life on the steps. You will find priests, pilgrims, kids flying kites and old men who have been coming here every day for years. Bring comfortable shoes, and don't be in a hurry.",
     ],
   },
   {

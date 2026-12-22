@@ -1,4 +1,4 @@
-// Questions on the home page. Answers use only facts found elsewhere on the site.
+// Questions on the home page. The tour times, months, groups and price come from Prashant.
 // `link` is optional. The first half shows in the left column, the second half in the right.
 export const faqs = [
   {
@@ -21,17 +21,26 @@ export const faqs = [
     link: { href: "/gallery", label: "See photos from these places" },
   },
   {
-    question: "What time of day do we shoot?",
-    answer: "Mostly early. For the ghats and the boat we start before sunrise, when the light is soft, and the flower market is also a morning place. The Ganga Aarti happens every evening after sunset, so we go early to find a good spot.",
+    question: "How long is a photo tour, and what time do we shoot?",
+    answer: "A tour day has two sessions of 3.5 hours each. The morning session is from 6:00 to 9:30 am, and the afternoon session is from 2:00 to 5:30 pm. We take a break in between. We shoot at these times because the light is really nice then.",
   },
   {
-    question: "Can I book a private photo tour?",
-    answer: "Yes. We plan a private tour with you, around what you want to photograph and at your own pace. It can be only Varanasi, or we can travel to other parts of India as well.",
+    question: "When is the best time to visit Varanasi for photography?",
+    answer: "From September to April. You get the last of the monsoon and then the winter, when there is often mist on the river. The rest of the year is very hot.",
+  },
+  {
+    question: "Are the photo tours private or in a group?",
+    answer: "We do both, and anyone can join. A private tour is only for you, planned around what you want to photograph. Group tours run on pre-booking, so write to us early and we will tell you what is planned.",
     link: { href: "/tours-workshops/customized", label: "About private tours" },
   },
   {
+    question: "How much does a photo tour in Varanasi cost?",
+    answer: "It depends on what you want to do, so please ask us for the price. Write to varanasiphototours@gmail.com with your dates and what you want to photograph.",
+    link: { href: "/contact", label: "Ask for the price" },
+  },
+  {
     question: "Do you run photo tours outside Varanasi?",
-    answer: "Yes. We plan customized photo tours in other parts of India as well, as long or as short as you like. We also have a sister company in Kolkata, Kolkata Photo Tours.",
+    answer: "Yes. We plan customized photo tours in other parts of India as well. We also have a sister company in Kolkata, Kolkata Photo Tours.",
     link: { href: "/tours-workshops/customized", label: "Photo tours across India" },
   },
   {
@@ -45,6 +54,6 @@ export const faqs = [
   },
   {
     question: "How do I book a photo tour in Varanasi?",
-    answer: "Send us a message with the form below, or on WhatsApp. Tell us your dates, your experience and what you would love to photograph, and we will plan it with you from there.",
+    answer: "Send us a message with the form below, by email or on WhatsApp. Tell us your dates, your experience and what you would love to photograph, and we will plan it with you from there.",
   },
 ];
