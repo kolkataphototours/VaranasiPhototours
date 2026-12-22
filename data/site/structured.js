@@ -50,6 +50,13 @@ export const breadcrumbs = (...trail) => ({
   })),
 });
 
+export const faqPage = (faqs) => ({
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+});
+
 export const photoGallery = (name, path, photos) => ({
   "@type": "ImageGallery",
   name,
