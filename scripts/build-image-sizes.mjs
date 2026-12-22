@@ -12,13 +12,14 @@ const makeSizes = async (file) => {
   const target = (width) => path.join(OUT, "_img", `${file}-${width}.webp`);
   await mkdir(path.dirname(target(0)), { recursive: true });
   const original = await sharp(source).metadata();
+  const upright = () => sharp(source).rotate(); // Applies the camera's own rotation note.
   let full; // The first copy at the photo's own size. Larger widths reuse it.
   for (const width of widths) {
     if (full) {
       await copyFile(full, target(width));
       continue;
     }
-    await sharp(source).resize({ width, withoutEnlargement: true }).webp({ quality: 74, effort: 3 }).toFile(target(width));
+    await upright().resize({ width, withoutEnlargement: true }).webp({ quality: 74, effort: 3 }).toFile(target(width));
     if (width >= original.width) full = target(width);
   }
 };

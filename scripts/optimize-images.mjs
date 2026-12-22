@@ -4,11 +4,11 @@ import { readFile, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const FOLDERS = ["public/images", "components"];
+const FOLDERS = ["public/images"];
 const QUALITY = 80;
 const maxSide = (file) => {
   if (file.includes("profile-image")) return 400;
-  if (/carousel|Home\/assets|contact|assets\/(aboutHeader|bg|review-edit)/.test(file)) return 2400;
+  if (/carousel|images\/(home|contact)|about\/story/.test(file)) return 2400;
   return 2000;
 };
 // Roughly what a well-compressed photo needs, in bytes per pixel.

@@ -1,19 +1,55 @@
 # Rules for Hostinger's web server.
 Options -Indexes
+ErrorDocument 403 /404.html
 ErrorDocument 404 /404.html
 
 RewriteEngine On
+
+# Break-in attempts and known attack tools. This site has no login, WordPress or PHP.
+RewriteCond %{REQUEST_URI} !^/404\.html$
+RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|nmap|masscan|zgrab|nuclei|acunetix|wpscan|dirbuster|gobuster|havij) [NC]
+RewriteRule ^ - [F,L]
+RewriteRule (^|/)(wp-admin|wp-login|wp-content|wp-includes|xmlrpc|phpmyadmin|cgi-bin|\.git|\.env) - [NC,F,L]
+RewriteCond %{REQUEST_URI} !^/404\.html$
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|OPTIONS)$
+RewriteRule ^ - [F,L]
+
+# If anyone ever manages to put a script in this folder, the server refuses to run it.
+<FilesMatch "\.(php\d?|phtml|phar|cgi|pl|py|sh)$">
+  Require all denied
+</FilesMatch>
+
 RewriteCond %{HTTP_HOST} ^varanasiphototours\.com$ [NC]
 RewriteRule ^(.*)$ https://www.varanasiphototours.com/$1 [R=301,L]
+# Keeps the test address out of search results.
+RewriteCond %{HTTP_HOST} hostingersite\.com$ [NC]
+RewriteRule ^ - [E=TEST_SITE:1]
+
+# Old addresses
 RewriteRule ^fixers/?$ /tours-workshops/fixers/ [R=301,L]
+RewriteRule ^reviews/moreReviews/?$ /reviews/ [R=301,L]
 
 AddType image/webp .webp
 AddType font/woff2 .woff2
 
 <IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Only these outside services may load: EmailJS for the contact form and YouTube for the videos.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://api.emailjs.com; frame-src https://www.youtube-nocookie.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always set X-Robots-Tag "noindex" env=TEST_SITE
+  Header always set X-Robots-Tag "noindex" env=REDIRECT_TEST_SITE
+
   # Photos keep their name when replaced, so browsers check again after a week.
   <FilesMatch "\.(jpe?g|png|webp)$">
     Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # These files get a new name whenever they change.
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
