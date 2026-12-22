@@ -64,6 +64,33 @@ export const tours = {
         "After the shoot, he shows you how he works on his own photos, from the first edit to the final colours, so you can do the same at home.",
       ],
     },
+    // Shivam's own words, so this part says "I".
+    approach: {
+      intro: {
+        tag: "My approach",
+        title: "How I teach street photography", em: "in Varanasi",
+        text: [
+          "When you travel all the way to India for photography, whether it is street, documentary or travel photography, you are investing a great deal of your time, money and effort. When you choose to work with me, I want to make sure you get the very best out of it.",
+          "My goal is to take you beyond the obvious ghats and lanes of Varanasi, to places and situations where you have the access, freedom and space to explore your creativity and make meaningful photographs.",
+        ],
+      },
+      slow: {
+        title: "Slow down, and", em: "stay with a scene",
+        text: [
+          "I have always believed that being in the right place, at the right time, with the right person can elevate your photography. But just as importantly, I encourage photographers to slow down. Don’t rush from one ghat to the next.",
+          "Spend enough time in a place until your presence becomes familiar, almost as if you belong there. Eventually, people become comfortable with you, and your camera no longer feels like an intrusion.",
+        ],
+        line: "And trust me, this is very much possible. Sometimes, all it takes is observation, patience and a genuine smile.",
+      },
+      share: {
+        tag: "What matters most",
+        title: "The camera is only", em: "20% of it",
+        text: "The technical side of photography is perhaps only 20% of the process. The remaining 80% is about your approach, your perspective, your understanding of people, and your ability to connect with the subject and the scene.",
+        technical: "Technical side",
+        human: ["Approach", "Perspective", "Understanding of people", "Connection"],
+        line: "Great photography is not just about knowing how to use your camera. It is about knowing how to see, observe and connect.",
+      },
+    },
     list: {
       tag: "What you will learn",
       title: "Eight things", em: "to take home",
@@ -76,6 +103,16 @@ export const tours = {
         { title: "Storytelling", text: "Tell one story through a set of photos." },
         { title: "Dos and don'ts", text: "Know what to do, and what to avoid, when you photograph in India." },
         { title: "Editing", text: "Edit your photos, and use colour to finish them." },
+      ],
+    },
+    who: {
+      tag: "Who it is for",
+      title: "Come as", em: "you are",
+      items: [
+        { title: "Any level", text: "You can be picking up a camera for the first time, or already work as a professional." },
+        { title: "Alone or together", text: "Come solo, with a friend or with your partner." },
+        { title: "One to one", text: "A private workshop is only you and Shivam, so all his attention is on your photos." },
+        { title: "In a group", text: "Group workshops run on pre-booking. You shoot with people who share your goals, and learn from each other too." },
       ],
     },
     quote: { id: "32", text: "Let me tell you, Shivam’s photography workshop is an absolute gem." },

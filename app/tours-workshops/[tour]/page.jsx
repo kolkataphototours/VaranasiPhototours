@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Locations from "@/components/Home/Locations";
+import Approach from "@/components/Tours/Approach";
 import CallToAction from "@/components/ui/CallToAction";
 import JsonLd from "@/components/ui/JsonLd";
 import PageHero from "@/components/ui/PageHero";
@@ -21,10 +22,22 @@ export const generateMetadata = async ({ params }) => {
   return pageMetadata({ ...tourSeo[tour], path: `/tours-workshops/${tour}/`, image: { url: image, alt } });
 };
 
+const TourList = ({ tag, title, em, items }) => (
+  <section className="section">
+    <div className="section-inner">
+      <p className="sec-tag">{tag}</p>
+      <h2 className="sec-h">{title} <em>{em}</em></h2>
+      <ul className="tour-list">
+        {items.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+);
+
 const TourPage = async ({ params }) => {
   const { tour: key } = await params;
   const tour = tours[key];
-  const { hero, intro, list, video, quote, photosTitle } = tour;
+  const { hero, intro, approach, list, who, video, quote, photosTitle } = tour;
   const photos = photosFor(key);
   const path = `/tours-workshops/${key}/`;
 
@@ -54,21 +67,9 @@ const TourPage = async ({ params }) => {
         </div>
       </section>
 
-      {list ? (
-        <section className="section">
-          <div className="section-inner">
-            <p className="sec-tag">{list.tag}</p>
-            <h2 className="sec-h">{list.title} <em>{list.em}</em></h2>
-            <ul className="tour-list">
-              {list.items.map(({ title, text }) => (
-                <li key={title}><h3>{title}</h3><p>{text}</p></li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : (
-        <Locations />
-      )}
+      {approach && <Approach {...approach} />}
+      {list ? <TourList {...list} /> : <Locations />}
+      {who && <TourList {...who} />}
 
       <section className="section" id="photos">
         <div className="section-inner">
