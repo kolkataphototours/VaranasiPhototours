@@ -10,7 +10,7 @@ const Team = () => (
     <div className="section-inner">
       <div className="team-head">
         <div>
-          <p className="sec-tag">The people behind the tours</p>
+          <p className="sec-tag">People behind the tours and workshops</p>
           <h2 className="sec-h">Our <em>Team</em></h2>
         </div>
         <p>{teamIntro}</p>
