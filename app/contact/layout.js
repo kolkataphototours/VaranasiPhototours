@@ -4,7 +4,7 @@ export const metadata = pageMetadata({
   title: "Contact and Bookings",
   description:
     "Plan a photo tour, workshop or shoot in Varanasi. Send us a message or reach us on WhatsApp.",
-  path: "/contact",
+  path: "/contact/",
 });
 
 export default function Layout({ children }) {

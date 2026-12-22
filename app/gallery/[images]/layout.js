@@ -10,7 +10,7 @@ export const generateMetadata = ({ params }) => {
   return pageMetadata({
     title: `${name} Photography in Varanasi`,
     description: `${text} See photographs from our Varanasi photo tours.`,
-    path: `/gallery/${params.images}`,
+    path: `/gallery/${params.images}/`,
     image: { url: image, alt: `${name} in Varanasi` },
   });
 };

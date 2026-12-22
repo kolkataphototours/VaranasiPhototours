@@ -53,7 +53,7 @@ const Images = ({ params }) => {
     ></Image>
     </div>)}
     </div> }
-    <ImageModal src={modalImage?.src} alt={modalImage?.id} onClose={closeModal} />
+    {show && <ImageModal src={modalImage?.src} alt={modalImage?.id} onClose={closeModal} />}
     </>
   )
 }
