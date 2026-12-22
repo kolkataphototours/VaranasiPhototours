@@ -46,7 +46,7 @@ const ReviewPage = async ({ params }) => {
           <div className="section-inner">
             <p className="sec-tag">Photographs</p>
             <h2 className="sec-h">By <em>{review.name}</em></h2>
-            <PhotoGrid photos={review.pics.map((src, i) => ({ src, alt: `Photograph ${i + 1} by ${review.name}` }))} />
+            <PhotoGrid photos={review.pics} />
           </div>
         </section>
       )}

@@ -44,7 +44,7 @@ const Tours = () => (
           </div>
         </div>
         <div className="tour-photo">
-          <Image src="/images/Shootingsites/Ganges/5.jpg" alt="A rowing boat among gulls on the Ganges at dusk" fill sizes="(max-width:600px) 100vw, (max-width:1280px) 50vw, 610px" preload fetchPriority="high" />
+          <Image src="/images/photos/rowing-boat-among-gulls-on-ganges-at-dusk-varanasi.jpg" alt="A rowing boat among gulls on the Ganges at dusk" fill sizes="(max-width:600px) 100vw, (max-width:1280px) 50vw, 610px" preload fetchPriority="high" />
         </div>
       </div>
     </section>

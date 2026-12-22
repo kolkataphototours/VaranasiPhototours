@@ -9,10 +9,12 @@ const FOLDERS = ["images", "_next/static/media"];
 
 const makeSizes = async (file) => {
   const source = path.join(OUT, file);
-  const target = (width) => path.join(OUT, "_img", `${file}-${width}.webp`);
+  const target = (width) => path.join(OUT, "_img", `${file.replace(/\.jpe?g$/i, "")}-${width}.webp`);
   await mkdir(path.dirname(target(0)), { recursive: true });
   const original = await sharp(source).metadata();
-  const upright = () => sharp(source).rotate(); // Applies the camera's own rotation note.
+  // rotate() applies the camera's own rotation note. The credit is for image search. Guests' photos are theirs.
+  const credit = file.includes("reviews/") ? {} : { IFD0: { Artist: "Varanasi Photo Tours", Copyright: "Varanasi Photo Tours" } };
+  const upright = () => sharp(source).rotate().withExif(credit);
   let full; // The first copy at the photo's own size. Larger widths reuse it.
   for (const width of widths) {
     if (full) {

@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const Avatar = ({ name, photo, size = 44 }) =>
   photo ? (
-    <Image src={photo} alt="" width={size} height={size} className="review-avatar" style={{ width: size, height: size }} />
+    <Image src={photo} alt={`${name}, guest of Varanasi Photo Tours`} width={size} height={size} className="review-avatar" style={{ width: size, height: size }} />
   ) : (
     <span className="review-avatar review-initial" style={{ width: size, height: size }} aria-hidden="true">{name[0]}</span>
   );

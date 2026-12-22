@@ -1,7 +1,17 @@
 import { site } from "@/data/site";
 import { team } from "@/data/team";
+import { locations } from "@/data/home/content";
+import { tourKeys, tours } from "@/data/tours";
+import { tourSeo } from "@/data/site/seo";
+import imageLoader from "@/image-loader";
 
 const abs = (path) => `${site.url}${path}`;
+// The full address of the large WebP copy that the pages show.
+export const photoUrl = (src) => abs(imageLoader({ src, width: 1920 }));
+
+export const aboutBusiness =
+  "Varanasi Photo Tours is a small team of local photographers and filmmakers in Varanasi, India. We lead photo tours, teach photography workshops, plan private photo tours across India, and work as fixers for photographers and film crews.";
+
 export const businessId = abs("/#business");
 
 const people = team.map(({ id, name, role, photo, links }) => {
@@ -28,10 +38,19 @@ export const businessData = {
       url: abs("/"),
       logo: abs("/images/logo/varanasi-photo-tours-logo.png"),
       image: abs("/images/share.jpg"),
-      description: "Photo tours, photography workshops and fixer services in Varanasi and across India.",
+      description: aboutBusiness,
       telephone: site.phone,
       address: { "@type": "PostalAddress", addressLocality: "Varanasi", addressRegion: "Uttar Pradesh", addressCountry: "IN" },
-      areaServed: { "@type": "Country", name: "India" },
+      areaServed: [{ "@type": "City", name: "Varanasi" }, { "@type": "Country", name: "India" }],
+      knowsAbout: ["Photo tours", "Photography workshops", "Street photography", "Travel photography", "Photo and film fixing", ...locations.map(({ name }) => name)],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Photo tours, workshops and services",
+        itemListElement: tourKeys.map((key) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: `${tours[key].hero.title} ${tours[key].hero.em}`, description: tourSeo[key].description, url: abs(`/tours-workshops/${key}/`) },
+        })),
+      },
       contactPoint: { "@type": "ContactPoint", telephone: site.phone, contactType: "bookings", url: abs("/contact/") },
       founder: { "@id": abs("/#shivam") },
       employee: people.slice(1).map((person) => ({ "@id": person["@id"] })),
@@ -61,7 +80,15 @@ export const photoGallery = (name, path, photos) => ({
   "@type": "ImageGallery",
   name,
   url: abs(path),
-  image: photos.map(({ src, alt }) => ({ "@type": "ImageObject", contentUrl: abs(src), caption: alt, creditText: site.name, creator: { "@id": businessId } })),
+  image: photos.map(({ src, alt }) => ({
+    "@type": "ImageObject",
+    contentUrl: photoUrl(src),
+    caption: alt,
+    creditText: site.name,
+    copyrightNotice: site.name,
+    acquireLicensePage: abs("/contact/"),
+    creator: { "@type": "Organization", "@id": businessId, name: site.name },
+  })),
 });
 
 export const tourService = (tour, seo, path) => ({
