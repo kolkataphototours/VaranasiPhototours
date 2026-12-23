@@ -11,8 +11,10 @@ export const site = {
   instagram: "https://www.instagram.com/shivam_photofarm",
   facebook: "https://www.facebook.com/shivam.pandey.75286",
   youtube: "https://www.youtube.com/@VaranasiPhotoTours",
-  // The public "site key" from google.com/recaptcha/admin. The secret key goes in EmailJS, never here.
-  recaptchaKey: "6Ld6bk4uAAAAAHUjiNkAfjd8gGYURwGrNm9v6KAk",
+  // The contact form sends through web3forms.com. This access key is public: it only says which inbox gets the message.
+  formKey: "",
+  // The hCaptcha site key that Web3Forms gives to everyone on its free plan.
+  hcaptchaKey: "50b2fe65-b00b-4b9e-ad62-3ba471098be2",
   sisterSite: "https://www.kolkataphototours.com",
 };
 
