@@ -14,7 +14,7 @@ const Team = () => (
         <p>{teamIntro}</p>
       </div>
       <TeamCards people={team} />
-      <p className="sec-more"><Link href="/about" className="btn-amber">Meet the team →</Link></p>
+      <p className="sec-more"><Link href="/about" className="btn-accent">Meet the team →</Link></p>
     </div>
   </section>
 );

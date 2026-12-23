@@ -32,7 +32,7 @@ const Heading = ({ tag, title, em, link }) => (
   </>
 );
 
-// Six equal cards on the cream page.
+// Six equal cards on a light section.
 const Cards = ({ ids, ...heading }) => (
   <section className="section">
     <div className="section-inner">
@@ -45,8 +45,8 @@ const Cards = ({ ids, ...heading }) => (
 );
 
 // Reviews side by side on a coloured block, with a thin line between them.
-const Panel = ({ ids, amber = false, ...heading }) => (
-  <section className={`section reviews-section home-reviews ${amber ? "amber" : ""}`}>
+const Panel = ({ ids, accent = false, ...heading }) => (
+  <section className={`section reviews-section home-reviews ${accent ? "accent" : ""}`}>
     <div className="section-inner">
       <Heading {...heading} />
       <div className={`hr-row ${ids.length === 2 ? "two" : ""}`}>
@@ -90,7 +90,7 @@ const Reviews = () => {
       <Cards {...tours} />
       <Panel {...workshops} />
       <Cards {...fixers} />
-      <Panel {...trust} amber />
+      <Panel {...trust} accent />
       <Cards {...walks} />
 
       <section className="section review-videos" id="videos">

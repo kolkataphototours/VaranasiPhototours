@@ -12,6 +12,9 @@ const findActive = (pathname) =>
     )
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
+// The menu stands on both sides of the logo on a computer, and in one list on a phone.
+const halves = [navLinks.slice(0, 4), navLinks.slice(4)];
+
 const Nav = () => {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -45,20 +48,24 @@ const Nav = () => {
         <span />
       </button>
       <nav aria-label="Main">
-        <ul id="site-nav" className={`nav-links ${open ? "open" : ""}`}>
-          {navLinks.map(({ href, label }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                className={active === href ? "active" : ""}
-                aria-current={pathname === href ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {label}
-              </Link>
-            </li>
+        <div id="site-nav" className={`nav-links ${open ? "open" : ""}`}>
+          {halves.map((links) => (
+            <ul key={links[0].href}>
+              {links.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className={active === href ? "active" : ""}
+                    aria-current={pathname === href ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
       </nav>
       <div className={`nav-overlay ${open ? "open" : ""}`} onClick={() => setOpen(false)} />
     </header>

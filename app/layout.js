@@ -9,14 +9,13 @@ import { site } from "@/data/site";
 import { businessData } from "@/data/site/structured";
 
 // League Spartan, free under the SIL Open Font License (https://scripts.sil.org/OFL).
-// It draws small and sits high on the line, so it is scaled up and moved down a little.
+// It sits high on the line, so it is moved down a little.
 const font = localFont({
   src: "./fonts/league-spartan.woff2",
   weight: "100 900",
   variable: "--font",
   adjustFontFallback: false,
   declarations: [
-    { prop: "size-adjust", value: "112%" },
     { prop: "ascent-override", value: "82%" },
     { prop: "descent-override", value: "22%" },
     { prop: "line-gap-override", value: "0%" },
@@ -29,7 +28,7 @@ export const metadata = {
   robots: { index: true, follow: true, "max-image-preview": "large" },
 };
 
-export const viewport = { themeColor: "#f7f3ec" };
+export const viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }) {
   return (

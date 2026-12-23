@@ -82,7 +82,7 @@ const Footer = () => (
             <span className="footer-contact-label">Location</span>
             <span className="footer-contact-val">{site.location}</span>
           </div>
-          <Link href="/contact" className="btn-amber">Book a Tour →</Link>
+          <Link href="/contact" className="btn-accent">Book a Tour →</Link>
         </div>
       </div>
       <div className="footer-bottom">

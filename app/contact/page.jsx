@@ -48,7 +48,7 @@ const Contact = () => (
             <div><dt>Instagram</dt><dd><a href={site.instagram} target="_blank" rel="noopener noreferrer">@shivam_photofarm</a></dd></div>
             <div><dt>YouTube</dt><dd><a href={site.youtube} target="_blank" rel="noopener noreferrer">@VaranasiPhotoTours</a></dd></div>
           </dl>
-          <a href={site.whatsapp} className="btn-amber" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          <a href={site.whatsapp} className="btn-accent" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
         </aside>
       </div>
     </section>
