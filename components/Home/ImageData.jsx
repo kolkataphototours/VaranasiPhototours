@@ -50,10 +50,6 @@ export const Dhobi = [
         id: 5,
         src: '/images/Shootingsites/Dhobi/5.jpg'
     },
-    {
-        id: 6,
-        src: '/images/Shootingsites/Dhobi/6.jpg'
-    },
 ]
 
 export const Ganga = [
