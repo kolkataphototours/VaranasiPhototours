@@ -1,0 +1,4 @@
+:HL["/_next/static/chunks/3nnwo6qha-ywd.css","style"]
+:HL["/_next/static/media/league_spartan.p.0q0by7x04ozbw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"T1-gbQ3tOlrP5HEnAHJHf","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

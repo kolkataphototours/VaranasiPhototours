@@ -1,1 +1,66 @@
-{ "git": { "deploymentEnabled": false } }
+{
+ "framework": null,
+ "installCommand": "",
+ "buildCommand": "",
+ "outputDirectory": ".",
+ "trailingSlash": true,
+ "redirects": [
+  {
+   "source": "/tours-workshops/fixers/",
+   "destination": "/fixers/",
+   "permanent": true
+  },
+  {
+   "source": "/tours-workshops/fixers",
+   "destination": "/fixers/",
+   "permanent": true
+  },
+  {
+   "source": "/gallery/dhobi/",
+   "destination": "/gallery/ganges/",
+   "permanent": true
+  },
+  {
+   "source": "/gallery/dhobi",
+   "destination": "/gallery/ganges/",
+   "permanent": true
+  },
+  {
+   "source": "/reviews/moreReviews/",
+   "destination": "/reviews/",
+   "permanent": true
+  },
+  {
+   "source": "/reviews/moreReviews",
+   "destination": "/reviews/",
+   "permanent": true
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Content-Type-Options",
+     "value": "nosniff"
+    },
+    {
+     "key": "X-Frame-Options",
+     "value": "SAMEORIGIN"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "strict-origin-when-cross-origin"
+    },
+    {
+     "key": "Permissions-Policy",
+     "value": "camera=(), microphone=(), geolocation=(), payment=()"
+    },
+    {
+     "key": "Content-Security-Policy",
+     "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src https://www.youtube-nocookie.com; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    }
+   ]
+  }
+ ]
+}
