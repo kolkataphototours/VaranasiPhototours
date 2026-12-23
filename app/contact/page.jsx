@@ -7,17 +7,26 @@ import { site } from "@/data/site";
 import { pageMetadata } from "@/data/site/seo";
 import { breadcrumbs } from "@/data/site/structured";
 
+const header = {
+  image: "/images/contact-page/sadhu-with-oil-lamps-at-night-varanasi.jpg",
+  alt: "Sadhu sitting on stone steps lit by oil lamps at night in Varanasi, as people walk past in a blur",
+};
+
 export const metadata = pageMetadata({
   title: "Contact and Bookings",
   description:
     "Plan a photo tour, workshop or shoot in Varanasi. Tell us your dates and what you want to photograph, or reach us by phone, email or WhatsApp.",
   path: "/contact/",
+  image: { url: header.image, alt: header.alt },
 });
 
 const Contact = () => (
   <>
     <JsonLd data={breadcrumbs(["Contact", "/contact/"])} />
     <PageHero
+      tall
+      {...header}
+      focus="68% 22%"
       eyebrow="Get in touch"
       title="Every journey begins with a"
       em="conversation."
