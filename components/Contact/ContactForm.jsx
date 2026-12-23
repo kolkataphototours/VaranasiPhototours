@@ -2,7 +2,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { site } from "@/data/site";
-import useCaptcha from "@/components/Contact/useCaptcha";
 
 const SEND_URL = "https://api.web3forms.com/submit";
 const MIN_SECONDS = 3; // People need longer than this to fill in the form. Bots don't.
@@ -14,7 +13,6 @@ const ContactForm = ({ dark = false, enquiries }) => {
   const [status, setStatus] = useState("idle");
   const openedAt = useRef(0);
   const messageBox = useRef(null);
-  const captcha = useCaptcha(site.hcaptchaKey, dark ? "dark" : "light");
 
   useEffect(() => {
     openedAt.current = Date.now();
@@ -44,12 +42,6 @@ const ContactForm = ({ dark = false, enquiries }) => {
       return;
     }
 
-    const token = captcha.token();
-    if (!token) {
-      setStatus(captcha.failed ? "blocked" : "captcha");
-      return;
-    }
-
     setStatus("sending");
     try {
       const response = await fetch(SEND_URL, {
@@ -63,7 +55,6 @@ const ContactForm = ({ dark = false, enquiries }) => {
           email, // Pressing reply in the inbox answers the guest at this address.
           ...(phone && { phone }),
           message,
-          "h-captcha-response": token,
         }),
       });
       const result = await response.json().catch(() => ({}));
@@ -78,13 +69,9 @@ const ContactForm = ({ dark = false, enquiries }) => {
       console.error(error);
       setStatus("failed");
     }
-    // Each captcha answer works only once.
-    captcha.reset();
   };
 
   const messages = {
-    captcha: "Please tick “I am human” first.",
-    blocked: "The robot check could not load. Please refresh the page, or message us on WhatsApp.",
     sent: "Thank you, your message has been sent.",
     failed: `Sorry, your message could not be sent. Please message us on WhatsApp, or write to ${site.email}.`,
     tooFast: "That was quick. Please check your message and press send again.",
@@ -118,7 +105,10 @@ const ContactForm = ({ dark = false, enquiries }) => {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
-      <div className="form-captcha" ref={captcha.box} />
+      <label className="form-human">
+        <input type="checkbox" name="human" required />
+        I am human
+      </label>
       <div className="form-actions">
         <button type="submit" className={dark ? "btn-amber" : "btn-ink"} disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send message →"}
