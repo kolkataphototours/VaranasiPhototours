@@ -207,7 +207,6 @@
 .form-message { display: flex; flex-direction: column; }
 .contact-form .form-message textarea { flex: 1 0 auto; min-height: 170px; }
 .contact-form ::placeholder { font-weight: 300; color: #aaa49b; opacity: 1; }
-.form-captcha { min-height: 78px; }
 .contact-form-status { grid-column: 1 / -1; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .contact-form input, .contact-form textarea {
@@ -217,6 +216,8 @@
   border-radius: var(--pill);
 }
 .contact-form textarea { border-radius: var(--round); }
+.contact-form .form-human { display: flex; align-items: center; gap: .75rem; width: fit-content; min-height: 48px; font-size: 1rem; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.contact-form .form-human input { flex: none; width: 24px; height: 24px; margin: 0; padding: 0; accent-color: var(--amber); cursor: pointer; }
 .contact-form-status { min-height: 1.7em; }
 /* Out of sight for people. Only bots fill it in. */
 .form-check { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

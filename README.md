@@ -48,8 +48,9 @@ Every new photo and page should help people find Varanasi photo tours, photograp
 - Pages: give each one its own title (up to 65 characters with the site name) and description (60 to 165 characters).
 - Use the search words where they read naturally. Do not repeat them in every sentence, because Google marks that down.
 
-## Contact form captcha
+## Contact form
 
 Both forms send through [Web3Forms](https://web3forms.com). The public access key is `formKey` in `data/site/index.js`, and it decides which
-inbox gets the messages. The "I am human" box is hCaptcha, with the shared site key of the free plan. In the Web3Forms dashboard, turn on
-hCaptcha for the form. Without that step a bot can call Web3Forms directly and skip the box.
+inbox gets the messages. The "I am human" box is a plain tick, as the owner wants no
+puzzle. Bots are stopped by a hidden field, a minimum time and a limit on links. Keep hCaptcha turned off in the Web3Forms dashboard,
+or every message is refused.
