@@ -11,6 +11,7 @@ const MAX_LINKS = 2; // Spam is usually full of links.
 // `enquiries` are ready first lines, chosen by the ?trip= in the address.
 const ContactForm = ({ dark = false, enquiries }) => {
   const [status, setStatus] = useState("idle");
+  const [reason, setReason] = useState(""); // Why the email service refused a message, so that a guest can tell us.
   const openedAt = useRef(0);
   const messageBox = useRef(null);
 
@@ -62,18 +63,22 @@ const ContactForm = ({ dark = false, enquiries }) => {
         form.reset();
         setStatus("sent");
       } else {
-        console.error("Contact form:", response.status, result.message);
-        setStatus(response.status === 429 ? "wait" : "failed");
+        const why = result.message ?? result.body?.message ?? result.error ?? "";
+        console.error("Contact form:", response.status, why);
+        setReason(`${response.status} ${why}`.trim());
+        setStatus(response.status === 429 ? "wait" : /spam/i.test(why) ? "spam" : "failed");
       }
     } catch (error) {
       console.error(error);
+      setReason("no connection");
       setStatus("failed");
     }
   };
 
   const messages = {
     sent: "Thank you, your message has been sent.",
-    failed: `Sorry, your message could not be sent. Please message us on WhatsApp, or write to ${site.email}.`,
+    failed: `Sorry, your message could not be sent. Please message us on WhatsApp, or write to ${site.email}. (Reason: ${reason})`,
+    spam: `Our spam filter stopped this message. Please write it in a few normal sentences, without links, and send it again. You can also write to ${site.email}.`,
     tooFast: "That was quick. Please check your message and press send again.",
     links: `Please use no more than ${MAX_LINKS} links in your message.`,
     wait: "Too many messages were sent just now. Please wait a few minutes and try again.",
