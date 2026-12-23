@@ -1,4 +1,4 @@
 :HL["/_next/static/chunks/3fdy6g6xsw-nd.css","style"]
 :HL["/_next/static/media/league_spartan.p.0q0by7x04ozbw.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"0u58Y4winv3OjsXDmqINC","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"HbJjR2L4U5G5DOEgg3iIB","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
