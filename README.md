@@ -39,6 +39,9 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
 A scheduled job on Hostinger runs a copy of `scripts/hostinger-preview.sh` every 2 minutes and puts it on
 https://loving-lightpink-vulture-78.hostingersite.com. To stop it, delete the job in hPanel under Advanced, Cron Jobs.
 
+After the owner approves the preview, `scripts/publish-live.sh` sends the same version to www.varanasiphototours.com.
+To go back to an earlier version, run it with the id of an older `hostinger-preview` commit.
+
 ## Adding photos and text
 
 Every new photo and page should help people find Varanasi photo tours, photography workshops and photography experiences.
