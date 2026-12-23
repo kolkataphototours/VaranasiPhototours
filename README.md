@@ -50,7 +50,6 @@ Every new photo and page should help people find Varanasi photo tours, photograp
 
 ## Contact form captcha
 
-Both forms use Google reCAPTCHA v2 ("I'm not a robot"). The public site key is `recaptchaKey` in `data/site/index.js`,
-and works only on the domains listed for it in the reCAPTCHA admin. At launch, also turn on "Enable reCAPTCHA V2 verification" in the
-EmailJS template settings with the secret key. Without that step a bot can call EmailJS directly and skip the box. Do not
-turn it on earlier if the old website still uses the same template, because its form has no captcha and would stop working.
+Both forms send through [Web3Forms](https://web3forms.com). The public access key is `formKey` in `data/site/index.js`, and it decides which
+inbox gets the messages. The "I am human" box is hCaptcha, with the shared site key of the free plan. In the Web3Forms dashboard, turn on
+hCaptcha for the form. Without that step a bot can call Web3Forms directly and skip the box.

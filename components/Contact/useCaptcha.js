@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-// recaptcha.net is Google's own address for reCAPTCHA that also works where google.com is blocked.
-const SCRIPT = "https://www.recaptcha.net/recaptcha/api.js?render=explicit";
+const SCRIPT = "https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off";
 let script;
 
 const loadScript = () => {
@@ -9,18 +8,18 @@ const loadScript = () => {
     const tag = document.createElement("script");
     tag.src = SCRIPT;
     tag.async = true;
-    tag.onload = () => window.grecaptcha.ready(resolve);
+    tag.onload = () => resolve();
     tag.onerror = () => {
       script = undefined;
       tag.remove();
-      reject(new Error("reCAPTCHA did not load"));
+      reject(new Error("hCaptcha did not load"));
     };
     document.head.append(tag);
   });
   return script;
 };
 
-// Google's "I'm not a robot" box. It loads when the form comes near the screen, so it never slows the page down.
+// The "I am human" box from hCaptcha. It loads when the form comes near the screen, so it never slows the page down.
 const useCaptcha = (sitekey, theme) => {
   const box = useRef(null);
   const widget = useRef(null);
@@ -38,9 +37,9 @@ const useCaptcha = (sitekey, theme) => {
           if (gone) return;
           const holder = document.createElement("div");
           element.replaceChildren(holder);
-          // The normal box is 304px wide, so narrow phones get the compact one.
+          // The normal box is 303px wide, so narrow phones get the compact one.
           const size = element.clientWidth < 304 ? "compact" : "normal";
-          widget.current = window.grecaptcha.render(holder, { sitekey, theme, size });
+          widget.current = window.hcaptcha.render(holder, { sitekey, theme, size });
         } catch (error) {
           console.error(error);
           setFailed(true);
@@ -58,8 +57,8 @@ const useCaptcha = (sitekey, theme) => {
   return {
     box,
     failed,
-    token: () => (widget.current === null ? "" : window.grecaptcha.getResponse(widget.current)),
-    reset: () => widget.current !== null && window.grecaptcha.reset(widget.current),
+    token: () => (widget.current === null ? "" : window.hcaptcha.getResponse(widget.current)),
+    reset: () => widget.current !== null && window.hcaptcha.reset(widget.current),
   };
 };
 

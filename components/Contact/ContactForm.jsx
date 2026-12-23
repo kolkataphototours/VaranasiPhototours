@@ -4,9 +4,7 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import useCaptcha from "@/components/Contact/useCaptcha";
 
-const SERVICE = "service_cy3bos6";
-const TEMPLATE = "template_3wd7rr1";
-const PUBLIC_KEY = "user_XHF86IxgqPH6n4BmCRK2m";
+const SEND_URL = "https://api.web3forms.com/submit";
 const MIN_SECONDS = 3; // People need longer than this to fill in the form. Bots don't.
 const MAX_LINKS = 2; // Spam is usually full of links.
 
@@ -16,7 +14,7 @@ const ContactForm = ({ dark = false, enquiries }) => {
   const [status, setStatus] = useState("idle");
   const openedAt = useRef(0);
   const messageBox = useRef(null);
-  const captcha = useCaptcha(site.recaptchaKey, dark ? "dark" : "light");
+  const captcha = useCaptcha(site.hcaptchaKey, dark ? "dark" : "light");
 
   useEffect(() => {
     openedAt.current = Date.now();
@@ -53,36 +51,45 @@ const ContactForm = ({ dark = false, enquiries }) => {
     }
 
     setStatus("sending");
-    // The email template only has a name, email and message, so the phone number goes in the message.
-    const text = phone ? `Phone: ${phone}
-${message}` : message;
     try {
-      // Loads only when someone sends a message, so the page itself stays light.
-      const { default: emailjs } = await import("@emailjs/browser");
-      await emailjs.send(
-        SERVICE,
-        TEMPLATE,
-        { name, email, message: text, "g-recaptcha-response": token },
-        { publicKey: PUBLIC_KEY, blockHeadless: true, limitRate: { id: "contact-form", throttle: 30000 } }
-      );
-      form.reset();
-      setStatus("sent");
+      const response = await fetch(SEND_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: site.formKey,
+          subject: `Website enquiry from ${name}`,
+          from_name: `${site.name} website`,
+          name,
+          email, // Pressing reply in the inbox answers the guest at this address.
+          ...(phone && { phone }),
+          message,
+          "h-captcha-response": token,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.success) {
+        form.reset();
+        setStatus("sent");
+      } else {
+        console.error("Contact form:", response.status, result.message);
+        setStatus(response.status === 429 ? "wait" : "failed");
+      }
     } catch (error) {
       console.error(error);
-      setStatus(error?.status === 429 ? "wait" : "failed");
+      setStatus("failed");
     }
     // Each captcha answer works only once.
     captcha.reset();
   };
 
   const messages = {
-    captcha: "Please tick “I'm not a robot” first.",
+    captcha: "Please tick “I am human” first.",
     blocked: "The robot check could not load. Please refresh the page, or message us on WhatsApp.",
     sent: "Thank you, your message has been sent.",
-    failed: "Sorry, your message could not be sent. Please try again or message us on WhatsApp.",
+    failed: `Sorry, your message could not be sent. Please message us on WhatsApp, or write to ${site.email}.`,
     tooFast: "That was quick. Please check your message and press send again.",
     links: `Please use no more than ${MAX_LINKS} links in your message.`,
-    wait: "You have just sent a message. Please wait half a minute before sending another.",
+    wait: "Too many messages were sent just now. Please wait a few minutes and try again.",
   };
 
   return (
