@@ -1,8 +1,8 @@
 import { getReview } from "@/data/reviews";
 
 // The places we take photographers to, in the order the cards appear.
-// `name` and `text` are the card. `heading` and `about` are the title (second half in
-// amber) and the description on the page that opens from it. `seoTitle` is the title in Google.
+// `name` and `text` are the card. `heading` and `about` are the title, in two
+// halves, and the description on the page that opens from it. `seoTitle` is the title in Google.
 export const locations = [
   {
     name: "Ghats of Varanasi",

@@ -115,7 +115,7 @@ const ContactForm = ({ dark = false, enquiries }) => {
         I am human
       </label>
       <div className="form-actions">
-        <button type="submit" className={dark ? "btn-amber" : "btn-ink"} disabled={status === "sending"}>
+        <button type="submit" className={dark ? "btn-accent" : "btn-ink"} disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send message →"}
         </button>
         {dark && <Link href="/contact" className="btn-outline-light">Contact page</Link>}

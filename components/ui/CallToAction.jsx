@@ -16,7 +16,7 @@ const CallToAction = ({
       <ContactForm dark />
     ) : (
       <div className="cta-row">
-        <Link href="/contact" className="btn-amber">Get in touch</Link>
+        <Link href="/contact" className="btn-accent">Get in touch</Link>
         <Link href={second.href} className="btn-outline-light">{second.label}</Link>
       </div>
     )}

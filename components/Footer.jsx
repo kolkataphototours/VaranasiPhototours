@@ -30,7 +30,7 @@ const Footer = () => (
     <footer className="site-footer">
       <div className="footer-top">
         <div className="footer-col">
-          <img className="footer-logo" src="/images/logo/varanasi-photo-tours-logo.svg" alt={site.name} width={1080} height={556} loading="lazy" />
+          <img className="footer-logo" src="/images/logo/varanasi-photo-tours-logo.svg?v=2" alt={site.name} width={1080} height={556} loading="lazy" />
           <p className="footer-tagline">
             Sister company of{" "}
             <a href={site.sisterSite} target="_blank" rel="noopener noreferrer">Kolkata Photo Tours</a>
@@ -82,7 +82,7 @@ const Footer = () => (
             <span className="footer-contact-label">Location</span>
             <span className="footer-contact-val">{site.location}</span>
           </div>
-          <Link href="/contact" className="btn-amber">Book a Tour →</Link>
+          <Link href="/contact" className="btn-accent">Book a Tour →</Link>
         </div>
       </div>
       <div className="footer-bottom">
