@@ -62,6 +62,7 @@ const ContactForm = ({ dark = false, enquiries }) => {
       if (response.ok && result.success) {
         form.reset();
         setStatus("sent");
+        window.gtag?.("event", "generate_lead"); // Counts the enquiry in Google Analytics. No personal details are sent.
       } else {
         const why = result.message ?? result.body?.message ?? result.error ?? "";
         console.error("Contact form:", response.status, why);

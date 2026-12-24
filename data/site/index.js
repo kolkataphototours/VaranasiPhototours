@@ -13,6 +13,8 @@ export const site = {
   youtube: "https://www.youtube.com/@VaranasiPhotoTours",
   // The contact form sends through web3forms.com. This access key is public: it only says which inbox gets the message.
   formKey: "58cfcddd-2882-4d1e-8c9c-82f0bcdada84",
+  // Google Analytics measurement ID, from Admin > Data streams. It is public. Leave it empty to turn Analytics off.
+  analyticsId: "",
   sisterSite: "https://www.kolkataphototours.com",
 };
 
