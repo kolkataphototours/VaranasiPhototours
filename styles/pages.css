@@ -328,3 +328,10 @@
   .review-videos .videos-grid { grid-template-columns: 1fr; }
   .review-videos .video-play-btn { width: 3.25rem; height: 3.25rem; }
 }
+
+/* A page of plain text, such as the privacy page */
+.prose { max-width: 44rem; margin: 0 auto; }
+.prose p { margin-bottom: 1.1rem; }
+.prose h2 { margin: 2.75rem 0 .75rem; font-weight: var(--heading); font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.25; }
+.prose a { text-decoration: underline; }
+.prose a:hover { color: var(--lotus); }

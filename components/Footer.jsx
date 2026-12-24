@@ -86,7 +86,7 @@ const Footer = () => (
         </div>
       </div>
       <div className="footer-bottom">
-        <p className="footer-copy">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+        <p className="footer-copy">© {new Date().getFullYear()} {site.name}. All rights reserved. <Link href="/privacy">Privacy</Link></p>
       </div>
     </footer>
 

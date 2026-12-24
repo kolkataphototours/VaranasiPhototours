@@ -30,5 +30,6 @@ export default function sitemap() {
     page("/about", ["/images/team/varanasi-photo-tours-team-with-cameras-on-the-ghats.jpg", ...team.map(({ photo }) => photo)]),
     ...team.map((person) => page(personPath(person), [person.header.image, person.intro.image, person.photo])),
     page("/contact", ["/images/contact-page/sadhu-with-oil-lamps-at-night-varanasi.jpg"]),
+    page("/privacy"),
   ];
 }
