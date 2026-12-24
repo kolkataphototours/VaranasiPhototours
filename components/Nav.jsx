@@ -32,7 +32,7 @@ const Nav = () => {
   return (
     <header className="site-header">
       <Link href="/" className="logo">
-        <img src="/images/logo/varanasi-photo-tours-mark.svg?v=2" alt="" width={1016} height={350} />
+        <img src="/images/logo/varanasi-photo-tours-mark.svg?v=3" alt="" width={1016} height={350} />
         {site.name}
       </Link>
       <button
