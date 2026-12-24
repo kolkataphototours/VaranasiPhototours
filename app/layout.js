@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import "../styles/base.css";
 import "../styles/site.css";
 import "../styles/pages.css";
+import Analytics from "../components/Analytics";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import JsonLd from "@/components/ui/JsonLd";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }) {
         <Nav />
         <main id="content">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

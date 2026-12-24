@@ -57,3 +57,9 @@ Both forms send through [Web3Forms](https://web3forms.com). The public access ke
 inbox gets the messages. The "I am human" box is a plain tick, as the owner wants no
 puzzle. Bots are stopped by a hidden field, a minimum time and a limit on links. Keep hCaptcha turned off in the Web3Forms dashboard,
 or every message is refused.
+
+## Google Analytics
+
+`components/Analytics.jsx` adds Google Analytics to every page of the live address, using `analyticsId` in `data/site/index.js`.
+The preview site is not counted. The security rules in `public/.htaccess` must allow Google's addresses, or the browser blocks it.
+Sent contact forms are counted as `generate_lead`. In the EU, EEA, UK and Switzerland it sets no cookies, because the site doesn't ask for consent.

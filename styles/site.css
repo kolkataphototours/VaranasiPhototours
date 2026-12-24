@@ -227,6 +227,8 @@ body { background: var(--white); color: var(--ink); font-family: var(--font), Ar
 .footer-col .btn-accent { margin-top: .5rem; padding: .8rem 1.25rem; }
 .footer-bottom { border-top: 1px solid var(--border); }
 .footer-copy { max-width: calc(var(--width) + 2 * var(--gutter)); margin: 0 auto; padding: 1.2rem var(--gutter); font-size: .8rem; color: var(--muted); }
+.footer-copy a { margin-left: .75rem; text-decoration: underline; }
+.footer-copy a:hover { color: var(--lotus); }
 
 .wa-float {
   position: fixed; right: 24px; bottom: 24px; z-index: 90;
