@@ -335,3 +335,39 @@
 .prose h2 { margin: 2.75rem 0 .75rem; font-weight: var(--heading); font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.25; }
 .prose a { text-decoration: underline; }
 .prose a:hover { color: var(--lotus); }
+
+/* YouTube: the page of one video, and the video on the home page */
+.film-row { grid-template-columns: 1fr 1.35fr; align-items: center; }
+.film-one { max-width: 860px; margin: 0 auto; }
+.film-intro { text-align: center; }
+a.video-item { display: block; }
+.video-item-time { position: absolute; right: .75rem; bottom: .75rem; padding: .3rem .5rem .2rem; font-weight: 500; font-size: .8rem; line-height: 1.2; color: var(--white); background: rgba(6, 26, 31, .8); }
+.watch { display: grid; grid-template-columns: 1fr 340px; margin-top: 2.5rem; background: var(--river-deep); }
+.watch-player iframe { width: 100%; aspect-ratio: 16 / 9; }
+/* The list is as tall as the video beside it, and scrolls. */
+.watch-chapters { position: relative; display: flex; flex-direction: column; height: 0; min-height: 100%; padding: 1.25rem 0 0 1.5rem; }
+.watch-chapters h2 { margin-bottom: .75rem; font-weight: 600; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--lotus-light); }
+.watch-chapters ol { flex: 1; overflow-y: auto; padding-right: 1.25rem; }
+.watch-chapters a { display: flex; gap: 1rem; padding: .55rem 0; font-size: .95rem; line-height: 1.4; border-top: 1px solid rgba(255, 255, 255, .14); transition: color .2s; }
+.watch-chapters a:hover { color: var(--lotus-light); }
+.watch-chapters span { flex: none; width: 2.75rem; color: var(--lotus-light); }
+.walk-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.walk-facts div { padding-top: 1.25rem; border-top: 1px solid var(--border); }
+.walk-facts dt { margin-bottom: .5rem; font-weight: 600; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--lotus); }
+.walk-facts dd { font-size: .95rem; line-height: 1.6; color: var(--muted); }
+.walk-facts strong { display: block; margin-bottom: .35rem; font-weight: var(--heading); font-size: 1.5rem; line-height: 1.2; color: var(--ink); }
+.ritual h3 { margin-bottom: 1rem; font-weight: var(--heading-small); font-size: 1.15rem; line-height: 1.35; }
+.ritual li { padding: .75rem 0; line-height: 1.6; color: rgba(255, 255, 255, .78); border-top: 1px solid rgba(255, 255, 255, .18); }
+.team-panel .btn-ghost-ink:hover { color: var(--lotus-light); }
+@media (max-width: 1100px) {
+  .watch { grid-template-columns: 1fr; }
+  .watch-chapters { height: 19rem; min-height: 0; }
+  .walk-facts { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) { .film-row { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .watch { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
+  .watch-chapters { padding-left: var(--gutter); }
+  .walk-facts { gap: 1.5rem 1.25rem; }
+  .walk-facts strong { font-size: 1.25rem; }
+}

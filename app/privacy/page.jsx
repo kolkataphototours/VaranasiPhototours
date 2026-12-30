@@ -13,14 +13,14 @@ export const metadata = pageMetadata({
 
 const Out = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 
-// Keep this in step with what the site does: ContactForm.jsx, Analytics.jsx and VideoGrid.jsx.
+// Keep this in step with what the site does: ContactForm.jsx, Analytics.jsx, VideoGrid.jsx and Player.jsx.
 const Privacy = () => (
   <>
     <JsonLd data={breadcrumbs(["Privacy", "/privacy/"])} />
     <PageHero eyebrow="Privacy" title="How we use your" em="details." sub="A short, plain explanation of what this website collects and why." />
     <section className="section">
       <div className="prose">
-        <p>This website belongs to {site.name}, in {site.location}. Last updated on 24 December 2026.</p>
+        <p>This website belongs to {site.name}, in {site.location}. Last updated on 30 December 2026.</p>
 
         <h2>When you send us a message</h2>
         <p>
@@ -53,7 +53,8 @@ const Privacy = () => (
         <h2>Videos</h2>
         <p>
           Our videos are on YouTube. The preview pictures come from YouTube when you open a page with videos, and a video itself loads only when
-          you press play. <Out href="https://policies.google.com/privacy">Google&apos;s privacy policy</Out> covers both.
+          you press play. The only exception is the page of a single video, where YouTube&apos;s player loads with the page, in
+          its privacy-enhanced version. <Out href="https://policies.google.com/privacy">Google&apos;s privacy policy</Out> covers both.
         </p>
 
         <h2>The company that hosts this website</h2>

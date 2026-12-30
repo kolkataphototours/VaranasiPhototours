@@ -3,6 +3,7 @@ import { personPath, team } from "@/data/team";
 import { locations } from "@/data/home/content";
 import { serviceKeys, tourPath, tours } from "@/data/tours";
 import { tourSeo } from "@/data/site/seo";
+import { thumbnail } from "@/data/youtube";
 import imageLoader from "@/image-loader";
 
 const abs = (path) => `${site.url}${path}`;
@@ -123,6 +124,31 @@ export const tourService = (tour, seo, path) => ({
   image: abs(tour.hero.image),
   areaServed: ["Varanasi", "India"].map((name) => ({ "@type": "Place", name })),
   provider: { "@id": businessId },
+});
+
+// The page of one video. Each chapter can show as a "key moment" in Google.
+export const videoObject = (episode, path) => ({
+  "@type": "VideoObject",
+  "@id": abs(`${path}#video`),
+  name: episode.title,
+  description: episode.about,
+  thumbnailUrl: [thumbnail(episode)],
+  uploadDate: episode.published,
+  duration: `PT${Math.floor(episode.seconds / 60)}M${episode.seconds % 60}S`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${episode.id}`,
+  sameAs: `https://www.youtube.com/watch?v=${episode.id}`,
+  url: abs(path),
+  inLanguage: "en",
+  creator: { "@id": people[0]["@id"] },
+  publisher: { "@id": businessId },
+  contentLocation: place("Varanasi, India"),
+  hasPart: episode.chapters.map(([start, name], i) => ({
+    "@type": "Clip",
+    name,
+    startOffset: start,
+    endOffset: episode.chapters[i + 1]?.[0] ?? episode.seconds,
+    url: abs(`${path}?t=${start}`),
+  })),
 });
 
 export const review = ({ name, full }) => ({

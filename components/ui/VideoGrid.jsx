@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 
-// Video thumbnails. YouTube itself only loads when someone presses play.
+// Video thumbnails. `image` is a larger picture for a video that stands alone. YouTube itself only loads when someone presses play.
 const VideoGrid = ({ videos }) => {
   const [playing, setPlaying] = useState(null);
   const dialog = useRef(null);
@@ -17,7 +17,7 @@ const VideoGrid = ({ videos }) => {
           <button key={video.id} type="button" className="video-item" onClick={() => setPlaying(video)}>
             <span className="video-item-thumb">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={`Video: ${video.title}`} loading="lazy" />
+              <img src={video.image ?? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={`Video: ${video.title}`} loading="lazy" />
               <span className="video-item-play">
                 <span className="video-play-btn">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>

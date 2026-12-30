@@ -2,6 +2,7 @@ import React from "react";
 import HeroCarousel from "@/components/Home/HeroCarousel";
 import Locations from "@/components/Home/Locations";
 import Services from "@/components/Home/Services";
+import Film from "@/components/Home/Film";
 import Team from "@/components/Home/Team";
 import Reviews from "@/components/Home/Reviews";
 import Videos from "@/components/Home/Videos";
@@ -24,6 +25,7 @@ const Home = () => (
     <HeroCarousel />
     <Locations />
     <Services />
+    <Film />
     <Team />
     <Reviews />
     <Videos />

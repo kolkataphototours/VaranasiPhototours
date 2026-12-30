@@ -5,6 +5,7 @@ import { site } from "@/data/site";
 import { tourSeo } from "@/data/site/seo";
 import { aboutBusiness } from "@/data/site/structured";
 import { personPath, team } from "@/data/team";
+import { episodePath, episodes } from "@/data/youtube";
 import { serviceKeys, tourPath, tours } from "@/data/tours";
 
 export const dynamic = "force-static";
@@ -37,6 +38,10 @@ ${locations.map(({ name, slug, text }) => link(name, `/gallery/${slug}/`, text))
 ## Multi-day photo tours across India
 
 ${places.map(({ name, text }) => `- ${name}: ${text}`).join("\n")}
+
+## Videos with a written guide
+
+${episodes.map((episode) => link(episode.title, `${episodePath(episode)}/`, episode.about)).join("\n")}
 
 ## The team
 

@@ -51,6 +51,12 @@ Every new photo and page should help people find Varanasi photo tours, photograp
 - Pages: give each one its own title (up to 65 characters with the site name) and description (60 to 165 characters).
 - Use the search words where they read naturally. Do not repeat them in every sentence, because Google marks that down.
 
+## YouTube videos
+
+Each video in `data/youtube.js` gets its own page with a written guide, and joins the YouTube page, the sitemap and Google's video data.
+Add a new video as the first entry, and the home page shows it too. The player loads with the page there, because Google only lists a video
+that it can see without a click.
+
 ## Contact form
 
 Both forms send through [Web3Forms](https://web3forms.com). The public access key is `formKey` in `data/site/index.js`, and it decides which

@@ -24,6 +24,7 @@ export const navLinks = [
   { href: "/fixers", label: "Fixers" },
   { href: "/reviews", label: "Reviews" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/youtube", label: "YouTube" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
