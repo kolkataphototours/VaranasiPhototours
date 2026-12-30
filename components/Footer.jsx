@@ -64,7 +64,7 @@ const Footer = () => (
           <ul className="footer-col-links">
             <li><Link href="/gallery">Gallery</Link></li>
             <li><Link href="/reviews">Reviews</Link></li>
-            <li><a href={site.youtube} target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><Link href="/youtube">YouTube</Link></li>
             <li><Link href="/about">About Us</Link></li>
           </ul>
         </div>
