@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 <url>
 <loc>https://www.varanasiphototours.com/</loc>
 <image:image>
@@ -1004,6 +1004,38 @@
 </url>
 <url>
 <loc>https://www.varanasiphototours.com/reviews/211/</loc>
+</url>
+<url>
+<loc>https://www.varanasiphototours.com/youtube/</loc>
+</url>
+<url>
+<loc>https://www.varanasiphototours.com/youtube/varanasi-ghats-photography-guide/</loc>
+<image:image>
+<image:loc>https://www.varanasiphototours.com/_img/images/photos/varanasi-ghats-morning-prayer-1920.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://www.varanasiphototours.com/_img/images/photos/woman-lighting-lamps-on-steps-ghat-at-night-1920.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://www.varanasiphototours.com/_img/images/photos/lone-boat-on-ganges-at-sunrise-in-varanasi-1920.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://www.varanasiphototours.com/_img/images/photos/varanasi-ghats-priest-mirror-tilak-1920.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://www.varanasiphototours.com/_img/images/photos/varanasi-ghats-barefoot-pilgrims-1920.webp</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://www.varanasiphototours.com/_img/images/photos/varanasi-ghats-street-barber-1920.webp</image:loc>
+</image:image>
+<video:video>
+<video:title>Street Photography on the Ghats of Varanasi</video:title>
+<video:thumbnail_loc>https://i.ytimg.com/vi/WYuaObfQnV0/maxresdefault.jpg</video:thumbnail_loc>
+<video:description>Shivam Pandey walks from Assi Ghat to Dashashwamedh Ghat in Varanasi with his camera, through the morning aarti, the blue hour and sunrise. He shows his settings, how he approaches people, and why respect comes first at Harishchandra Ghat.</video:description>
+<video:player_loc>https://www.youtube-nocookie.com/embed/WYuaObfQnV0</video:player_loc>
+<video:duration>1942</video:duration>
+<video:publication_date>2026-12-29T03:22:14-08:00</video:publication_date>
+</video:video>
 </url>
 <url>
 <loc>https://www.varanasiphototours.com/about/</loc>
